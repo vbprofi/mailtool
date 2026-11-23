@@ -1,4 +1,6 @@
-Mail-Tool 0.14.0
+Mail-Tool 0.17.0
 
-- Bug Update-Adresse: Die eingebaute Update-Adresse hatte nicht gewirkt, sobald die Einstellungen einmal gespeichert waren; Updates klappten nur mit einem Eintrag im Einstellungsdialog. Fix Update-Adresse: Mail-Tool fragt immer zuerst die eingebaute Adresse ab und nur, wenn das scheitert, die im Dialog eingetragene.
-- Neu Ausweichadresse: Das Feld „Update-Adresse“ (Extras > Einstellungen > Programm-Updates) dient nur noch als Ausweichadresse und bleibt normalerweise leer.
+- Neu Testversion: Mail-Tool lässt sich 14 Tage ab dem ersten Start mit allen Funktionen ausprobieren. Danach sind Abruf und Import abgeschaltet; alle gespeicherten Nachrichten bleiben lesbar, durchsuchbar, beantwortbar und exportierbar.
+- Neu Lizenzdatei: Eine persönliche Lizenzdatei (jährlich gegen eine kleine Spende) schaltet Abruf und Import wieder frei. Einspielen über ? > Lizenzdatei einspielen.
+- Neu Lizenzinformationen: ? > Lizenzinformationen zeigt Zustand, Lizenz-Nr. und „gültig bis“; vor dem Ablauf erinnert Mail-Tool daran.
+- Neu Nutzungsbedingungen: Nutzungsbedingungen, Lizenz- und Haftungshinweise liegen als LICENSE.txt und LICENSE_en.txt bei und stehen unter ? > Nutzungsbedingungen und Lizenz.
