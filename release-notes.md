@@ -1,4 +1,4 @@
-Mail-Tool 0.18.1
+Mail-Tool 0.18.2
 
-- Bug Anmeldeverfahren: Bei Gmail- und Outlook-Konten fehlte die Auswahl „Im Browser anmelden“, solange keine Anwendungskennung eingetragen war. Fix Anmeldeverfahren: Die Auswahl erscheint immer; ohne Kennung mit dem Zusatz „nicht eingerichtet“ und einer Erklärung.
-- Fix Anmeldung im Browser: Die Rückleitung des Browsers klappt auch, wenn der Browser vorab leere Verbindungen öffnet (Chrome, Edge).
+- Neu Fassung für Windows on ARM: Auf Geräten mit ARM-Prozessor (z. B. Snapdragon) gibt es jetzt mailtool_arm64.exe. Sie läuft ohne Emulation, schneller und sparsamer, und nutzt dieselben Daten wie mailtool.exe. Wer auf einem ARM-Gerät bisher mailtool.exe benutzt hat, startet künftig mailtool_arm64.exe.
+- Fix Protokoll: Das Debug-Protokoll nennt bei der ARM-Fassung die richtige Architektur.
