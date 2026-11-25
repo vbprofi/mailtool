@@ -1,7 +1,7 @@
-Mail-Tool 0.19.0
+Mail-Tool 0.20.0
 
-- Neu Anmeldung im Browser für weitere Anbieter: Außer Google und Microsoft lassen sich jetzt auch eigene Anmeldedienste nach OAuth 2.0 nutzen, zum Beispiel der Mailserver einer Firma. Der Administrator trägt sie in mailtool.ini ein; danach bietet der Konto-Assistent für die passenden Mailadressen „Im Browser anmelden bei ...“ an.
-- Neu Anmeldeverfahren OAUTHBEARER: Mail-Tool beherrscht neben XOAUTH2 jetzt auch das genormte Verfahren und wählt bei IMAP, POP3 und SMTP selbst das passende.
-- Fix Anmeldung im Browser: Lehnt der Mailserver den Zugang vorzeitig ab, holt Mail-Tool sofort einen neuen und versucht es noch einmal, statt bis zu einer Stunde lang Fehler zu melden.
-- Fix mehrere Konten: Eine langsame Antwort des Anmeldedienstes hält die anderen Konten nicht mehr auf.
-- Fix Fehlermeldung: Bei einer falschen Anwendungskennung fragt Mail-Tool nicht mehr vergeblich nach einer neuen Anmeldung, sondern nennt die Ursache. Begründungen des Servers stehen in der Meldung und im Debug-Protokoll.
+- Neu Rechtschreibprüfung beim Schreiben: F7 bzw. die Schaltfläche „Rechtschreibung“ prüft Betreff und Nachricht. Vorschläge, Ändern, Alle ändern, Ignorieren und ein eigenes Wörterbuch; auf Wunsch automatisch vor dem Senden.
+- Neu Vorschläge im Kontextmenü: Die Kontextmenütaste im Betreff oder in der Nachricht zeigt Vorschläge für das Wort an der Schreibmarke und schaltet Wörterbücher ein und aus.
+- Neu Ton bei Tippfehlern (zunächst aus): Ist ein eben getipptes Wort unbekannt, ertönt ein kurzer Ton.
+- Neu Wörterbuch-Verwaltung (Extras → Wörterbücher und Rechtschreibung): dieselben Wörterbücher wie in Thunderbird – Deutsch (neue Rechtschreibung), British English (Marco Pinto), Rastnivîs (Kurdisch), Türkçe Yazım Denetimi – sowie alle Mozilla-Wörterbücher und die Wörterbücher von LibreOffice und wooorm/dictionaries auswählen, herunterladen und aktivieren. Mehrere Sprachen gleichzeitig; Installation auch aus einer .xpi-, .oxt-, .zip- oder .dic-Datei.
+- Neu Schaltflächen im Schreibfenster: Die Reihe passt sich der Fensterbreite an.
