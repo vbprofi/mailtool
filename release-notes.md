@@ -1,8 +1,7 @@
-Mail-Tool 0.22.0
+Mail-Tool 0.23.0
 
-- Neu Links in der Text-Ansicht: Adressen und E-Mail-Adressen im Text und in den Kopfdaten sind blau unterstrichen und mit Klick oder Eingabetaste im Standardbrowser zu öffnen (E-Mail-Adresse: neue Nachricht), wie in Thunderbird.
-- Neu Von Link zu Link: K und Umschalt+K springen zum nächsten bzw. vorigen Link und sagen ihn an; Strg+Umschalt+C kopiert die Linkadresse; neues Menü „Links“.
-- Neu Ansage „Link“: Erreicht die Einfügemarke einen Link (bzw. eine Zeile mit Links), sagt der Screenreader es an; abschaltbar im Menü Links.
-- Neu HTML-Ansicht ohne Rückfrage: Links öffnen sich direkt im Standardbrowser; nur wenn der sichtbare Linktext eine andere Adresse vortäuscht, warnt Mail-Tool vor möglichem Betrug.
-- Bug Inhaltsverzeichnis in HTML-Nachrichten: Sprungmarken (z. B. im Inhaltsverzeichnis eines Newsletters) waren entfernt worden und hatten nichts bewirkt. Fix Inhaltsverzeichnis: Ein Klick bzw. Eingabe springt jetzt zum Abschnitt in der Nachricht.
-- Neu Kopfzeilen ein- und ausblenden: Ansicht → „Kopfzeilen anzeigen“ (Strg+H), bleibt dauerhaft eingestellt.
+- Bug Kopfzeilen ausgeblendet: Oben im Viewer hatte eine leere Zeile gestanden. Fix Kopfzeilen ausgeblendet: Die Einfügemarke steht jetzt am Anfang der ersten Zeile mit Text.
+- Neu E-Mail-Dateien öffnen: Datei → „E-Mail-Datei öffnen“ (Strg+O) zeigt eine oder mehrere .eml-Dateien im Viewer; auch „mailtool.exe nachricht.eml“ bzw. „Öffnen mit“ im Explorer. Läuft Mail-Tool schon, öffnet das laufende Programm die Datei.
+- Neu Als Datei in die Zwischenablage: Strg+Umschalt+E legt die Nachricht (im Hauptfenster auch mehrere ausgewählte) als .eml-Datei in die Zwischenablage; mit Strg+V im Explorer, auf dem Desktop oder als Anhang einfügen.
+- Bug Von Link zu Link (K / Umschalt+K): Das Unterstreichen der Links hatte die blinkende Einfügemarke übermalt, sodass sie an einer falschen Stelle sichtbar blieb; die Pfeiltasten wirkten dadurch, als spränge die Marke vom Link weg. Fix Von Link zu Link: Die Einfügemarke bleibt beim Zeichnen unberührt und steht nach dem Sprung sichtbar am Anfang des Links; Screenreader werden über die neue Stelle benachrichtigt.
+- Bug Inhaltsverzeichnis in HTML-Nachrichten: Ein Klick auf einen Eintrag (z. B. „KI-Brillen unter Druck …“) hatte den Fokus nicht zum Abschnitt gebracht. Fix Inhaltsverzeichnis: Mail-Tool springt jetzt selbst zum Ziel, setzt den Fokus auf die Überschrift, und der Screenreader liest dort weiter.
