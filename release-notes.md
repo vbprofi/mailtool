@@ -1,12 +1,8 @@
-Mail-Tool 0.21.0
+Mail-Tool 0.22.0
 
-- Neu Rechtschreibfehler beim Schreiben unterstrichen: Unbekannte Wörter in Betreff und Nachricht sind rot gewellt unterstrichen, wie in Thunderbird.
-- Neu Ansage für den Screenreader: Erreicht die Schreibmarke ein unbekanntes Wort, sagt Mail-Tool „Rechtschreibfehler: …“ an; beim Zeilenwechsel nennt es die unbekannten Wörter der Zeile.
-- Neu Alt+F7 / Alt+Umschalt+F7: springt zum nächsten bzw. vorigen unbekannten Wort und sagt es mit Vorschlägen an.
-- Bug Ton bei Tippfehlern: Der Windows-Hinweiston hatte wie eine Fehlermeldung geklungen. Fix Ton bei Tippfehlern: Mail-Tool spielt jetzt einen eigenen, kurzen und leisen Doppelton; ein eigener Klang ist in mailtool.ini möglich.
-- Neu Ordner der Wörterbücher: Die Wörterbücher liegen jetzt im Datenordner (data\dictionaries); vorhandene werden beim Start übernommen.
-- Neu Vorgaben bei der ersten Nutzung: älteste Nachricht zuerst und tägliche Update-Prüfung an (Abruf 600 Sekunden, IDLE, Text, Klang wie bisher).
-- Neu OpenPGP nach dem ersten Konto: Mail-Tool fragt, ob GnuPG gleich heruntergeladen und eingerichtet werden soll.
-- Neu GnuPG-Update bei der automatischen Prüfung: Ist GnuPG im Programmordner eingerichtet, wird auch nach einer neueren GnuPG-Version gesehen; ohne neue Version erscheint nichts.
-- Bug Statistik: Die Nachrichten in den Papierkörben der Konten hatten bei „Im Papierkorb“ gefehlt (Anzeige 0). Fix Statistik: Sie zählt jetzt den Papierkorb der Anwendung und die Papierkörbe der Konten.
-- Neu Papierkörbe automatisch leeren: in den Einstellungen für den Papierkorb der Anwendung und in den Konto-Einstellungen für den Papierkorb des Kontos, jeweils nach einer Anzahl von Tagen.
+- Neu Links in der Text-Ansicht: Adressen und E-Mail-Adressen im Text und in den Kopfdaten sind blau unterstrichen und mit Klick oder Eingabetaste im Standardbrowser zu öffnen (E-Mail-Adresse: neue Nachricht), wie in Thunderbird.
+- Neu Von Link zu Link: K und Umschalt+K springen zum nächsten bzw. vorigen Link und sagen ihn an; Strg+Umschalt+C kopiert die Linkadresse; neues Menü „Links“.
+- Neu Ansage „Link“: Erreicht die Einfügemarke einen Link (bzw. eine Zeile mit Links), sagt der Screenreader es an; abschaltbar im Menü Links.
+- Neu HTML-Ansicht ohne Rückfrage: Links öffnen sich direkt im Standardbrowser; nur wenn der sichtbare Linktext eine andere Adresse vortäuscht, warnt Mail-Tool vor möglichem Betrug.
+- Bug Inhaltsverzeichnis in HTML-Nachrichten: Sprungmarken (z. B. im Inhaltsverzeichnis eines Newsletters) waren entfernt worden und hatten nichts bewirkt. Fix Inhaltsverzeichnis: Ein Klick bzw. Eingabe springt jetzt zum Abschnitt in der Nachricht.
+- Neu Kopfzeilen ein- und ausblenden: Ansicht → „Kopfzeilen anzeigen“ (Strg+H), bleibt dauerhaft eingestellt.
