@@ -1,7 +1,8 @@
-Mail-Tool 0.23.0
+Mail-Tool 0.24.0
 
-- Bug Kopfzeilen ausgeblendet: Oben im Viewer hatte eine leere Zeile gestanden. Fix Kopfzeilen ausgeblendet: Die Einfügemarke steht jetzt am Anfang der ersten Zeile mit Text.
-- Neu E-Mail-Dateien öffnen: Datei → „E-Mail-Datei öffnen“ (Strg+O) zeigt eine oder mehrere .eml-Dateien im Viewer; auch „mailtool.exe nachricht.eml“ bzw. „Öffnen mit“ im Explorer. Läuft Mail-Tool schon, öffnet das laufende Programm die Datei.
-- Neu Als Datei in die Zwischenablage: Strg+Umschalt+E legt die Nachricht (im Hauptfenster auch mehrere ausgewählte) als .eml-Datei in die Zwischenablage; mit Strg+V im Explorer, auf dem Desktop oder als Anhang einfügen.
-- Bug Von Link zu Link (K / Umschalt+K): Das Unterstreichen der Links hatte die blinkende Einfügemarke übermalt, sodass sie an einer falschen Stelle sichtbar blieb; die Pfeiltasten wirkten dadurch, als spränge die Marke vom Link weg. Fix Von Link zu Link: Die Einfügemarke bleibt beim Zeichnen unberührt und steht nach dem Sprung sichtbar am Anfang des Links; Screenreader werden über die neue Stelle benachrichtigt.
-- Bug Inhaltsverzeichnis in HTML-Nachrichten: Ein Klick auf einen Eintrag (z. B. „KI-Brillen unter Druck …“) hatte den Fokus nicht zum Abschnitt gebracht. Fix Inhaltsverzeichnis: Mail-Tool springt jetzt selbst zum Ziel, setzt den Fokus auf die Überschrift, und der Screenreader liest dort weiter.
+- Neu S/MIME: Nachrichten mit Zertifikaten verschlüsseln (AES-256) und unterschreiben (SHA-256), S/MIME-Nachrichten im Viewer entschlüsseln und die Unterschrift samt Zertifikatskette prüfen; mit der Kryptografie und den Zertifikatspeichern von Windows, ohne Zusatzprogramm.
+- Neu S/MIME-Zertifikate verwalten (Extras): eigene Zertifikate (.p12/.pfx mit Kennwort) und die anderer Personen (.cer usw.) importieren, anzeigen, exportieren, löschen; Zertifikate von Absendern gültig unterschriebener Nachrichten übernimmt Mail-Tool selbst.
+- Neu Sicherheitsmethode im Schreibfenster (Alt+M): OpenPGP oder S/MIME; die Kästchen heißen jetzt einfach „Verschlüsseln“ und „Unterschreiben“.
+- Bug Papierkörbe: Der Papierkorb der Anwendung hatte alle Einträge gezählt, die Papierkörbe der Konten die ungelesenen und trugen den Namen vom Server („Trash“, „Gelöschte Elemente“ …). Fix Papierkörbe: Alle heißen jetzt „Papierkorb“ und zeigen nur die Zahl der ungelesenen Nachrichten.
+- Neu Menü Datei: „E-Mail-Datei öffnen...“ heißt jetzt kurz „Öffnen...“ (Strg+O).
+- Bug Anleitung: Unter „Bekannte Grenzen“ und bei der Übernahme aus Thunderbird hatte noch gestanden, Mail-Tool könne kein OAuth 2.0. Fix Anleitung: Die Anmeldung im Browser (OAuth 2.0) gibt es seit 0.18; die Abschnitte sind berichtigt.
