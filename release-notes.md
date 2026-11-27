@@ -1,5 +1,7 @@
-Mail-Tool 0.27.0
+Mail-Tool 0.28.0
 
-- Neu Ablage „mbox wie Thunderbird“: je Mailordner eine Datei (Unterordner in .sbd), die schnellste Ablage – beim Speichern etwa viermal so schnell wie die SQLite-Mailbox und zehnmal so schnell wie Einzeldateien, beim Lesen doppelt so schnell wie SQLite; wählbar im Konto-Assistenten und bei der Übernahme aus Thunderbird.
-- Neu Konten → Ablage umstellen: ein bestehendes Konto zwischen Einzeldateien, SQLite-Mailbox und mbox umstellen, mit Fortschritt, abbrechbar und fortsetzbar.
-- Neu Datei → Ordner komprimieren: gibt in den mbox-Dateien den Platz gelöschter Nachrichten frei (wie Thunderbird); ab 20 MB fragt Mail-Tool von sich aus.
+- Neu Schutz des Datenordners: Beim Start schränkt Mail-Tool die Zugriffsrechte von `data` und `mailtool.ini` auf den eigenen Windows-Benutzer, SYSTEM und die Administratoren ein, wenn noch andere zugreifen dürfen (nicht auf USB- und Netzlaufwerken).
+- Neu Extras → Datenschutz und Sicherheit: Zustand von Rechten, Laufwerk, EFS und Kennwortschutz; Rechte sofort einschränken; Verschlüsselung durch Windows (EFS) ein- oder ausschalten.
+- Neu Persönliche Lizenz: Lizenzdateien im neuen Format sind an die Mailadresse gebunden (mit signiert) und gelten nur mit einem Konto dieser Adresse; ältere Lizenzdateien gelten weiter.
+- Neu Hauptpasswort: 600 000 Runden PBKDF2 für neu eingerichtete oder geänderte Hauptpasswörter.
+- Neu Anlagen: weitere gefährliche Dateiarten werden nicht geöffnet (u. a. .msc, .sct, .one, .appinstaller, .cer), auch mit Punkt oder Leerzeichen am Ende des Namens.
