@@ -1,5 +1,5 @@
-Mail-Tool 0.26.0
+Mail-Tool 0.27.0
 
-- Bug Suche hatte bei ausgeschaltetem „Papierkorb einbeziehen“ trotzdem Nachrichten aus den Papierkörben der Konten (IMAP) und aus gelöschten Ordnern gefunden. Fix Suche macht jetzt die Papierkörbe der Konten samt Unterordnern und gelöschte Ordner nur noch bei angehaktem Kästchen mit; ihre Treffer heißen dann „Papierkorb“.
-- Bug Löschen hatte den Fokus danach an den Anfang der Nachrichtenliste gesetzt. Fix Löschen setzt ihn jetzt auf die folgende Nachricht, nach der letzten auf die neue letzte; ebenso beim Verschieben, als Junk Verschieben, Wiederherstellen und beim Löschen im Viewer.
-- Neu Nach Unterhaltungen gruppieren (Ansicht): wie in Thunderbird zusammengefasst über References/In-Reply-To, reduziert und erweitert mit Pfeil rechts/links, alle mit Umschalt+Plus/Minus; Spalte „Unterhaltung“ mit Anzahl, ungelesenen und Ebene; eine reduzierte Unterhaltung wird bei Befehlen als Ganzes behandelt.
+- Neu Ablage „mbox wie Thunderbird“: je Mailordner eine Datei (Unterordner in .sbd), die schnellste Ablage – beim Speichern etwa viermal so schnell wie die SQLite-Mailbox und zehnmal so schnell wie Einzeldateien, beim Lesen doppelt so schnell wie SQLite; wählbar im Konto-Assistenten und bei der Übernahme aus Thunderbird.
+- Neu Konten → Ablage umstellen: ein bestehendes Konto zwischen Einzeldateien, SQLite-Mailbox und mbox umstellen, mit Fortschritt, abbrechbar und fortsetzbar.
+- Neu Datei → Ordner komprimieren: gibt in den mbox-Dateien den Platz gelöschter Nachrichten frei (wie Thunderbird); ab 20 MB fragt Mail-Tool von sich aus.
