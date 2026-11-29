@@ -10,4 +10,5 @@ Kalender, Einladungen, Erinnerungen, Wiedervorlage, Lesebestätigungen, mehr Fil
 - Filter: beliebige Kopfzeilen, Datum, Stern und Schlagwort als Bedingung; weiterleiten, Stern, Schlagwort und Antwort mit Textbaustein als Aktion.
 - IMAP IDLE auch für weitere Ordner.
 - Zeilenansage einstellbar (Teile, Reihenfolge, mit Namen).
+- NVDA Controller Client im Update-Paket (Ordner nvda, Lizenz LICENSE-nvda.txt): NVDA spricht die Ansagen direkt.
 - Zugriffstasten: Alt+N im Schreibfenster springt wieder zur Nachricht (später senden: Alt+P).

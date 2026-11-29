@@ -15,6 +15,13 @@ rem            mailtool_arm64.exe (ab 0.18.2),
 rem            README.md, LICENSE.txt, LICENSE_en.txt (ab 0.17),
 rem            LICENSE-7zip.txt, LICENSE-hunspell.txt (ab 0.20)
 rem            (und die .map-Dateien, falls da)
+rem            ab 0.41: nvda\x64, nvda\x86, nvda\arm64 mit je
+rem            nvdaControllerClient.dll (aus bin\nvda\<arch>, von compile*.cmd
+rem            ueber tools\nvda_dll.cmd abgelegt) und LICENSE-nvda.txt
+rem            (LGPL 2.1). Die DLLs sind freiwillig: fehlen sie, spricht NVDA
+rem            ueber UI Automation. Liegen sie vor, muessen sie zur Pruefsumme
+rem            in thirdparty\nvda\SHA256SUMS passen, und die Lizenz muss dabei
+rem            sein (python tools\update_thirdparty.py --only nvda).
 rem            licgen.exe (Lizenzwerkzeug) kommt NIE ins Paket.
 rem
 rem  Geprueft wird: alle Programme vorhanden, dieselbe Version (aus der
@@ -23,6 +30,7 @@ rem  Benutzerdaten (data, pgp, temp, mailtool.ini) kommen nie ins Paket.
 rem ===========================================================================
 
 cd /d "%~dp0"
+set "ROOT=%~dp0.."
 set "BIN=%~dp0..\bin"
 set "STAGE=%~dp0paket"
 set "OUT=%~dp0mail-tool.zip"
@@ -124,6 +132,39 @@ if exist "%BIN%\mailtool_arm64.map" (
     if errorlevel 1 goto :fehler
     set "FILES=%FILES% mailtool_arm64.map"
 )
+rem --- NVDA Controller Client (ab 0.41, freiwillig) ---------------------------
+rem Pfade im ZIP mit Schraegstrich (tar); der Updater legt den Unterordner an.
+set "NVDA=0"
+set "NVDAMISS="
+call :nvda_arch x64
+if errorlevel 1 goto :fehler
+call :nvda_arch x86
+if errorlevel 1 goto :fehler
+call :nvda_arch arm64
+if errorlevel 1 goto :fehler
+if "%NVDA%"=="0" (
+    echo WARNUNG: Kein NVDA Controller Client im Paket - NVDA spricht die Ansagen dann ueber UI Automation.
+    echo          "python tools\update_thirdparty.py --only nvda" und danach compile*.cmd legen ihn bereit.
+    goto :nvda_fertig
+)
+if defined NVDAMISS echo WARNUNG: NVDA Controller Client fehlt fuer:%NVDAMISS% ^(dort UI Automation^).
+set "NVDALIC="
+for %%L in (license.txt copying.txt LICENSE-LGPL-2.1.txt) do (
+    if not defined NVDALIC if exist "%ROOT%\thirdparty\nvda\%%L" set "NVDALIC=%ROOT%\thirdparty\nvda\%%L"
+)
+if not defined NVDALIC (
+    echo FEHLER: Lizenztext des NVDA Controller Client ^(LGPL 2.1^) fehlt in thirdparty\nvda.
+    echo         Bitte "python tools\update_thirdparty.py --only nvda" ausfuehren.
+    goto :fehler
+)
+copy /y "%NVDALIC%" "%STAGE%\LICENSE-nvda.txt" >nul
+if errorlevel 1 goto :fehler
+set "FILES=%FILES% LICENSE-nvda.txt"
+set "NVDAVER=?"
+if exist "%ROOT%\thirdparty\nvda\VERSION" set /p NVDAVER=<"%ROOT%\thirdparty\nvda\VERSION"
+echo NVDA Controller Client %NVDAVER%: %NVDA% von 3 Architekturen
+:nvda_fertig
+
 rem Anzahl der erwarteten Dateien aus der Liste selbst zaehlen (ab 0.21: vorher
 rem eine feste Zahl, die beim Ergaenzen von LICENSE-hunspell.txt in 0.20 nicht
 rem mitgezogen wurde - "Dateien im Paket: 13 von 12")
@@ -157,8 +198,10 @@ if not exist "%OUT%" (
 )
 
 rem --- ZIP kontrollieren: genau die erwarteten Dateien, alle in der Wurzel ---
+rem (ab 0.41 ausserdem nvda/<arch>/nvdaControllerClient.dll; andere Unterordner
+rem zaehlen nicht und fallen damit als Abweichung auf)
 set "INZIP=0"
-for /f "usebackq delims=" %%N in (`%PS% "Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead('%OUT%'); $n=@($z.Entries | Where-Object { $_.FullName -notmatch '[\\/]' -and $_.Length -gt 0 }).Count; $z.Dispose(); $n"`) do set "INZIP=%%N"
+for /f "usebackq delims=" %%N in (`%PS% "Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead('%OUT%'); $n=@($z.Entries | Where-Object { $_.Length -gt 0 -and ($_.FullName -notmatch '[\\/]' -or $_.FullName -match '^nvda[\\/](x64|x86|arm64)[\\/]nvdaControllerClient\.dll$') }).Count; $t=@($z.Entries | Where-Object { $_.Length -gt 0 }).Count; $z.Dispose(); if ($t -ne $n) { -1 } else { $n }"`) do set "INZIP=%%N"
 echo Dateien im Paket: %INZIP% von %COUNT%
 if not "%INZIP%"=="%COUNT%" (
     echo FEHLER: mail-tool.zip enthaelt nicht alle Dateien aus "%STAGE%".
@@ -193,6 +236,37 @@ echo   3. Kontrolle: Auf der Release-Seite zeigt GitHub fuer mail-tool.zip den
 echo      SHA-256-Wert an. Er muss mit dem obigen uebereinstimmen.
 echo.
 goto :ende
+
+rem --- Unterprogramm: NVDA-DLL einer Architektur pruefen und bereitlegen -----
+:nvda_arch
+set "NSRC=%BIN%\nvda\%~1\nvdaControllerClient.dll"
+if not exist "%NSRC%" (
+    set "NVDAMISS=%NVDAMISS% %~1"
+    exit /b 0
+)
+if not exist "%ROOT%\thirdparty\nvda\SHA256SUMS" (
+    echo FEHLER: thirdparty\nvda\SHA256SUMS fehlt - die NVDA-DLL laesst sich nicht pruefen.
+    exit /b 1
+)
+set "NHASH="
+for /f "skip=1 delims=" %%H in ('certutil -hashfile "%NSRC%" SHA256') do if not defined NHASH set "NHASH=%%H"
+if not defined NHASH (
+    echo FEHLER: Pruefsumme von %NSRC% nicht ermittelbar.
+    exit /b 1
+)
+set "NHASH=%NHASH: =%"
+findstr /i /c:"%NHASH%  %~1/nvdaControllerClient.dll" "%ROOT%\thirdparty\nvda\SHA256SUMS" >nul 2>&1
+if errorlevel 1 (
+    echo FEHLER: %NSRC% passt nicht zur Pruefsumme in thirdparty\nvda\SHA256SUMS.
+    exit /b 1
+)
+mkdir "%STAGE%\nvda\%~1" 2>nul
+copy /y "%NSRC%" "%STAGE%\nvda\%~1\nvdaControllerClient.dll" >nul
+if errorlevel 1 exit /b 1
+set "FILES=%FILES% nvda/%~1/nvdaControllerClient.dll"
+set /a NVDA+=1
+echo nvda\%~1\nvdaControllerClient.dll geprueft
+exit /b 0
 
 :fehler
 echo.
