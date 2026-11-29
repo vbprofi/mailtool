@@ -1,14 +1,11 @@
-Mail-Tool 0.41.0
+Mail-Tool 0.42.0
 
-Kalender, Einladungen, Erinnerungen, Wiedervorlage, Lesebestätigungen, mehr Filter:
+Gmail einfacher einrichten: App-Passwort im Assistenten, klare Hilfe bei der Google-Anmeldung:
 
-- Kalender (Extras → Kalender, Strg+Umschalt+T): Termine mit Wiederholung und Erinnerung, Ansicht nach Tag, Woche, Monat oder als Liste der kommenden Termine; Import und Export als .ics.
-- Einladungen im Viewer: Zeile „Termin:“ mit Wer, Wann und Wo; Menü Termin zum Zusagen, vorläufig Zusagen, Absagen und Übernehmen in den Kalender.
-- Erinnerungen (Strg+Umschalt+I) für fällige Termine und Wiedervorlagen, mit Ansage.
-- Wiedervorlage einer Nachricht (Strg+Umschalt+W) mit Zeitpunkt und Notiz.
-- Lesebestätigungen: fragen, unbedenkliche automatisch senden oder nie; selbst anfordern beim Schreiben.
-- Filter: beliebige Kopfzeilen, Datum, Stern und Schlagwort als Bedingung; weiterleiten, Stern, Schlagwort und Antwort mit Textbaustein als Aktion.
-- IMAP IDLE auch für weitere Ordner.
-- Zeilenansage einstellbar (Teile, Reihenfolge, mit Namen).
-- NVDA Controller Client im Update-Paket (Ordner nvda, Lizenz LICENSE-nvda.txt): NVDA spricht die Ansagen direkt.
-- Zugriffstasten: Alt+N im Schreibfenster springt wieder zur Nachricht (später senden: Alt+P).
+- Konto-Assistent: neue Schaltfläche „App-Passwort im Browser erstellen...“ (Alt+A). Sie öffnet die Seite für App-Passwörter von Google im Browser; das erstellte Passwort übernimmt Mail-Tool aus der Zwischenablage oder Sie fügen es mit Strg+V ein.
+- Konto-Einstellungen: Schaltfläche „App-Passwort...“ stellt ein Konto, auch ein im Browser angemeldetes, auf ein App-Passwort um.
+- Bei Gmail ist jetzt „Kennwort bzw. App-Passwort“ vorgewählt; ein App-Passwort läuft nicht ab.
+- Anmeldung im Browser bei Google: Mail-Tool erklärt „Zugriff blockiert“ bzw. „Fehler 403: access_denied“ schon vor dem Öffnen des Browsers und im Wartefenster. Nach Abbrechen bietet es an, stattdessen ein App-Passwort zu verwenden.
+- Abgelaufene Anmeldung bei Google (nach 7 Tagen im Testmodus): erneut anmelden oder gleich auf App-Passwort umstellen.
+- App-Passwörter in Vierergruppen werden ohne Leerzeichen gespeichert.
+- Zugriffstaste der Einrichtungshilfe im Assistenten jetzt Alt+H (Alt+E springt zur Mailadresse).
