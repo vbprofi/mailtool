@@ -1,0 +1,7 @@
+# folders
+bin/*
+paket/*
+
+# files
+*.bat
+*.cmd
