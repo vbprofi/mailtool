@@ -1,6 +1,7 @@
-Mail-Tool 0.45.0
+Mail-Tool 0.45.1
 
-- Neu: Instanzprüfung (Extras → Einstellungen → Allgemein, Vorgabe an): Mail-Tool läuft nur einmal. Ausgeschaltet laufen mehrere Mail-Tools aus verschiedenen Ordnern parallel (auf eigene Gefahr).
-- Behoben: Ein zweites Mail-Tool mit demselben Datenordner (z. B. x64 und x86 aus demselben Ordner) startet nicht mehr; das laufende kommt nach vorn.
-- Neu: Menü ? → Homepage öffnet die Homepage von Mail-Tool (https://mailtool-7gg.pages.dev/) im Standardbrowser.
-- README und Nutzungsbedingungen mit dem aktuellen Programm abgeglichen (u. a. Datenschutz: Verbindungen zu Wörterbuch- und Anmeldediensten; neuer Abschnitt 7.6 zu mehreren Instanzen).
+Updates sicher auch mit Instanzprüfung:
+
+- Behoben: Der Neustart nach einem Update wird von der Instanzprüfung nie mehr verhindert, auch wenn inzwischen ein anderes Mail-Tool läuft.
+- Behoben: Während der Updater Dateien ersetzt, startet Mail-Tool aus diesem Ordner nicht („Mail-Tool wird gerade aktualisiert“).
+- Behoben: Der Updater ersetzt erst Dateien, wenn kein Mail-Tool den Datenordner mehr benutzt (auch unter einem anderen Windows-Benutzer oder über einen anderen Pfad).
