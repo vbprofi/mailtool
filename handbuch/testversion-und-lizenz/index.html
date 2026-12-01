@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Testversion und Lizenz – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="testversion-und-lizenz">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Testversion und Lizenz</h1>
+<ul>
+<li><strong>Testphase:</strong> Mail-Tool lässt sich <strong>14 Tage ab dem ersten Start</strong> mit
+    allen Funktionen ausprobieren. Beim ersten Start nennt eine Meldung das
+    Ende der Testphase; drei Tage vorher erinnert Mail-Tool daran.</li>
+<li><strong>Danach</strong> sind Abruf von Postfächern (IMAP, POP3, IMAP IDLE), das
+    Übertragen von Änderungen an den IMAP-Server, Ordner abonnieren und der
+    Import aus Thunderbird abgeschaltet. <strong>Ihre Daten bleiben erhalten:</strong>
+    Nachrichten lesen, suchen, beantworten und senden, das Adressbuch und der
+    Export nach Thunderbird funktionieren weiter. Beim Start und beim Abruf
+    bietet eine Meldung an, gleich eine Lizenzdatei einzuspielen.</li>
+<li><strong>Lizenz:</strong> Für die weitere Nutzung stellt der Herausgeber eine
+    persönliche Lizenzdatei (<code>.mtlic</code>) aus, jeweils für ein Jahr gegen eine
+    kleine Spende (Kontakt und Spendenweg: <strong>? → Nutzungsbedingungen und
+    Lizenz</strong>). Die Lizenz verlängert sich nicht von selbst; 14 Tage vor dem
+    Ablauf erinnert Mail-Tool einmal täglich daran.</li>
+<li><strong>Einspielen:</strong> <strong>? → Lizenzdatei einspielen...</strong>, Datei wählen, fertig.
+    Mail-Tool prüft die Signatur, legt die Datei als <code>data\license.mtlic</code> ab
+    und nimmt den Abruf sofort wieder auf. Eine veränderte Lizenzdatei wird
+    abgelehnt.</li>
+<li><strong>Persönlich (ab 0.28):</strong> Neue Lizenzdateien sind an Ihre Mailadresse
+    gebunden; die Adresse ist mit signiert. Die Lizenz gilt, sobald in
+    Mail-Tool ein Konto mit dieser Adresse eingerichtet ist (eine Lizenz kann
+    auch mehrere Adressen oder alle Adressen einer Domain nennen). Fehlt das
+    Konto, sagt Mail-Tool das beim Einspielen und unter Lizenzinformationen.
+    Lizenzdateien aus der Zeit bis 0.27 gelten unverändert weiter.</li>
+<li><strong>? → Lizenzinformationen...</strong> zeigt Zustand, Lizenz-Nr., Name, Bindung an
+    die Mailadresse und „gültig bis“; der Über-Dialog (F1) enthält eine Zeile „Lizenz“.</li>
+<li>Die Lizenzprüfung braucht keine Internetverbindung. Zur Prüfung der
+    Testphase speichert Mail-Tool Zeitstempel im Ordner <code>data</code> und in der
+    Registry (<code>HKEY_CURRENT_USER\Software\Mail-Tool</code>); diese Angaben
+    verlassen den Rechner nicht.</li>
+<li>Es gelten die Nutzungsbedingungen in <code>LICENSE.txt</code> (englisch:
+    <code>LICENSE_en.txt</code>), auch unter <strong>? → Nutzungsbedingungen und Lizenz...</strong>.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/programm-updates/">Vorheriges Kapitel: Programm-Updates</a>
+<a rel="next" href="/handbuch/ablage-der-daten/">Nächstes Kapitel: Ablage der Daten</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

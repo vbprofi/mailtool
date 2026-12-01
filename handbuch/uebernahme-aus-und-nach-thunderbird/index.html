@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Übernahme aus und nach Thunderbird – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="uebernahme-aus-und-nach-thunderbird">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Übernahme aus und nach Thunderbird</h1>
+<p>Im Menü <strong>Datei</strong>:</p>
+<ul>
+<li><strong>Aus Thunderbird importieren...</strong> übernimmt Konten, Ordner, Nachrichten,
+    Kennwörter, OpenPGP-Schlüssel und Adressbücher aus Thunderbird.</li>
+<li><strong>Nach Thunderbird exportieren...</strong> schreibt sie in ein Thunderbird-Profil
+    oder in eine Sicherung, die Thunderbird einlesen kann.</li>
+</ul>
+<p>Gibt es beim ersten Start noch kein Konto, findet Mail-Tool aber ein
+Thunderbird-Profil, bietet es die Übernahme gleich an.</p>
+<h2>Quelle bzw. Ziel</h2>
+<ul>
+<li><strong>Gefundenes Thunderbird-Profil</strong>: Mail-Tool sucht das installierte
+    Thunderbird (alle Profile des Windows-Benutzers, das Standardprofil zuerst)
+    und Thunderbird Portable (Ordner <code>PortableApps\ThunderbirdPortable</code> auf
+    allen Laufwerken sowie ein Ordner <code>ThunderbirdPortable</code> neben Mail-Tool).
+    Die Liste nennt Name, zuletzt verwendete Thunderbird-Version und Ordner.</li>
+<li><strong>Profilordner angeben</strong>: ein beliebiger Ordner, z. B. Thunderbird Portable
+    auf einem USB-Stick. Es genügt der Ordner <code>ThunderbirdPortable</code> (Mail-Tool
+    findet darin <code>Data\profile</code>) oder ein Ordner mit <code>profiles.ini</code>. Beim
+    Export darf es auch ein leerer Ordner sein; dann entsteht ein neues Profil.</li>
+<li><strong>Thunderbird-Sicherung (ZIP-Datei)</strong>: die Datei aus <strong>Extras → Exportieren</strong>
+    von Thunderbird (ab Version 102) bzw. eine von Mail-Tool erzeugte Sicherung
+    für <strong>Extras → Importieren</strong> in Thunderbird.</li>
+</ul>
+<p>Mit den Kästchen lässt sich der Umfang wählen: <strong>Konten und Einstellungen</strong>,
+<strong>Ordner und Nachrichten</strong>, <strong>Kennwörter</strong>, <strong>OpenPGP-Schlüssel</strong>,
+<strong>Adressbücher (Kontakte und Mailinglisten)</strong>. Vor dem
+Start zeigt eine Rückfrage, was gefunden wurde; danach läuft die Übernahme
+mit Fortschrittsanzeige und „Abbrechen“. Zum Schluss steht das Ergebnis Zeile
+für Zeile in einem Textfeld (mit dem Screenreader lesbar).</p>
+<h2>Was übernommen wird</h2>
+<ul>
+<li><strong>Konten</strong> (POP3 und IMAP): Name, Absender, Adresse, Signatur, Server für
+    Posteingang und Postausgang mit Port, Verschlüsselung und Benutzername,
+    Abrufeinstellungen (Nachrichten auf dem Server lassen, nach Tagen löschen,
+    automatisch abrufen, nur abonnierte Ordner). Feeds, Newsgruppen und andere
+    Kontoarten werden übersprungen und im Ergebnis genannt.</li>
+<li><strong>Ordner und Nachrichten</strong> von POP3-Konten und den Lokalen Ordnern, mit
+    Unterordnern sowie dem Status gelesen und beantwortet. Der Papierkorb
+    landet im Papierkorb. Nachrichten von IMAP-Konten liegen auf dem Server;
+    beim Import lädt Mail-Tool sie beim ersten Abgleich, beim Export Thunderbird.
+    Die Lokalen Ordner von Thunderbird werden zu eigenen Ordnern unter
+    „Lokale Ordner“; die eigenen Ordner von Mail-Tool kommen in Thunderbird
+    unter „Lokale Ordner“ (in ein vorhandenes Profil in den Ordner „Mail-Tool“).</li>
+<li><strong>Bereits geladene Nachrichten</strong> von POP3-Konten mit „Nachrichten auf dem
+    Server lassen“: Sie werden vermerkt und danach nicht noch einmal geladen.</li>
+<li><strong>Kennwörter</strong> der Konten. Hat Thunderbird ein <strong>Hauptpasswort</strong>, fragt
+    Mail-Tool danach; ohne Hauptpasswort (Abbrechen) wird alles andere
+    trotzdem übernommen.</li>
+<li><strong>OpenPGP-Schlüssel</strong>: öffentliche und geheime Schlüssel, die Akzeptanz
+    fremder Schlüssel und der eigene Schlüssel jeder Identität.<ul>
+<li>Thunderbird schützt geheime Schlüssel mit einem automatisch erzeugten
+    Kennwort. Beim <strong>Import</strong> legt man deshalb einmal ein neues Kennwort für
+    die übernommenen geheimen Schlüssel fest (zweimal eingeben); GnuPG fragt
+    es später bei jeder Verwendung über Pinentry ab.</li>
+<li>Beim <strong>Export</strong> fragt Pinentry das Kennwort jedes geheimen Schlüssels ab,
+    danach Mail-Tool noch einmal dasselbe Kennwort, damit Thunderbird den
+    Schlüssel mit seinem automatischen Kennwort schützen kann.</li>
+<li>Für OpenPGP muss GnuPG eingerichtet sein (siehe <a href="/handbuch/openpgp/">„OpenPGP“</a>).</li>
+</ul>
+</li>
+<li><strong>Adressbücher</strong> (ab 0.25): Kontakte mit Namen, Spitzname, beiden
+    Mailadressen, Telefonnummern, Firma, Anschrift, Webseite und Notizen sowie
+    die Mailinglisten mit ihren Mitgliedern.<ul>
+<li>Import: Das „Persönliche Adressbuch“ von Thunderbird kommt in das
+    Persönliche Adressbuch von Mail-Tool, die „Gesammelten Adressen“ in die
+    Gesammelten Adressen, jedes weitere Adressbuch in ein eigenes Adressbuch
+    gleichen Namens (wird bei Bedarf angelegt). Kontakte, deren Mailadresse im
+    Ziel schon steht, werden nicht doppelt angelegt; zu einer vorhandenen
+    Liste gleichen Namens kommen nur die fehlenden Mitglieder dazu.</li>
+<li>Export: umgekehrt; eigene Adressbücher kommen in das Thunderbird-
+    Adressbuch gleichen Namens oder werden dort neu angelegt.</li>
+<li>Thunderbird ab Version 78 (Adressbücher als <code>.sqlite</code>-Dateien), auch
+    über eine Sicherung (ZIP). Ältere Adressbücher (<code>.mab</code>, bis Thunderbird
+    68) und Netzwerk-Adressbücher (LDAP) nennt das Ergebnis, übernimmt sie
+    aber nicht; von CardDAV-Adressbüchern wird die Kopie auf dem Rechner
+    gelesen.</li>
+</ul>
+</li>
+</ul>
+<p>Vorhandenes bleibt unverändert: Konten mit gleichem Server und Benutzer
+werden nicht doppelt angelegt, schon vorhandene Nachrichten (gleiche
+Message-ID im selben Ordner) nicht doppelt gespeichert. Beim Export in ein
+vorhandenes Profil sichert Mail-Tool die bisherigen Einstellungen als
+<code>prefs-vor-mailtool-&lt;Datum&gt;.js</code> im Profilordner.</p>
+<h2>Thunderbird-Versionen</h2>
+<ul>
+<li><strong>bis 57</strong>: Kennwörter in <code>key3.db</code> mit <code>signons.sqlite</code> bzw.
+    <code>logins.json</code> (nur Import); OpenPGP über Enigmail mit GnuPG.</li>
+<li><strong>58 bis 77</strong>: Kennwörter in <code>key4.db</code> mit <code>logins.json</code>; OpenPGP über
+    Enigmail mit GnuPG.</li>
+<li><strong>78 bis 101</strong>: wie 58; OpenPGP eingebaut, geheime Schlüssel mit einem
+    automatisch erzeugten Kennwort.</li>
+<li><strong>102 bis 114</strong>: wie 78; zusätzlich Sicherung als ZIP über Extras →
+    Exportieren bzw. Importieren.</li>
+<li>
+<p><strong>ab 115</strong>: wie 102; geheime Schlüssel können ein eigenes Kennwort haben;
+    neuere Versionen verschlüsseln Kennwörter zusätzlich mit AES.</p>
+</li>
+<li>
+<p>Mail-Tool erkennt die Version am Profil und liest jede dieser Formen.</p>
+</li>
+<li><strong>Enigmail</strong> (bis Thunderbird 77): Die Schlüssel liegen im GnuPG-Ordner des
+    Windows-Benutzers; der Import holt sie von dort (geheime Schlüssel mit ihrem
+    bisherigen Kennwort über Pinentry). Ein Export in ein solches Profil
+    schreibt keine Schlüssel.</li>
+<li><strong>Eigenes Kennwort je Schlüssel</strong> (ab Thunderbird 115): Mail-Tool fragt
+    beim Import nach dem Kennwort dieses Schlüssels; „Abbrechen“ überspringt ihn.</li>
+<li><strong>Sicherung (ZIP)</strong>: Thunderbird übernimmt beim Einlesen einer Sicherung
+    Konten, Ordner und Nachrichten, aber keine Kennwörter und keine
+    OpenPGP-Schlüssel. Die Sicherung von Mail-Tool enthält beides trotzdem;
+    wer alles übernehmen will, exportiert direkt in einen Profilordner (oder
+    entpackt die Sicherung in einen leeren Profilordner). Thunderbird liest
+    Sicherungen nur bis 2 GB ein; Mail-Tool weist darauf hin.</li>
+</ul>
+<h2>Hinweise</h2>
+<ul>
+<li>Beim <strong>Export in ein Profil</strong> muss Thunderbird geschlossen sein; Mail-Tool
+    prüft das. Beim Import darf Thunderbird laufen.</li>
+<li>Ein <strong>neues Profil</strong> (leerer Ordner) startet so: Thunderbird Portable, wenn
+    der Ordner <code>ThunderbirdPortable\Data\profile</code> ist; ein installiertes
+    Thunderbird mit <code>thunderbird.exe -profile "&lt;Ordner&gt;"</code> oder über
+    <code>thunderbird.exe -P</code> → „Profil erstellen“ → diesen Ordner wählen.</li>
+<li>Ordnernamen mit Zeichen, die Windows in Dateinamen nicht erlaubt, werden
+    beim Export angepasst; das Ergebnis nennt sie.</li>
+<li>Konten mit Anmeldung über <strong>OAuth2</strong> (z. B. bei großen Anbietern) werden
+    in beide Richtungen als Anmeldung im Browser übernommen; beim ersten Abruf
+    fragt das jeweilige Programm nach der Anmeldung (siehe „Anmeldung im
+    Browser“).</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/s-mime/">Vorheriges Kapitel: S/MIME (Zertifikate, ab 0.24)</a>
+<a rel="next" href="/handbuch/einrichtungshilfe-fuer-gmail-microsoft-gmx-und-andere/">Nächstes Kapitel: Einrichtungshilfe für Gmail, Microsoft, GMX und andere (ab 0.29)</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

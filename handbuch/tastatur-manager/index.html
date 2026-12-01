@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tastatur-Manager (ab 0.25) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="tastatur-manager">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Tastatur-Manager (ab 0.25)</h1>
+<p>Im Menü <strong>Extras → Tastatur-Manager...</strong> lassen sich die Tastenkombinationen
+aller Befehle der Anwendung ändern. Das Fenster zeigt links einen Baum:</p>
+<ul>
+<li><strong>Allgemein (Hauptfenster)</strong>: nach Menüs gegliedert (Datei, Konten,
+    Nachricht, Ordner, Ansicht, Suche, Extras, Hilfe)</li>
+<li><strong>Viewer (Nachricht lesen)</strong>: Nachricht, Ansicht, Links, Anhänge, OpenPGP</li>
+<li><strong>Senden (Schreibfenster)</strong>: Senden, Entwurf, Adressbuch, Namen prüfen,
+    Rechtschreibung, Anhänge</li>
+<li><strong>Dialoge → Adressbuch</strong>: die Befehle des Adressbuch-Fensters (Datei,
+    Bearbeiten, Extras)</li>
+</ul>
+<p>Jeder Befehl steht als „Name: Tasten“ im Baum, so sagt der Screenreader die
+Belegung gleich mit an. Rechts daneben:</p>
+<ul>
+<li><strong>Tastenkombinationen des Befehls</strong>: die bis zu zwei Kombinationen des
+    gewählten Befehls</li>
+<li><strong>Hinzufügen...</strong>: Ein kleines Fenster nimmt die nächste Tastenkombination
+    auf (z. B. Strg+Umschalt+P) und sagt sie an; Eingabe übernimmt sie, Esc
+    bricht ab. Ist die Kombination im selben Bereich schon belegt, fragt
+    Mail-Tool, ob sie dort entfernt und dem neuen Befehl zugewiesen werden soll.</li>
+<li><strong>Entfernen</strong>: gewählte Kombination löschen</li>
+<li><strong>Standard für diesen Befehl</strong> / <strong>Alle zurücksetzen</strong>: Standardbelegung
+    wiederherstellen</li>
+</ul>
+<p>Nicht zuweisen lassen sich Tasten, die Windows oder das Bearbeiten von Text
+brauchen: Tab, Esc, F10, Kontextmenütaste, Alt+F4, Strg+F4, Alt+Leertaste,
+Einfg, Strg+C/V/X/Z, Pfeiltasten, Pos1, Ende, Bild auf/ab und Rücktaste ohne
+Strg oder Alt, sowie Buchstaben, Ziffern und Satzzeichen ohne Strg oder Alt
+(sonst ließe sich nicht mehr tippen). Ausnahmen sind Befehle, die nur in
+einem bestimmten Feld gelten, z. B. K / Umschalt+K für Links im Text des
+Viewers oder Eingabe in der Anhangsliste.</p>
+<p>Mit <strong>OK</strong> gilt die neue Belegung sofort in allen offenen Fenstern, die
+Menüs und die Knöpfe des Schreibfensters zeigen sie an. Gespeichert wird sie
+dauerhaft in <code>mailtool.ini</code> (Abschnitt <code>[Tastatur]</code>, nur die Abweichungen
+von der Standardbelegung). <strong>Abbrechen</strong> verwirft alle Änderungen.</p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/einstellungen/">Vorheriges Kapitel: Einstellungen (Extras → Einstellungen)</a>
+<a rel="next" href="/handbuch/debug-protokoll/">Nächstes Kapitel: Debug-Protokoll</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

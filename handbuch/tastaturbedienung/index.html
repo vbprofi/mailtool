@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tastaturbedienung – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="tastaturbedienung">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Tastaturbedienung</h1>
+<p>Alles ist ohne Maus erreichbar; jedes Eingabefeld hat eine Beschriftung mit
+Zugriffstaste (Alt+Buchstabe).</p>
+<p>Die Tabellen nennen die <strong>Standardbelegung</strong>. Ab 0.25 lässt sich jede
+Tastenkombination der Befehle im <strong>Tastatur-Manager</strong> (Extras →
+Tastatur-Manager...) ändern; die Menüs zeigen dann die eigene Belegung (siehe
+„Tastatur-Manager“).</p>
+<h2>Hauptfenster</h2>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tab / Umschalt+Tab, F6 / Umschalt+F6</td>
+<td>zwischen Baum und Liste wechseln (in der Liste steht der Fokus auf der zuletzt gewählten Nachricht dieses Ordners)</td>
+</tr>
+<tr>
+<td>Pfeil rechts / links (im Baum)</td>
+<td>Knoten auf- / zuklappen (wird gemerkt)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+Pfeil hoch / runter (im Baum)</td>
+<td>Konto bzw. Ordner nach oben / unten verschieben</td>
+</tr>
+<tr>
+<td>Eingabe</td>
+<td>Nachricht öffnen (im Ordner „Entwürfe“: weiterbearbeiten)</td>
+</tr>
+<tr>
+<td>Strg+N</td>
+<td>neue Nachricht</td>
+</tr>
+<tr>
+<td>Strg+O</td>
+<td>E-Mail-Datei (.eml) öffnen und im Viewer anzeigen</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+E</td>
+<td>ausgewählte Nachrichten als .eml-Dateien in die Zwischenablage (mit Strg+V im Explorer einfügen)</td>
+</tr>
+<tr>
+<td>Strg+R / Strg+Umschalt+R</td>
+<td>antworten / allen antworten</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+L</td>
+<td>an die Mailingliste antworten</td>
+</tr>
+<tr>
+<td>Strg+L</td>
+<td>weiterleiten (mit Anhängen)</td>
+</tr>
+<tr>
+<td>Strg+M</td>
+<td>als gelesen/ungelesen markieren</td>
+</tr>
+<tr>
+<td>Strg+J / Strg+Umschalt+J</td>
+<td>als Junk / als kein Junk markieren (der Junk-Filter lernt daraus)</td>
+</tr>
+<tr>
+<td>Strg+U</td>
+<td>Quelltext der Nachricht anzeigen</td>
+</tr>
+<tr>
+<td>Entf</td>
+<td>Nachricht in den Papierkorb (IMAP: Papierkorb des Kontos), im Papierkorb endgültig löschen; auf einem Konto oder Ordner: löschen. Danach steht der Fokus auf der folgenden Nachricht (war es die letzte: auf der neuen letzten)</td>
+</tr>
+<tr>
+<td>Buchstaben tippen (in der Liste)</td>
+<td>zur nächsten Nachricht springen, deren Betreff so beginnt</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+C / Strg+Umschalt+M</td>
+<td>Nachrichten in Ordner kopieren / verschieben</td>
+</tr>
+<tr>
+<td>Strg+A</td>
+<td>alle Nachrichten der Liste markieren</td>
+</tr>
+<tr>
+<td>F5 / Umschalt+F5</td>
+<td>gewähltes Konto / alle Konten abrufen</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+A</td>
+<td>Konto hinzufügen (Assistent; bis 0.30 Strg+Umschalt+N)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+N</td>
+<td>markierte Nachricht ansagen (ab 0.40, siehe <a href="/handbuch/ansagen/">„Ansagen“</a>)</td>
+</tr>
+<tr>
+<td>Alt+1 bis Alt+5</td>
+<td>Kopfzeile der markierten Nachricht ansagen: Von, An, Betreff, Datum, Anlagen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+S</td>
+<td>Status ansagen: online/offline, letzter Abruf, ungelesene Nachrichten, laufende Aufgaben (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+H / Strg+Umschalt+Leertaste</td>
+<td>Ansage-Verlauf / letzte Ansage wiederholen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+Z / Strg+Y</td>
+<td>Rückgängig / Wiederherstellen (ab 0.43, Menü Bearbeiten): Löschen, Verschieben, Kopieren, Einfügen, gelesen, Stern, Schlagwort, Junk, aus dem Papierkorb holen; nach dem Senden holt Strg+Z die noch wartende Nachricht zurück ins Schreibfenster (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+X / Strg+C / Strg+V</td>
+<td>Nachrichten ausschneiden / kopieren und im gewählten Ordner einfügen (verschieben bzw. kopieren; ab 0.43). Strg+C legt außerdem Absender, Betreff und Datum als Text in die Zwischenablage</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+G</td>
+<td>in der markierten Nachricht suchen: öffnet sie und markiert den Fund (ab 0.43)</td>
+</tr>
+<tr>
+<td>F3 / Umschalt+F3</td>
+<td>weitersuchen / rückwärts suchen: nächste bzw. vorige Nachricht der Liste mit dem Suchbegriff (Betreff, Absender, Empfänger; ab 0.43)</td>
+</tr>
+<tr>
+<td>Menü Suche → Adressen suchen…</td>
+<td>Adressbuch mit dem Fokus im Suchfeld öffnen (ab 0.43)</td>
+</tr>
+<tr>
+<td>Menü Extras → Offline und Stumm</td>
+<td>Offline: alle Verbindungen trennen; Stumm: alle Klänge aus (ab 0.43 getrennt)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+F</td>
+<td>Stern setzen bzw. entfernen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+1 bis Strg+5 / Strg+0</td>
+<td>Schlagwort Wichtig, Arbeit, Persönlich, To-Do, Später setzen bzw. entfernen / alle entfernen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+T</td>
+<td>Kalender (ab 0.41)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+I</td>
+<td>Erinnerungen: fällige Termine und Wiedervorlagen (ab 0.41)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+W</td>
+<td>Wiedervorlage der markierten Nachricht setzen, ändern oder entfernen (ab 0.41)</td>
+</tr>
+<tr>
+<td>Menü Nachricht → Lesebestätigung senden</td>
+<td>Lesebestätigung von Hand senden (ab 0.41)</td>
+</tr>
+<tr>
+<td>Menü Ordner → Sofort auf neue Nachrichten prüfen (IDLE)</td>
+<td>weiteren IMAP-Ordner wie den Posteingang sofort prüfen (ab 0.41)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Konto-Einstellungen bzw. Ordner umbenennen</td>
+</tr>
+<tr>
+<td>Alt+Eingabe</td>
+<td>Eigenschaften (Konto, Ordner)</td>
+</tr>
+<tr>
+<td>Menü Konten → Ablage umstellen…</td>
+<td>Ablage des gewählten Kontos wechseln (Einzeldateien, SQLite, mbox; ab 0.27)</td>
+</tr>
+<tr>
+<td>Menü Datei → Ordner komprimieren</td>
+<td>mbox-Dateien ohne gelöschte Nachrichten neu schreiben (ab 0.27)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+O</td>
+<td>neuer Ordner</td>
+</tr>
+<tr>
+<td>Strg+F</td>
+<td>Suche</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+B</td>
+<td>Adressbuch</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+K</td>
+<td>OpenPGP-Schlüssel verwalten</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Über Mail-Tool (mit GnuPG- und 7-Zip-Version)</td>
+</tr>
+<tr>
+<td>Menü Ansicht → Spalten und Sortierung…</td>
+<td>Spalten ein- und ausblenden, Reihenfolge und Sortierung (ab 0.25)</td>
+</tr>
+<tr>
+<td>Menü Ansicht → Nach Unterhaltungen gruppieren</td>
+<td>Gruppierung ein- und ausschalten (ab 0.26)</td>
+</tr>
+<tr>
+<td>Pfeil rechts (gruppiert, in der Liste)</td>
+<td>Unterhaltung erweitern; ist sie erweitert: zur ersten Antwort</td>
+</tr>
+<tr>
+<td>Pfeil links (gruppiert, in der Liste)</td>
+<td>auf einer Antwort: zur Nachricht, auf die sie antwortet; am Anfang: Unterhaltung reduzieren</td>
+</tr>
+<tr>
+<td>Umschalt+Plus („<em>“) bzw. Num</em></td>
+<td>alle Unterhaltungen erweitern</td>
+</tr>
+<tr>
+<td>Umschalt+Minus bzw. Num/</td>
+<td>alle Unterhaltungen reduzieren</td>
+</tr>
+<tr>
+<td>Menü Extras → Tastatur-Manager…</td>
+<td>Tastenkombinationen aller Befehle ändern (ab 0.25)</td>
+</tr>
+<tr>
+<td>Menü ? → Auf Update prüfen…</td>
+<td>neue Programmversion suchen und installieren</td>
+</tr>
+<tr>
+<td>Menü ? → Lizenzdatei einspielen…</td>
+<td>persönliche Lizenzdatei (.mtlic) einspielen</td>
+</tr>
+<tr>
+<td>Menü ? → Lizenzinformationen…</td>
+<td>Testphase bzw. Lizenz: Zustand, gültig bis</td>
+</tr>
+<tr>
+<td>Menü ? → Nutzungsbedingungen und Lizenz…</td>
+<td>Nutzungsbedingungen, Lizenz- und Haftungshinweise</td>
+</tr>
+</tbody>
+</table>
+<h2>Viewer</h2>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F6 / Umschalt+F6, Tab</td>
+<td>zwischen Text und Anhängen wechseln (im Text bzw. in den Kopfdaten: Anfang der Betreffzeile)</td>
+</tr>
+<tr>
+<td>Alt+N, S / Alt+N, E</td>
+<td>Nachricht speichern unter (.eml) / exportieren als (.eml, .txt, .html, .mbox, .emlx)</td>
+</tr>
+<tr>
+<td>Strg+1 / Strg+2</td>
+<td>Text-Ansicht (Einfügemarke am Anfang der Betreffzeile) / HTML-Ansicht (erst Kopfdaten, dann die Nachricht)</td>
+</tr>
+<tr>
+<td>Alt+A, K</td>
+<td>Textkodierung wählen (Automatisch oder eine feste Kodierung, wirkt sofort)</td>
+</tr>
+<tr>
+<td>Strg+H</td>
+<td>Kopfzeilen ein- oder ausblenden (bleibt dauerhaft so, gilt für alle Viewer)</td>
+</tr>
+<tr>
+<td>K / Umschalt+K (im Text bzw. in den Kopfdaten)</td>
+<td>zum nächsten bzw. vorigen Link springen; der Link wird angesagt</td>
+</tr>
+<tr>
+<td>Eingabe (an einem Link)</td>
+<td>Link im Standardbrowser öffnen (E-Mail-Adresse: neue Nachricht an sie)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+C</td>
+<td>Adresse des Links an der Einfügemarke kopieren</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+E</td>
+<td>Nachricht als .eml-Datei in die Zwischenablage</td>
+</tr>
+<tr>
+<td>Alt+L</td>
+<td>Menü Links: öffnen, nächster, vorheriger, Adresse kopieren, „Links ansagen“ ein/aus</td>
+</tr>
+<tr>
+<td>Strg+R, Strg+Umschalt+R, Strg+Umschalt+L, Strg+L</td>
+<td>antworten, allen antworten, an Liste antworten, weiterleiten</td>
+</tr>
+<tr>
+<td>Strg+U</td>
+<td>Quelltext</td>
+</tr>
+<tr>
+<td>Strg+D</td>
+<td>in den Papierkorb</td>
+</tr>
+<tr>
+<td>Alt+O</td>
+<td>Menü OpenPGP: entschlüsseln bzw. Unterschrift prüfen (E), angehängten Schlüssel importieren (S), Schlüsselverwaltung</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+K</td>
+<td>OpenPGP-Schlüssel verwalten</td>
+</tr>
+<tr>
+<td>Eingabe (in der Anhangsliste)</td>
+<td>Anhang öffnen (nach Rückfrage)</td>
+</tr>
+<tr>
+<td>Umschalt+F10 bzw. Kontextmenütaste (in der Anhangsliste)</td>
+<td>Kontextmenü: öffnen, speichern, alle speichern; bei einem öffentlichen OpenPGP-Schlüssel zusätzlich „Angehängten Schlüssel importieren“ (I)</td>
+</tr>
+<tr>
+<td>Strg+S / Strg+Umschalt+S</td>
+<td>Anhang speichern / alle speichern; ist unter Extras → Einstellungen → Lesen ein Ordner für Anlagen eingetragen, ohne Rückfrage dorthin (ab 0.43)</td>
+</tr>
+<tr>
+<td>F12 / Umschalt+F12</td>
+<td>Anhang speichern unter... / alle speichern unter... – immer mit Auswahl von Ordner bzw. Dateiname (ab 0.43)</td>
+</tr>
+<tr>
+<td>Alt+1 bis Alt+5</td>
+<td>Kopfzeile ansagen: Von, An, Betreff, Datum, Anlagen, ohne den Fokus zu verlassen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Z / Umschalt+Z (im Text)</td>
+<td>zum nächsten / vorigen Absatz, der kein Zitat ist; er wird angesagt (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+H / Strg+Umschalt+Leertaste</td>
+<td>Ansage-Verlauf / letzte Ansage wiederholen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+Z</td>
+<td>Senden rückgängig (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+F / F3 / Umschalt+F3</td>
+<td>im Text suchen / weitersuchen / rückwärts suchen (ab 0.43, Menü Suche; in der HTML-Ansicht wechselt Mail-Tool dafür zur Textansicht)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+W / Strg+Umschalt+T</td>
+<td>Wiedervorlage / Kalender (ab 0.41)</td>
+</tr>
+<tr>
+<td>Alt+T</td>
+<td>Menü Termin (nur bei Einladungen und Terminen): zusagen, vorläufig zusagen, absagen, in den Kalender übernehmen, Absage übernehmen (ab 0.41)</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>schließen</td>
+</tr>
+</tbody>
+</table>
+<h2>Nachricht verfassen</h2>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strg+Eingabe</td>
+<td>senden (ab 0.40 nach der eingestellten Verzögerung, siehe <a href="/handbuch/senden-postausgang-spaeter-senden-anlagen-erinnerung/">„Senden“</a>)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+Eingabe</td>
+<td>später senden: Zeitpunkt wählen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+T</td>
+<td>Textbaustein: Kürzel vor der Schreibmarke ersetzen, sonst Auswahl öffnen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Alt+I</td>
+<td>Lesebestätigung anfordern (ein/aus, ab 0.41)</td>
+</tr>
+<tr>
+<td>Alt+P</td>
+<td>später senden (Schaltfläche; bis 0.40 Alt+N, das nun wieder zur Nachricht springt)</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+S / Strg+Umschalt+H / Strg+Umschalt+Leertaste</td>
+<td>Status ansagen / Ansage-Verlauf / letzte Ansage wiederholen (ab 0.40)</td>
+</tr>
+<tr>
+<td>Strg+S</td>
+<td>als Entwurf speichern</td>
+</tr>
+<tr>
+<td>Strg+Umschalt+B</td>
+<td>Empfänger aus dem Adressbuch auswählen</td>
+</tr>
+<tr>
+<td>Strg+K</td>
+<td>Namen prüfen: Namen in An, Kopie, Blindkopie durch Adressen ersetzen</td>
+</tr>
+<tr>
+<td>Tippen in An, Kopie, Blindkopie</td>
+<td>Adressvorschläge aus dem Adressbuch erscheinen unter dem Feld (der Fokus bleibt im Feld)</td>
+</tr>
+<tr>
+<td>Pfeil runter / Pfeil hoch (im Empfängerfeld)</td>
+<td>in die Vorschläge wechseln (erster bzw. letzter Eintrag)</td>
+</tr>
+<tr>
+<td>Eingabe oder Tab (in den Vorschlägen)</td>
+<td>Vorschlag übernehmen; Eingabe im Feld übernimmt den ersten Vorschlag</td>
+</tr>
+<tr>
+<td>Esc (bei offenen Vorschlägen)</td>
+<td>Vorschläge schließen</td>
+</tr>
+<tr>
+<td>Alt+M</td>
+<td>Sicherheitsmethode wählen: OpenPGP oder S/MIME (ab 0.24)</td>
+</tr>
+<tr>
+<td>Alt+L / Alt+U / Alt+F</td>
+<td>verschlüsseln / unterschreiben / eigenen öffentlichen Schlüssel anfügen (nur OpenPGP) (ein/aus)</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Rechtschreibung prüfen (Betreff und Nachricht)</td>
+</tr>
+<tr>
+<td>Alt+F7 / Alt+Umschalt+F7</td>
+<td>zum nächsten / vorigen unbekannten Wort im Feld springen; es wird markiert und mit Vorschlägen angesagt (ab 0.21)</td>
+</tr>
+<tr>
+<td>Umschalt+F10 bzw. Kontextmenütaste (im Betreff oder in der Nachricht)</td>
+<td>Vorschläge für das Wort an der Schreibmarke, Wort ignorieren, zum Wörterbuch hinzufügen, Wörterbücher ein- und ausschalten, Bearbeiten-Befehle</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>schließen (bei ungesendetem Text Rückfrage: als Entwurf speichern?)</td>
+</tr>
+</tbody>
+</table>
+<p>Im Fenster <strong>Rechtschreibung</strong> (F7):</p>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pfeil hoch / runter (in den Vorschlägen)</td>
+<td>Vorschlag wählen; er erscheint unter „Ersetzen durch“</td>
+</tr>
+<tr>
+<td>Eingabe bzw. Alt+Ä</td>
+<td>ändern (gewählter Vorschlag oder eigener Text unter „Ersetzen durch“)</td>
+</tr>
+<tr>
+<td>Alt+A</td>
+<td>alle ändern (jedes Vorkommen in Betreff und Nachricht)</td>
+</tr>
+<tr>
+<td>Alt+I / Alt+G</td>
+<td>ignorieren / in dieser Nachricht immer ignorieren</td>
+</tr>
+<tr>
+<td>Alt+H</td>
+<td>zum eigenen Wörterbuch hinzufügen</td>
+</tr>
+<tr>
+<td>Alt+W</td>
+<td>Wörterbücher verwalten</td>
+</tr>
+<tr>
+<td>Alt+N / Alt+Z / Alt+D / Alt+V</td>
+<td>zum falschen Wort / zum Zusammenhang / zu „Ersetzen durch“ / zu den Vorschlägen</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Prüfung beenden</td>
+</tr>
+</tbody>
+</table>
+<h2>Adressbuch</h2>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F6 / Umschalt+F6, Tab</td>
+<td>zwischen Adressbüchern, Suchfeld und Kontakten wechseln</td>
+</tr>
+<tr>
+<td>Strg+F</td>
+<td>ins Suchfeld (die Liste filtert beim Tippen)</td>
+</tr>
+<tr>
+<td>Eingabe</td>
+<td>im Suchfeld: zur Liste; in der Liste: Kontakt bearbeiten</td>
+</tr>
+<tr>
+<td>Alt+Eingabe, F2</td>
+<td>Eigenschaften; im Baum: Liste bearbeiten bzw. Adressbuch umbenennen</td>
+</tr>
+<tr>
+<td>Entf</td>
+<td>Kontakt löschen; in einer Liste: aus der Liste nehmen; im Baum: Liste bzw. eigenes Adressbuch löschen</td>
+</tr>
+<tr>
+<td>Strg+N</td>
+<td>neuer Kontakt</td>
+</tr>
+<tr>
+<td>Strg+L</td>
+<td>neue Liste</td>
+</tr>
+<tr>
+<td>Strg+M</td>
+<td>Nachricht an die gewählten Kontakte bzw. die gewählte Liste</td>
+</tr>
+<tr>
+<td>Strg+A</td>
+<td>alle Kontakte der Liste markieren</td>
+</tr>
+<tr>
+<td>Umschalt+F10, Kontextmenütaste</td>
+<td>Kontextmenü</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Suchfeld leeren, sonst schließen</td>
+</tr>
+</tbody>
+</table>
+<h2>Empfänger auswählen (aus dem Verfassen-Fenster)</h2>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tippen im Suchfeld</td>
+<td>Kontakte und Listen filtern</td>
+</tr>
+<tr>
+<td>Eingabe in der Liste</td>
+<td>zu „An“ hinzufügen</td>
+</tr>
+<tr>
+<td>Alt+A, Alt+K, Alt+B</td>
+<td>zu An, Kopie, Blindkopie hinzufügen</td>
+</tr>
+<tr>
+<td>Entf in „Ausgewählte Empfänger“</td>
+<td>Eintrag wieder entfernen</td>
+</tr>
+<tr>
+<td>OK</td>
+<td>Empfänger in die Felder übernehmen (an vorhandene angehängt)</td>
+</tr>
+</tbody>
+</table>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/aufbau-der-oberflaeche/">Vorheriges Kapitel: Aufbau der Oberfläche</a>
+<a rel="next" href="/handbuch/konten/">Nächstes Kapitel: Konten</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

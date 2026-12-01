@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adressbuch – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="adressbuch">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Adressbuch</h1>
+<ul>
+<li><strong>Eigene Datei</strong> <code>data\addressbook.db</code>, unabhängig vom Index der
+    Nachrichten. Lässt sich mit dem Programm auf den USB-Stick mitnehmen.</li>
+<li><strong>Adressbücher:</strong> „Persönliches Adressbuch“ und „Gesammelte Adressen“ sind
+    fest vorhanden; eigene Adressbücher (z. B. „Verein“) lassen sich anlegen,
+    umbenennen und löschen. „Alle Adressbücher“ zeigt alles zusammen.</li>
+<li><strong>Kontakte:</strong> Vorname, Nachname, Anzeigename, Spitzname, zwei
+    Mailadressen, Telefon geschäftlich, privat und mobil, Firma, Anschrift,
+    Internetseite, Notizen. Verschieben und Kopieren zwischen Adressbüchern.</li>
+<li><strong>Listen</strong> (Verteilerlisten, bei Outlook Express „Gruppen“): Name,
+    Spitzname, Beschreibung, Mitglieder aus demselben Adressbuch. Ein Kontakt
+    kann in mehreren Listen stehen; wird er gelöscht, verschwindet er aus allen.</li>
+<li><strong>Suche</strong> im gewählten Adressbuch über Name, Spitzname, Mailadressen und
+    Firma, ohne Beachtung der Groß-/Kleinschreibung (auch bei Umlauten).</li>
+<li><strong>Automatisch sammeln</strong> (Adressbuch → Extras):<ul>
+<li>„Empfänger gesendeter Nachrichten sammeln“ (eingeschaltet): Jede Adresse,
+    an die erfolgreich gesendet wurde und die noch in keinem Adressbuch steht,
+    kommt nach „Gesammelte Adressen“. Bekannte Adressen werden nur als
+    „benutzt“ vermerkt. Eigene Kontoadressen werden nie gesammelt.</li>
+<li>„Absender empfangener Nachrichten sammeln“ (ausgeschaltet): sammelt beim
+    Abruf auch die Absender – Vorsicht, damit landen auch Werbeabsender im
+    Adressbuch.</li>
+</ul>
+</li>
+<li><strong>Namen auflösen:</strong> Steht in An, Kopie oder Blindkopie ein Eintrag ohne @,
+    sucht das Programm beim Senden (oder mit Strg+K) im Adressbuch, in dieser
+    Reihenfolge: Spitzname, Name einer Liste, Anzeigename, dann Teil von Name,
+    Adresse oder Firma. Ein eindeutiger Treffer wird eingesetzt, eine Liste wird
+    zu ihren Mitgliedern; bei mehreren Treffern fragt ein Dialog nach. Doppelte
+    Empfänger entfallen. Vorschläge schon beim Tippen: siehe <a href="/handbuch/schreiben/">„Schreiben“</a>.</li>
+<li><strong>Absender ins Adressbuch aufnehmen:</strong> öffnet den Kontaktdialog mit Name
+    und Adresse vorbelegt. Steht die Adresse schon unter „Gesammelte Adressen“,
+    wird der Kontakt ins persönliche Adressbuch geholt.</li>
+<li><strong>Import</strong> (Datei → Importieren) in das gewählte Adressbuch:<ul>
+<li>vCard (.vcf) Version 2.1 bis 4.0, auch mehrere Karten in einer Datei,
+    quoted-printable und Windows-Zeichensätze (Outlook Express, Thunderbird,
+    Smartphones)</li>
+<li>CSV aus Thunderbird, Outlook Express und Outlook (deutsch und englisch,
+    Trennzeichen Komma, Semikolon oder Tab, UTF-8 oder Windows-1252); die
+    Spalten werden an ihren Überschriften erkannt</li>
+<li>Kontakte mit einer Adresse, die im Ziel-Adressbuch schon steht, werden
+    übersprungen</li>
+</ul>
+</li>
+<li><strong>Export</strong> (Datei → Exportieren) des gewählten Adressbuchs bzw. der
+    gewählten Liste als vCard 3.0 oder als CSV (UTF-8; deutsche Fassung mit
+    Semikolon und Thunderbird-Spaltennamen, englische mit Komma). Werte, die ein
+    Tabellenprogramm als Formel ausführen würde, bekommen ein ' vorangestellt.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/rechtschreibung-und-woerterbuecher/">Vorheriges Kapitel: Rechtschreibung und Wörterbücher (ab 0.20)</a>
+<a rel="next" href="/handbuch/ordner-und-papierkorb/">Nächstes Kapitel: Ordner und Papierkorb</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

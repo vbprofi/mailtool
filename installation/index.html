@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Installation und erster Start – Mail-Tool</title>
+    <meta name="description" content="Schritt für Schritt: Mail-Tool herunterladen, entpacken, starten und das erste Mailkonto einrichten.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="installation">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/" aria-current="page">Installation</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<h1>Installation und erster Start</h1>
+<p class="lead">Mail-Tool muss nicht installiert werden. Sie entpacken es in einen Ordner, starten es, und ein Assistent führt Sie zum ersten Postfach. Rechnen Sie mit etwa zehn Minuten.</p>
+
+<nav aria-label="Inhalt dieser Seite">
+<ol>
+<li><a href="#herunterladen">Herunterladen</a></li>
+<li><a href="#entpacken">Entpacken</a></li>
+<li><a href="#starten">Das richtige Programm starten</a></li>
+<li><a href="#thunderbird">Aus Thunderbird übernehmen (wenn vorhanden)</a></li>
+<li><a href="#konto">Das erste Mailkonto einrichten</a></li>
+<li><a href="#openpgp">OpenPGP einrichten (freiwillig)</a></li>
+<li><a href="#bedienen">Die ersten Handgriffe</a></li>
+<li><a href="#lizenz">Testphase und Lizenz</a></li>
+<li><a href="#usb">Tipp: Mail-Tool auf dem USB-Stick</a></li>
+</ol>
+</nav>
+
+<h2 id="herunterladen">1. Herunterladen</h2>
+<p>Laden Sie <a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip (Version 0.44)</a> herunter. Ihr Browser legt die Datei normalerweise im Ordner „Downloads“ ab.</p>
+
+<h2 id="entpacken">2. Entpacken</h2>
+<ol>
+<li>Legen Sie einen eigenen Ordner für Mail-Tool an, zum Beispiel <code>C:\Mail-Tool</code> oder <code>Dokumente\Mail-Tool</code>.
+<strong>Bitte nicht nach <code>C:\Programme</code></strong>: Dort darf das Programm seine eigenen Dateien nicht ersetzen, und Updates würden scheitern.</li>
+<li>Öffnen Sie im Explorer den Ordner „Downloads“, wählen Sie <code>mail-tool.zip</code> aus und drücken Sie die <kbd>Kontextmenütaste</kbd> (oder <kbd>Umschalt</kbd>+<kbd>F10</kbd>).</li>
+<li>Wählen Sie „Alle extrahieren…“, geben Sie als Ziel Ihren neuen Ordner ein und bestätigen Sie mit „Extrahieren“.</li>
+</ol>
+<p class="note">Falls Windows beim ersten Start meldet „Der Computer wurde durch Windows geschützt“ (SmartScreen): Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“. Diese Meldung erscheint bei neuen Programmen, die Windows noch nicht kennt.</p>
+
+<h2 id="starten">3. Das richtige Programm starten</h2>
+<p>Im Ordner liegen drei Programmdateien. Sie nutzen alle dieselben Daten; Sie können also jederzeit wechseln.</p>
+<table>
+<thead><tr><th scope="col">Ihr Windows</th><th scope="col">Diese Datei starten</th></tr></thead>
+<tbody>
+<tr><td>64 Bit (die meisten aktuellen PCs und Laptops)</td><td><code>mailtool.exe</code></td></tr>
+<tr><td>32 Bit (ältere Rechner)</td><td><code>mailtool_x86.exe</code></td></tr>
+<tr><td>ARM-Prozessor, z. B. Snapdragon</td><td><code>mailtool_arm64.exe</code> (läuft ohne Emulation, schneller und sparsamer)</td></tr>
+</tbody>
+</table>
+<p>Welche Art Sie haben, steht unter <strong>Einstellungen → System → Info → Systemtyp</strong>. Im Zweifel starten Sie einfach <code>mailtool.exe</code>.</p>
+<p>Beim allerersten Start nennt Mail-Tool das Ende Ihrer 14-tägigen Testphase. Danach fragt es, ob ein Mailkonto eingerichtet werden soll.</p>
+
+<h2 id="thunderbird">4. Aus Thunderbird übernehmen (wenn vorhanden)</h2>
+<p>Findet Mail-Tool auf Ihrem Rechner ein Thunderbird-Profil (auch Thunderbird Portable), bietet es an, alles daraus zu übernehmen. Wählen Sie mit den Kontrollkästchen aus, was mitkommen soll:</p>
+<ul>
+<li>Konten und Einstellungen</li>
+<li>Ordner und Nachrichten</li>
+<li>Kennwörter (hat Thunderbird ein Hauptpasswort, fragt Mail-Tool danach)</li>
+<li>OpenPGP-Schlüssel</li>
+<li>Adressbücher mit Kontakten und Mailinglisten</li>
+</ul>
+<p>Eine Rückfrage zeigt, was gefunden wurde. Danach läuft die Übernahme mit Fortschrittsanzeige. Zum Schluss steht das Ergebnis Zeile für Zeile in einem Textfeld, das Ihr Screenreader vorlesen kann. Thunderbird darf dabei geöffnet bleiben.</p>
+<p>Haben Sie alles übernommen, können Sie direkt bei <a href="#bedienen">„Die ersten Handgriffe“</a> weiterlesen. Mehr dazu im Handbuch unter <a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a>.</p>
+
+<h2 id="konto">5. Das erste Mailkonto einrichten</h2>
+<p>Der Assistent „Neues Mailkonto“ (später jederzeit über <strong>Konten → Konto hinzufügen</strong> oder <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>A</kbd>) hat vier Schritte:</p>
+<ol>
+<li><strong>Name, Mailadresse, Kennwort.</strong> Sobald Sie das Feld „E-Mail-Adresse“ mit <kbd>Tab</kbd> verlassen, erkennt Mail-Tool bekannte Anbieter.</li>
+<li><strong>Posteingang:</strong> IMAP oder POP3, Server, Port, Sicherheit, Benutzername. Für bekannte Anbieter ist alles schon ausgefüllt.</li>
+<li><strong>Postausgang (SMTP):</strong> ebenfalls meist schon ausgefüllt.</li>
+<li><strong>Art der Ablage:</strong> Vorgeschlagen ist „mbox-Dateien wie Thunderbird“, die schnellste Ablage. Wenn Sie unsicher sind, lassen Sie es dabei. Sie lässt sich jederzeit unter <strong>Konten → Ablage umstellen</strong> ändern.</li>
+</ol>
+<p>Mit der Schaltfläche <strong>„Zugangsdaten prüfen“</strong> meldet sich Mail-Tool probeweise an, ohne etwas zu speichern. So wissen Sie sofort, ob alles stimmt.</p>
+
+<h3>Gmail, Outlook.com, GMX, WEB.DE, Yahoo, iCloud</h3>
+<p>Viele Anbieter lassen Mail-Programme nicht mehr mit dem normalen Kennwort zu. Für diese Anbieter öffnet sich automatisch die <strong>Einrichtungshilfe</strong>. Der Fokus steht auf dem Text mit den Schritten für Ihren Anbieter, und Ihr Screenreader liest ihn vor.</p>
+<ul>
+<li><strong>Gmail:</strong> Am zuverlässigsten ist ein <strong>App-Passwort</strong>. Es läuft nicht ab, setzt aber voraus, dass in Ihrem Google-Konto die Bestätigung in zwei Schritten eingeschaltet ist. Die Schaltfläche <strong>„App-Passwort im Browser erstellen…“</strong> (<kbd>Alt</kbd>+<kbd>A</kbd>) öffnet direkt die Seite von Google. Dort einen Namen eintragen (z. B. Mail-Tool), „Erstellen“ wählen und das Passwort mit <kbd>Strg</kbd>+<kbd>C</kbd> kopieren. Mail-Tool erkennt es, trägt es ein, leert die Zwischenablage und gibt einen Ton aus. Schritt für Schritt: <a href="/handbuch/gmail-mit-app-passwort/">Gmail mit App-Passwort</a>.</li>
+<li><strong>Microsoft</strong> (Outlook.com, Hotmail, Live): nur mit „Im Browser anmelden“. Mail-Tool öffnet die Anmeldeseite in Ihrem gewohnten Browser. Melden Sie sich dort an, erlauben Sie den Zugriff und kehren Sie mit <kbd>Alt</kbd>+<kbd>Tab</kbd> zurück. Mail-Tool speichert kein Kennwort, sondern nur eine verschlüsselte Anmeldung.</li>
+<li><strong>Yahoo, iCloud, GMX/WEB.DE mit Zwei-Faktor-Anmeldung:</strong> ebenfalls mit App-Passwort. Die Schaltflächen <kbd>Alt</kbd>+<kbd>1</kbd> bis <kbd>Alt</kbd>+<kbd>3</kbd> in der Einrichtungshilfe öffnen die richtigen Seiten des Anbieters; das kopierte Passwort übernimmt Mail-Tool wie oben.</li>
+<li><strong>GMX und WEB.DE:</strong> Erst im Postfach im Browser „POP3 und IMAP Zugriff erlauben“ einschalten. Achtung: Die Sicherheitsabfrage des Anbieters dabei ist mit Screenreader möglicherweise nicht bedienbar – holen Sie sich hierfür gegebenenfalls einmal sehende Hilfe.</li>
+</ul>
+<p>Öffnet sich die Einrichtungshilfe nicht von selbst, erreichen Sie sie im Assistenten mit <kbd>Alt</kbd>+<kbd>H</kbd>. Mit <strong>„Übernehmen“</strong> (<kbd>Alt</kbd>+<kbd>N</kbd>) trägt die Hilfe alles in den Assistenten ein. Ausführlich: <a href="/handbuch/einrichtungshilfe-fuer-gmail-microsoft-gmx-und-andere/">Einrichtungshilfe im Handbuch</a>.</p>
+
+<h2 id="openpgp">6. OpenPGP einrichten (freiwillig)</h2>
+<p>Nach dem ersten Konto fragt Mail-Tool, ob es OpenPGP für verschlüsselte Mails gleich mit einrichten soll. Mit „Ja“ lädt es „GnuPG für Windows“ von gnupg.org herunter, prüft die digitale Signatur und legt es im Ordner <code>pgp</code> neben dem Programm ab – ohne Installation und ohne Administratorrechte. Mit „Nein“ können Sie das später unter <strong>Extras → Einstellungen</strong>, Registerkarte <strong>Sicherheit</strong>, nachholen.</p>
+
+<h2 id="bedienen">7. Die ersten Handgriffe</h2>
+<p>Das Hauptfenster hat links den Ordnerbaum und rechts die Nachrichtenliste. Die wichtigsten Tasten für den Anfang:</p>
+<table>
+<thead><tr><th scope="col">Taste</th><th scope="col">Was passiert</th></tr></thead>
+<tbody>
+<tr><td><kbd>Tab</kbd> oder <kbd>F6</kbd></td><td>zwischen Ordnerbaum und Nachrichtenliste wechseln</td></tr>
+<tr><td><kbd>F5</kbd> / <kbd>Umschalt</kbd>+<kbd>F5</kbd></td><td>gewähltes Konto / alle Konten abrufen</td></tr>
+<tr><td><kbd>Eingabe</kbd></td><td>Nachricht öffnen; <kbd>Esc</kbd> schließt sie wieder</td></tr>
+<tr><td><kbd>K</kbd> / <kbd>Umschalt</kbd>+<kbd>K</kbd> (im Viewer)</td><td>zum nächsten / vorigen Link springen</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>N</kbd></td><td>neue Nachricht schreiben</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>R</kbd></td><td>antworten</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Eingabe</kbd></td><td>Nachricht senden (im Schreibfenster). Sie geht nach 10 Sekunden hinaus; bis dahin holt <kbd>Strg</kbd>+<kbd>Z</kbd> sie zurück</td></tr>
+<tr><td><kbd>F7</kbd></td><td>Rechtschreibung prüfen (im Schreibfenster)</td></tr>
+<tr><td><kbd>Entf</kbd></td><td>Nachricht in den Papierkorb; <kbd>Strg</kbd>+<kbd>Z</kbd> macht es rückgängig</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd></td><td>markierte Nachricht ansagen (Betreff, Absender, Datum, Anhang)</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>1</kbd> bis <kbd>Alt</kbd>+<kbd>5</kbd></td><td>einzelne Kopfzeile ansagen: Von, An, Betreff, Datum, Anlagen</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>S</kbd></td><td>Status ansagen: online, letzter Abruf, ungelesene Nachrichten</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>H</kbd></td><td>Ansage-Verlauf: verpasste Ansagen nachlesen</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>F</kbd></td><td>Suche</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>B</kbd></td><td>Adressbuch</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Über Mail-Tool (Version)</td></tr>
+</tbody>
+</table>
+<p>Alle Tasten finden Sie im Handbuch unter <a href="/handbuch/tastaturbedienung/">Tastaturbedienung</a>. Jede davon können Sie im <a href="/handbuch/tastatur-manager/">Tastatur-Manager</a> ändern.</p>
+<p><strong>Ansagen:</strong> Mail-Tool sagt neue Nachrichten, Fehler und vieles mehr selbst an – über JAWS, NVDA oder die Windows-Sprachausgabe. Was wie ausführlich angesagt wird, stellen Sie unter <strong>Extras → Ansagen → Einstellungen</strong> ein. Damit NVDA die Ansagen direkt spricht (auch auf der Braillezeile), liegt dem Paket der NVDA Controller Client im Ordner <code>nvda</code> bei – lassen Sie diesen Ordner einfach neben dem Programm. Mehr dazu im Kapitel <a href="/handbuch/ansagen/">Ansagen</a>.</p>
+<p><strong>Updates</strong> müssen Sie nicht einrichten: Bei jedem Start sieht Mail-Tool nach einer neuen Version und meldet sich nur, wenn es eine gibt.</p>
+
+<h2 id="lizenz">8. Testphase und Lizenz</h2>
+<p>Die ersten 14 Tage sind alle Funktionen frei. Drei Tage vor dem Ende erinnert Mail-Tool Sie. Danach brauchen Sie für den Abruf eine persönliche Lizenzdatei (<code>.mtlic</code>), die es für ein Jahr gegen eine Spende von 20 € gibt. Eingespielt wird sie über <strong>? → Lizenzdatei einspielen…</strong>. Alles Weitere unter <a href="/spenden/">Spenden und Lizenz</a>.</p>
+
+<h2 id="usb">9. Tipp: Mail-Tool auf dem USB-Stick</h2>
+<p>Kopieren Sie einfach den ganzen Mail-Tool-Ordner auf einen USB-Stick. Damit Ihre Kennwörter auch an fremden Rechnern funktionieren, richten Sie unter <strong>Extras → Hauptpasswort</strong> ein Hauptpasswort ein. Ohne Hauptpasswort sind die Kennwörter an Ihr Windows-Benutzerkonto gebunden. Das Hauptpasswort schützt nur die Kennwörter, nicht die Nachrichten: Für einen Stick, der verloren gehen kann, ist zusätzlich eine Verschlüsselung wie BitLocker To Go oder VeraCrypt sinnvoll.</p>
+
+<h2>Sichern Sie Ihre Daten</h2>
+<p>Alle Nachrichten, Kontakte und Einstellungen liegen im Unterordner <code>data</code> und in <code>mailtool.ini</code>. Kopieren Sie den ganzen Mail-Tool-Ordner regelmäßig an einen sicheren Ort – besonders vor Updates, Importen und dem Löschen von Nachrichten auf dem Server.</p>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

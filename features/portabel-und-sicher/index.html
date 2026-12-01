@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portabel, schnell und sicher – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="portabel-und-sicher">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/" aria-current="page">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/features/">Funktionen</a></p>
+<h1>Portabel, schnell und sicher</h1>
+<h2>Ein Ordner für alles</h2>
+<p>Mail-Tool braucht keine Installation. Programm, Einstellungen, Nachrichten und Adressbuch liegen in einem Ordner – passt auf jeden USB-Stick und lässt sich mit einer einfachen Kopie sichern.</p>
+<h2>Drei Arten der Ablage</h2>
+<ul>
+<li><strong>mbox wie Thunderbird:</strong> die schnellste Ablage, gerade bei vielen Nachrichten.</li>
+<li><strong>SQLite:</strong> alle Nachrichten in einer Datei.</li>
+<li><strong>Einzeldateien:</strong> jede Nachricht als .eml und lesbarer Text, Anhänge als Originaldateien – mit dem Explorer durchsuchbar.</li>
+</ul>
+<p>Die Ablage lässt sich jederzeit umstellen, mit Fortschritt und abbrechbar.</p>
+<h2>Sicherheit ohne Fachchinesisch</h2>
+<ul>
+<li>Verbindungen verschlüsselt mit <strong>TLS ab Version 1.2</strong> (unverschlüsselt nur nach ausdrücklicher Bestätigung); bei STARTTLS kein stiller Rückfall auf Klartext.</li>
+<li><strong>Zertifikate</strong> werden geprüft; bei Problemen erklärt ein Dialog den Grund. „Ablehnen“ ist voreingestellt.</li>
+<li><strong>Kennwörter</strong> schützt Windows – oder ein <strong>Hauptpasswort</strong> mit AES-256, ideal für den USB-Stick.</li>
+<li>Den <strong>Datenordner</strong> auf der Festplatte schützt Mail-Tool mit Windows-Zugriffsrechten, sodass andere Benutzer des PCs Ihre Nachrichten nicht öffnen können; wahlweise verschlüsselt Windows ihn zusätzlich (EFS).</li>
+<li><strong>HTML-Mails</strong> werden bereinigt: keine Skripte, keine nachgeladenen Bilder, keine Zählpixel.</li>
+<li><strong>Updates</strong> werden per Prüfsumme kontrolliert. Die alte Version wird gesichert und bei Problemen wiederhergestellt.</li>
+</ul>
+<p>Mehr dazu: <a href="/handbuch/ablage-der-daten/">Ablage der Daten</a> · <a href="/handbuch/sicherheit/">Sicherheit</a> · <a href="/handbuch/programm-updates/">Programm-Updates</a></p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/features/kalender/">Vorherige Funktion: Kalender, Einladungen und Wiedervorlage</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

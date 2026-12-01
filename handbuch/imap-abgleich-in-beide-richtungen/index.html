@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IMAP: Abgleich in beide Richtungen – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="imap-abgleich-in-beide-richtungen">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>IMAP: Abgleich in beide Richtungen</h1>
+<ul>
+<li>Ordner anlegen, umbenennen, verschieben und löschen wirkt auf dem Server;
+    gelöschte Ordner und Nachrichten wandern in den Papierkorb des Kontos.</li>
+<li>Verschieben, Kopieren, gelesen/ungelesen und beantwortet werden sofort an
+    den Server übertragen; Änderungen anderer Programme (z. B. am Handy) werden
+    beim nächsten Abgleich übernommen.</li>
+<li>Gesendete Nachrichten kommen auch in „Gesendet“ des Servers, Entwürfe in
+    dessen „Entwürfe“ (für Gmail abschaltbar: Konto-Einstellungen → „Abgleich
+    mit dem Server...“).</li>
+<li>Ist der Server nicht erreichbar, bleiben Änderungen vorgemerkt und werden
+    später übertragen, auch nach einem Neustart.</li>
+<li><strong>IMAP IDLE (Push):</strong> neue Nachrichten im Posteingang erscheinen sofort
+    (abschaltbar unter Extras → Einstellungen). Ab 0.41 auch für bis zu vier
+    weitere Ordner je Konto: Ordner wählen, Ordner → „Sofort auf neue
+    Nachrichten prüfen (IDLE)“ (Häkchen). Jeder dieser Ordner hält eine eigene
+    Verbindung zum Server; manche Anbieter begrenzen die Zahl der Verbindungen.</li>
+<li><strong>Ordner abonnieren</strong> (Ordner → „Ordner abonnieren...“): Liste aller Ordner
+    des Servers mit Kontrollkästchen; Standardordner sind immer abonniert.</li>
+<li>IMAP4rev1 und IMAP4rev2 werden automatisch gewählt; die Konto-Eigenschaften
+    (Alt+Eingabe) zeigen die gewählte Version.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/nachrichtenfilter-und-junk-filter/">Vorheriges Kapitel: Nachrichtenfilter und Junk-Filter (Menü Extras)</a>
+<a rel="next" href="/handbuch/pop3-abgleich-mit-dem-server/">Nächstes Kapitel: POP3: Abgleich mit dem Server</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

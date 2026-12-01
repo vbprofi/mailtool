@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>Changelog – Mail-Tool</title>
+<link>https://mailtool.github.io/changelogs/</link>
+<description>Änderungen in jeder Version von Mail-Tool</description>
+<language>de-de</language>
+<item>
+<title>Version 0.44</title>
+<link>https://mailtool.github.io/changelogs/version-0-44/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-44/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Mit NVDA (ohne Controller Client) und der Windows-Sprachausgabe hatte Mail-Tool keine Ansagen gesprochen, z. B. keine Rechtschreibfehler beim Schreiben (nur der Klang kam); die Meldungen über UI Automation kamen vom fokussierten Eingabefeld, und solche Meldungen verwerfen beide Screenreader. <strong>Behoben:</strong> Ansagen macht jetzt: Die Meldungen kommen von einem eigenen UI-Automation-Element im aktiven Fenster, das NVDA und die Sprachausgabe annehmen.</li>
+<li><strong>Fehler:</strong> Der Dialog Extras → Ansagen → Einstellungen hatte die Erkennung vom Programmstart gezeigt und die Windows-Sprachausgabe nicht genannt. <strong>Behoben:</strong> Erkennung macht jetzt: Beim Öffnen wird neu erkannt; die Anzeige nennt die Windows-Sprachausgabe und sagt, ob NVDA ohne nvdaControllerClient.dll läuft oder über sie nicht antwortet.</li>
+<li><strong>Neu:</strong> Mail-Tool findet nvdaControllerClient.dll auch direkt im Programmordner und unter den älteren Namen nvdaControllerClient64.dll bzw. 32.dll; im Debug-Protokoll (Stufe „alles“) steht, welche DLL geladen wurde oder warum nicht.</li>
+<li><strong>Fehler:</strong> Wurde das Debug-Protokoll erst während der Sitzung eingeschaltet, hatte es nichts zur Screenreader-Erkennung enthalten, und im Kopf stand noch „Offline (Stumm)“ als ein Eintrag. <strong>Behoben:</strong> Protokoll macht jetzt: Der Kopf nennt „Ansagen“ (was erkannt wurde und über welchen Weg gesprochen wird) und den geladenen NVDA Controller Client, dazu „Offline“ und „Stumm“ getrennt; jede Änderung der Erkennung steht als Eintrag „Screenreader: …“, das Öffnen des Dialogs Ansagen als „Ansagen-Dialog: …“.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.43</title>
+<link>https://mailtool.github.io/changelogs/version-0-43/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-43/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Menü Bearbeiten mit Rückgängig (Strg+Z) und Wiederherstellen (Strg+Y), z. B. „Rückgängig: Nachricht löschen“, für Löschen, Verschieben, Kopieren, Einfügen, gelesen, Stern, Schlagwort, Junk und aus dem Papierkorb holen (bei IMAP auch auf dem Server); Strg+Z holt weiterhin auch eine gerade gesendete, noch wartende Nachricht zurück.</li>
+<li><strong>Neu:</strong> Ausschneiden (Strg+X), Kopieren (Strg+C) und Einfügen (Strg+V) von Nachrichten in einen anderen Ordner; Löschen (Entf) und Alles auswählen (Strg+A) stehen ebenfalls im Menü Bearbeiten.</li>
+<li><strong>Neu:</strong> Menü Suche: „In dieser Nachricht suchen...“ (Strg+Umschalt+G, im Viewer Strg+F), „Weitersuchen“ (F3), „Rückwärts suchen“ (Umschalt+F3) und „Adressen suchen...“.</li>
+<li><strong>Neu:</strong> Extras → Offline und Stumm: „Offline“ trennt jetzt alle Verbindungen (Abrufe auch mit F5, Ordnerabgleich, Übertragungen, IDLE; neue Nachrichten warten im Postausgang), „Stumm“ schaltet getrennt davon alle Klänge und Signaltöne aus.</li>
+<li><strong>Neu:</strong> Einstellungen auf Registerkarten: Allgemein, Lesen, Schreiben, Klänge und Ansagen, Sicherheit, Wartung (Strg+Tab wechselt); „Stumm“ und „Ansagen einstellen...“ stehen unter „Klänge und Ansagen“.</li>
+<li><strong>Fehler:</strong> Im Dialog „Ansagen“ hatte die Registerkarte „Ereignisse“ vorn gestanden und den Fokus gehabt. <strong>Behoben:</strong> Registerkarten macht jetzt: „Allgemein“ steht vorn, und der Fokus liegt beim Öffnen auf der Registerkarte.</li>
+<li><strong>Neu:</strong> Ansagen → Allgemein: „Namen der Bereiche ansagen“ (Baum „Konten und Ordner“, Liste „Nachrichten, 718“) und „Ordner im Fenstertitel nennen“ lassen sich abschalten; „Ansagen des Screenreaders...“ erklärt, wie man „Strukturansicht“, „2 von 2“ und die Hilfemeldungen in JAWS bzw. NVDA für Mail-Tool abschaltet.</li>
+<li><strong>Neu:</strong> Konto hinzufügen und Übernahme aus Thunderbird schlagen „mbox-Dateien wie Thunderbird“ als Ablage vor.</li>
+<li><strong>Fehler:</strong> Die Ansage-Einstellungen (Extras → Ansagen → Einstellungen) hatten sich nach dem Neustart nicht gehalten, wenn in der Datenbank eine Transaktion offen geblieben war (z. B. nach einem gescheiterten Speichern); dann scheiterte jedes weitere Speichern still. <strong>Behoben:</strong> Speichern macht jetzt: Eine offen gebliebene Transaktion wird vor dem nächsten Speichern und beim Beenden abgeschlossen, ein gescheitertes Speichern wird zurückgerollt statt offen gelassen, die Ansage-Einstellungen werden nach dem Speichern zurückgelesen, und scheitert es doch, kommt eine Meldung mit dem Fehler, und der Dialog bleibt offen (ebenso bei der Zeilenansage).</li>
+<li><strong>Fehler:</strong> Im Dialog „Ansagen“ hatten beim erneuten Öffnen alle Optionen als aus gegolten, obwohl die gespeicherten Einstellungen wirkten (unter Windows schrieben die Zahlenfelder beim Anlegen der Seite eine Zahl, und Mail-Tool las dabei die noch leeren Kontrollkästchen ein). <strong>Behoben:</strong> Anzeige macht jetzt: Der Dialog zeigt die gespeicherten Einstellungen; gelesen wird erst, wenn die Seite fertig aufgebaut ist.</li>
+<li><strong>Fehler:</strong> Einige Dialoge (u. a. Junk-Einstellungen, Rechtschreibung, Sicherheit, Adressbuch, Fensterlage) hatten ein Scheitern beim Schreiben der mailtool.ini nicht gemeldet. <strong>Behoben:</strong> Einstellungen macht jetzt: Kann die Datei nicht geschrieben werden, meldet Mail-Tool das einmal mit dem Pfad der Datei.</li>
+<li><strong>Fehler:</strong> Der Konto-Assistent hatte behauptet, die Art der Ablage lasse sich später nicht mehr ändern (ebenso „nicht änderbar“ in den Konto-Einstellungen). <strong>Behoben:</strong> Hinweis macht jetzt: Er verweist auf Konten → Ablage umstellen..., wo sich die Ablage jederzeit ändern lässt.</li>
+<li><strong>Neu:</strong> Ordner für Anlagen (Extras → Einstellungen → Lesen): Ist er eingetragen, speichert Strg+S im Viewer den gewählten Anhang ohne Rückfrage dorthin, Strg+Umschalt+S alle Anhänge; vorhandene Dateien bleiben, neue bekommen eine Nummer. „Speichern unter...“ (F12) und „Alle speichern unter...“ (Umschalt+F12) fragen weiterhin nach Ordner bzw. Dateiname. Neue Ansage „Anhang gespeichert“.</li>
+<li><strong>Neu:</strong> Rechtschreibung: Beim zeilenweisen Durchgehen des Textes ertönt am Anfang einer Zeile mit Fehlern zusätzlich der Fehler-Klang (Extras → Wörterbücher und Rechtschreibung → Optionen, ein- und ausschaltbar, zunächst an).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.42</title>
+<link>https://mailtool.github.io/changelogs/version-0-42/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-42/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Die Anmeldung im Browser bei Google hatte mit „Zugriff blockiert“ bzw. „Fehler 403: access_denied“ geendet, während Mail-Tool bis zu 10 Minuten weiter auf die Anmeldung gewartet und nach Abbrechen nichts erklärt hatte. <strong>Behoben:</strong> Anmeldung macht jetzt: Schon die Meldung vor dem Öffnen des Browsers und das Wartefenster erklären den Fehler (Anwendung bei Google im Testmodus, Konto nicht als Testnutzer eingetragen) und dass Abbrechen weiterhilft; nach Abbrechen, Ablehnung oder Zeitüberschreitung bietet Mail-Tool an, stattdessen ein App-Passwort zu verwenden, und öffnet dafür die Seite von Google.</li>
+<li><strong>Neu:</strong> App-Passwort im Konto-Assistenten: Schaltfläche „App-Passwort im Browser erstellen...“ (Alt+A) öffnet die Einrichtungshilfe mit „Mit App-Passwort“ und gleich die Seite des Anbieters für App-Passwörter im Browser; das erstellte Passwort übernimmt Mail-Tool aus der Zwischenablage oder Sie fügen es mit Strg+V ein.</li>
+<li><strong>Neu:</strong> Konto-Einstellungen: Schaltfläche „App-Passwort...“ neben dem Kennwort stellt ein Konto (auch ein im Browser angemeldetes) auf ein App-Passwort um.</li>
+<li><strong>Neu:</strong> Abgelaufene Anmeldung bei Google (im Testmodus nach 7 Tagen): Die Frage beim Abruf bietet neben „erneut im Browser anmelden“ auch „auf App-Passwort umstellen“ an.</li>
+<li><strong>Neu:</strong> Bei Gmail ist „Kennwort bzw. App-Passwort“ vorgewählt, im Assistenten und in der Einrichtungshilfe; „Im Browser anmelden“ bleibt wählbar. Die Einrichtungshilfe beschreibt das App-Passwort als ersten Weg.</li>
+<li><strong>Neu:</strong> Ein eingetipptes oder eingefügtes App-Passwort von Google oder Yahoo in Vierergruppen („abcd efgh ijkl mnop“) wird ohne Leerzeichen gespeichert.</li>
+<li><strong>Fehler:</strong> Im Konto-Assistenten hatten „E-Mail-Adresse“ und „Einrichtungshilfe für den Anbieter...“ dieselbe Zugriffstaste E gehabt. <strong>Behoben:</strong> Zugriffstaste macht jetzt: Alt+E springt zur Mailadresse, die Einrichtungshilfe liegt auf Alt+H.</li>
+<li><strong>Neu:</strong> Das Wartefenster (z. B. „Warte auf die Anmeldung im Browser“) hat Platz für längere Hinweise.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.41</title>
+<link>https://mailtool.github.io/changelogs/version-0-41/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-41/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Kalender (Extras → Kalender, Strg+Umschalt+T): Termine als Liste für Tag, Woche, Monat, die nächsten 30 Tage oder alle kommenden; Termine anlegen, bearbeiten und löschen, mit Wiederholung und Erinnerung; Import und Export als .ics.</li>
+<li><strong>Neu:</strong> Einladungen im Viewer: Zeile „Termin:“ in den Kopfdaten (Wer, Wann, Wo, Antwort erbeten), Ansage beim Öffnen und Menü Termin mit Zusagen, Vorläufig zusagen, Absagen (Antwort an den Organisator wie Outlook und Thunderbird), In den Kalender übernehmen und Absage übernehmen.</li>
+<li><strong>Neu:</strong> Erinnerungen (Strg+Umschalt+I): fällige Termine und Wiedervorlagen werden angesagt und in einem eigenen Fenster gesammelt, mit Öffnen, Erledigt und Später.</li>
+<li><strong>Neu:</strong> Wiedervorlage (Strg+Umschalt+W): eine Nachricht zu einem Zeitpunkt mit Notiz wieder vorlegen lassen; die Spalte „Status“ zeigt sie, Nachricht → Wiedervorlagen anzeigen listet alle offenen.</li>
+<li><strong>Neu:</strong> Lesebestätigungen: beim Öffnen fragen, unbedenkliche automatisch senden oder nie (Extras → Einstellungen → Senden); von Hand über Nachricht → Lesebestätigung senden; selbst anfordern im Schreibfenster (Alt+I). Abgleich über IMAP mit <code>$MDNSent</code>.</li>
+<li><strong>Neu:</strong> Filter: Bedingungen auf beliebige Kopfzeilen, Datum, Stern und Schlagwort; Aktionen Stern setzen, Schlagwort setzen, weiterleiten (als Anlage) und mit Textbaustein antworten (mit Schutz vor Antwortschleifen).</li>
+<li><strong>Neu:</strong> IMAP IDLE für bis zu vier weitere Ordner je Konto (Ordner → Sofort auf neue Nachrichten prüfen).</li>
+<li><strong>Neu:</strong> Zeilenansage einstellbar (Extras → Ansagen → Zeilenansage): Teile, Reihenfolge und auf Wunsch mit Namen, für Strg+Umschalt+N und die eigene Zeilenansage.</li>
+<li><strong>Fehler:</strong> Alt+N hatte im Schreibfenster „Später senden“ ausgelöst statt zum Nachrichtentext zu springen. <strong>Behoben:</strong> Zugriffstaste macht jetzt: Alt+N springt zur Nachricht, „Später senden“ liegt auf Alt+P.</li>
+<li><strong>Fehler:</strong> Im Menü Extras hatten „Ansagen“ und „Filter auf Ordner anwenden“ dieselbe Zugriffstaste A gehabt. <strong>Behoben:</strong> Menü macht jetzt: „Filter auf Ordner anwenden“ hat U, Alt+X, A öffnet die Ansagen.</li>
+<li><strong>Neu:</strong> Das Update-Paket bringt den NVDA Controller Client (Ordner <code>nvda</code> für x64, x86 und ARM64) und seinen Lizenztext <code>LICENSE-nvda.txt</code> mit; damit spricht NVDA die Ansagen direkt.</li>
+<li><strong>Fehler:</strong> Unter „Bekannte Grenzen“ hatte noch gestanden, es gebe keinen Postausgang. <strong>Behoben:</strong> Anleitung macht jetzt: Der Postausgang seit 0.40 ist beschrieben.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.40</title>
+<link>https://mailtool.github.io/changelogs/version-0-40/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-40/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Ansage-Manager (Extras → Ansagen): Alle Ansagen von Mail-Tool an einer Stelle - je Ereignis Ausführlichkeit (aus, kurz, ausführlich), Ausgabe als Sprache, Klang oder beides, Vorrang, Braille und eigene Texte mit Platzhaltern, jeweils mit „Anhören“. 43 Ereignisse, darunter neue Nachrichten, Abruf fehlgeschlagen, Verbindung unterbrochen und wieder da, Offline, gesendet, Senden fehlgeschlagen, Filter und Junk, Papierkorb geleert, Rechtschreibung, Links, Unterschrift und Update.</li>
+<li><strong>Neu:</strong> Ansagen direkt über JAWS bzw. NVDA, sonst über UI Automation - immer nur über einen Weg. Gleiche Ansagen werden zusammengefasst („3 neu“), im Schreibfenster kommen nur Fehler und die Rechtschreibung, im Viewer werden neue Nachrichten zurückgehalten.</li>
+<li><strong>Neu:</strong> Ansage-Verlauf (Strg+Umschalt+H), letzte Ansage wiederholen (Strg+Umschalt+Leertaste), Status ansagen (Strg+Umschalt+S), markierte Nachricht ansagen (Strg+Umschalt+N), Kopfzeilen ansagen (Alt+1 bis Alt+5 in Liste und Viewer).</li>
+<li><strong>Neu:</strong> Kürzere Ansagen beim Lesen von Titel, Baum und Liste: „Mail-Tool - Posteingang, 3 ungelesen“, „Posteingang, 3 ungelesen“, „Nachrichten, 718“ statt Zahlen in Klammern mit unterschiedlicher Bedeutung.</li>
+<li><strong>Neu:</strong> Senden verzögern (Standard 10 Sekunden) mit Strg+Z zum Zurückholen, später senden (Strg+Umschalt+Eingabe) und Postausgang (Nachricht → Postausgang).</li>
+<li><strong>Neu:</strong> Erinnerung an fehlende Anlagen („anbei“, „Anhang“, „attached“ ...) und auf Wunsch Ansage der Empfänger vor dem Senden, Blindkopie getrennt.</li>
+<li><strong>Neu:</strong> Textbausteine mit Kürzel und Platzhaltern (Extras → Textbausteine, im Schreibfenster Strg+Umschalt+T), auch als Vorlage mit Betreff.</li>
+<li><strong>Neu:</strong> Zitate überspringen: Z / Umschalt+Z im Text des Viewers springt zum nächsten bzw. vorigen Absatz, der kein Zitat ist.</li>
+<li><strong>Neu:</strong> Stern und Schlagwörter (Strg+Umschalt+F, Strg+1 bis Strg+5) mit Abgleich über IMAP in beide Richtungen, wie Thunderbird.</li>
+<li><strong>Neu:</strong> Konto hinzufügen (Assistent) liegt jetzt auf Strg+Umschalt+A; Strg+Umschalt+N sagt die markierte Nachricht an.</li>
+<li><strong>Fehler:</strong> Unter „Bekannte Grenzen“ hatte noch gestanden, die Zertifikate der Mailserver würden nicht auf Widerruf geprüft. <strong>Behoben:</strong> Anleitung macht jetzt: Seit 0.30 werden sie geprüft; die Grenzen der Prüfung stehen dort.</li>
+<li><strong>Fehler:</strong> tools\make_sounds.py hatte eine eigene res\spell_error_classic.wav überschrieben. <strong>Behoben:</strong> Klänge erzeugen macht jetzt: Beide Tippfehler-Klänge bleiben unangetastet, wenn es sie schon gibt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.30.2</title>
+<link>https://mailtool.github.io/changelogs/version-0-30-2/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-30-2/</guid>
+<description><![CDATA[<ul>
+<li>Neuer Sound für die Rechtschreibprüfung</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.30.1</title>
+<link>https://mailtool.github.io/changelogs/version-0-30-1/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-30-1/</guid>
+<description><![CDATA[<ul>
+<li>Bibliotheken aktualisiert: SQLite 3.53.4 → 3.54.1, Hunspell 1.7.2 → 1.7.6.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.30</title>
+<link>https://mailtool.github.io/changelogs/version-0-30/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-30/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> PGP-Unterschriften konnten unter Umständen als gültig angezeigt werden, obwohl sie es nicht waren: Text in den Meldungen von GnuPG (z. B. ein manipulierter Dateiname oder Name im Schlüssel) wurde wie eine Statusmeldung gelesen. <strong>Behoben:</strong> PGP-Unterschriften macht jetzt: Mail-Tool liest Statusmeldungen nur noch aus dem eigenen Kanal von GnuPG; die übrigen Meldungen landen getrennt davon im Fehlertext.</li>
+<li><strong>Fehler:</strong> Bei Nachrichten mit mehreren PGP-Unterschriften hatte eine gültige Unterschrift ausgereicht, damit die ganze Nachricht als gültig unterschrieben galt. <strong>Behoben:</strong> Mehrere Unterschriften macht jetzt: Jede Unterschrift wird einzeln geprüft. Gültig ist die Nachricht nur, wenn alle gültig sind; sonst nennt die Anzeige die erste fehlerhafte.</li>
+<li><strong>Fehler:</strong> Bei PGP/MIME-unterschriebenen Nachrichten hatte der Viewer auch Teile gezeigt, die nicht von der Unterschrift abgedeckt waren (etwa eine nachträglich angehängte Anlage). <strong>Behoben:</strong> Anzeige unterschriebener Nachrichten macht jetzt: Gezeigt werden nur Text und Anlagen, die tatsächlich unterschrieben sind.</li>
+<li><strong>Fehler:</strong> Mailadressen oder Schlüsselnamen, die mit einem Bindestrich beginnen, hätte GnuPG als Option verstehen können (Schlüssel exportieren, löschen, erzeugen, im Netz suchen). <strong>Behoben:</strong> GnuPG-Aufrufe macht jetzt: Solche Angaben werden immer als Name übergeben.</li>
+<li><strong>Fehler:</strong> Beim Verschlüsseln mit S/MIME hatte Mail-Tool zurückgezogene, abgelaufene oder nicht vertrauenswürdige Empfängerzertifikate ohne Rückfrage benutzt. <strong>Behoben:</strong> S/MIME-Empfänger macht jetzt: Mail-Tool nennt die betroffenen Empfänger und den Grund und fragt, ob trotzdem verschlüsselt werden soll (Standard: Nein).</li>
+<li><strong>Neu:</strong> Warnung bei S/MIME mit Blindkopie: S/MIME nennt in der Nachricht das Zertifikat jedes Empfängers, die sichtbaren Empfänger könnten so Blindkopie-Empfänger erkennen. Mail-Tool fragt vor dem Senden nach (Standard: Nein). Bei PGP werden Blindkopie-Empfänger wie bisher nicht genannt.</li>
+<li><strong>Fehler:</strong> Zertifikate der Mailserver (IMAP, POP3, SMTP) wurden nicht darauf geprüft, ob der Aussteller sie zurückgezogen hat. <strong>Behoben:</strong> Zertifikatsprüfung macht jetzt: Ein vom Aussteller zurückgezogenes Zertifikat wird abgelehnt, ohne dass sich eine Ausnahme anlegen lässt. Ist die Sperrliste nicht erreichbar (höchstens 5 Sekunden Wartezeit), läuft die Verbindung wie bisher weiter.</li>
+<li><strong>Fehler:</strong> Beim Schließen von Fenstern konnten Meldungen von Hintergrundaufgaben verloren gehen und Speicher belegt lassen; im Hauptfenster konnte so auch ein gerade erneuertes OAuth-Token beim Beenden ungespeichert bleiben. <strong>Behoben:</strong> Speicherlecks macht jetzt: Viewer, Hauptfenster, PGP-Einrichtung und Konto-Assistent arbeiten beim Schließen alle noch wartenden Meldungen ab; das Token wird gespeichert.</li>
+<li><strong>Neu:</strong> Klänge je Ereignis (Extras → Einstellungen → „Klänge einstellen...“): Für neue Nachrichten, das Leeren eines Papierkorbs und Tippfehler beim Schreiben lässt sich je ein Klang wählen: Mail-Tool-Klang, zweiter Mail-Tool-Klang, Windows-Klang oder eigene WAV-Datei, jeweils mit „Anhören“.</li>
+<li><strong>Neu:</strong> Klänge für neue Nachrichten (Glocke) und für das Leeren eines Papierkorbs (Papier zerknüllen) sind jetzt Standard. Wer vorher eine eigene WAV-Datei für neue Nachrichten eingestellt hatte, behält sie; sonst ertönt statt des Windows-Klangs die Glocke (der Windows-Klang ist weiterhin wählbar).</li>
+<li><strong>Neu:</strong> Klang bei Tippfehlern: Neben dem Mail-Tool-Klang bleibt der bisherige Doppelton als „Bisheriger Mail-Tool-Ton“ wählbar. Eine eigene Datei lässt sich jetzt im Dialog wählen statt nur in mailtool.ini.</li>
+<li><strong>Neu:</strong> Sicherheitsprüfung des ganzen Programms: Verschlüsselung und Unterschrift (PGP, S/MIME), Lesen von Nachrichten, HTML-Anzeige, Links, Anlagen, Verbindungen, Kennwortspeicher und Entpacken wurden durchgesehen, die Leser für Nachrichten, HTML und Schlüssel automatisch mit Millionen fehlerhafter Eingaben getestet. Außer den oben genannten Punkten wurde nichts gefunden.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.29.1</title>
+<link>https://mailtool.github.io/changelogs/version-0-29-1/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-29-1/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Entfernen nach dem Lesen hatte manchmal nicht die gelesene Nachricht, sondern die Nachricht darüber gelöscht. <strong>Behoben:</strong> Entfernen nach dem Lesen macht jetzt: Beim Schließen des Viewers (Esc) stehen Fokus und Auswahl in der Liste wieder genau auf der gelesenen Nachricht, auch wenn die Liste währenddessen im Hintergrund neu aufgebaut wurde, etwa durch einen Abruf oder einen Abgleich. Hat man inzwischen selbst in der Liste eine andere Nachricht gewählt, bleibt diese gewählt. Beim Neuaufbau der Liste bleibt außerdem keine alte Zeile mehr mit gewählt.</li>
+<li><strong>Neu:</strong> Debug-Protokoll: Beim Löschen stehen die betroffenen Nachrichten und die Zeile mit dem Fokus darin, beim Schließen des Viewers eine Korrektur der Liste.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.29</title>
+<link>https://mailtool.github.io/changelogs/version-0-29/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-29/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Einrichtungshilfe für Anbieter im Konto-Assistenten: Bei Gmail, Microsoft (Outlook.com, Hotmail, Live), GMX, WEB.DE, Yahoo und iCloud öffnet sie sich beim Verlassen des Feldes „E-Mail-Adresse“, sonst über „Einrichtungshilfe für den Anbieter...“ (Alt+E). Sie erklärt die Schritte des Anbieters und öffnet dessen Seiten im Standardbrowser. Die Anmeldung im Browser lässt sich direkt starten, und die Anmeldung kann gleich geprüft werden. „Übernehmen“ trägt Anmeldeverfahren, Kennwort für Posteingang und Postausgang sowie die Server in den Assistenten ein.</li>
+<li><strong>Neu:</strong> App-Passwort aus der Zwischenablage: Kopiert man das neue App-Passwort auf der Seite des Anbieters, trägt Mail-Tool es ein, leert die Zwischenablage und gibt einen Ton aus.</li>
+<li><strong>Neu:</strong> Eigene Domain bei Google Workspace oder Microsoft 365: Mail-Tool erkennt sie an den MX-Einträgen. Es schlägt dann die richtigen Server und die Anmeldung im Browser vor.</li>
+<li><strong>Neu:</strong> Weitere Adressen von Microsoft (z. B. outlook.at, hotmail.co.uk), Yahoo (ymail.com) und iCloud (me.com, mac.com) bekommen die passenden Server vorgeschlagen.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.28.1</title>
+<link>https://mailtool.github.io/changelogs/version-0-28-1/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-28-1/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Lizenzformat beim Erstellen: <code>lizenz_erstellen.cmd</code> fragt jetzt, ob die Lizenz an die Mailadresse gebunden (Format 2, Standard) oder im alten Format ohne Bindung erstellt wird (Format 1, auch für Mail-Tool 0.27 und älter). Beim alten Format ist die Mailadresse freiwillig. Ohne Rückfragen gibt ein viertes Feld das Format an, z. B. <code>lizenz_erstellen.cmd "Name" "" 365 1</code>.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.28</title>
+<link>https://mailtool.github.io/changelogs/version-0-28/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-28/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Schutz des Datenordners: Beim Start schränkt Mail-Tool die Zugriffsrechte von <code>data</code> und <code>mailtool.ini</code> auf den eigenen Windows-Benutzer, SYSTEM und die Administratoren ein, wenn noch andere zugreifen dürfen (nicht auf USB- und Netzlaufwerken).</li>
+<li><strong>Neu:</strong> Extras → Datenschutz und Sicherheit: Zustand von Rechten, Laufwerk, EFS und Kennwortschutz; Rechte sofort einschränken; Verschlüsselung durch Windows (EFS) ein- oder ausschalten.</li>
+<li><strong>Neu:</strong> Persönliche Lizenz: Lizenzdateien im neuen Format sind an die Mailadresse gebunden (mit signiert) und gelten nur mit einem Konto dieser Adresse; ältere Lizenzdateien gelten weiter.</li>
+<li><strong>Neu:</strong> Hauptpasswort: 600 000 Runden PBKDF2 für neu eingerichtete oder geänderte Hauptpasswörter.</li>
+<li><strong>Neu:</strong> Anlagen: weitere gefährliche Dateiarten werden nicht geöffnet (u. a. .msc, .sct, .one, .appinstaller, .cer), auch mit Punkt oder Leerzeichen am Ende des Namens.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.27</title>
+<link>https://mailtool.github.io/changelogs/version-0-27/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-27/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Ablage „mbox wie Thunderbird“: je Mailordner eine Datei (Unterordner in .sbd), die schnellste Ablage – beim Speichern etwa viermal so schnell wie die SQLite-Mailbox und zehnmal so schnell wie Einzeldateien, beim Lesen doppelt so schnell wie SQLite; wählbar im Konto-Assistenten und bei der Übernahme aus Thunderbird.</li>
+<li><strong>Neu:</strong> Konten → Ablage umstellen: ein bestehendes Konto zwischen Einzeldateien, SQLite-Mailbox und mbox umstellen, mit Fortschritt, abbrechbar und fortsetzbar.</li>
+<li><strong>Neu:</strong> Datei → Ordner komprimieren: gibt in den mbox-Dateien den Platz gelöschter Nachrichten frei (wie Thunderbird); ab 20 MB fragt Mail-Tool von sich aus.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.26</title>
+<link>https://mailtool.github.io/changelogs/version-0-26/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-26/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Suche hatte bei ausgeschaltetem „Papierkorb einbeziehen“ trotzdem Nachrichten aus den Papierkörben der Konten (IMAP) und aus gelöschten Ordnern gefunden. <strong>Behoben:</strong> Suche macht jetzt die Papierkörbe der Konten samt Unterordnern und gelöschte Ordner nur noch bei angehaktem Kästchen mit; ihre Treffer heißen dann „Papierkorb“.</li>
+<li><strong>Fehler:</strong> Löschen hatte den Fokus danach an den Anfang der Nachrichtenliste gesetzt. <strong>Behoben:</strong> Löschen setzt ihn jetzt auf die folgende Nachricht, nach der letzten auf die neue letzte; ebenso beim Verschieben, als Junk Verschieben, Wiederherstellen und beim Löschen im Viewer.</li>
+<li><strong>Neu:</strong> Nach Unterhaltungen gruppieren (Ansicht): wie in Thunderbird zusammengefasst über References/In-Reply-To, reduziert und erweitert mit Pfeil rechts/links, alle mit Umschalt+Plus/Minus; Spalte „Unterhaltung“ mit Anzahl, ungelesenen und Ebene; eine reduzierte Unterhaltung wird bei Befehlen als Ganzes behandelt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.25</title>
+<link>https://mailtool.github.io/changelogs/version-0-25/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-25/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Tastatur-Manager (Extras → Tastatur-Manager...): Tastenkombinationen aller Befehle von Hauptfenster, Viewer, Schreibfenster und Adressbuch ändern, übersichtlich im Baum nach Bereichen und Menüs; bis zu zwei Kombinationen je Befehl, Warnung bei doppelter Belegung, Standard je Befehl oder für alle wiederherstellbar; die Belegung bleibt dauerhaft gespeichert, die Menüs zeigen sie an.</li>
+<li><strong>Neu:</strong> Spalten und Sortierung (Ansicht → Spalten und Sortierung...): Spalten der Nachrichtenliste ein- und ausblenden, ihre Reihenfolge ändern und nach jeder Spalte auf- oder absteigend sortieren; mit der Maus auch per Klick auf den Spaltenkopf.</li>
+<li><strong>Neu:</strong> Thunderbird-Übernahme: Adressbücher mit Kontakten und Mailinglisten in beide Richtungen (Import und Export), ohne doppelte Einträge.</li>
+<li><strong>Neu:</strong> Schreibfenster: „Namen prüfen“ (Strg+K) und „Nächstes/Voriges unbekanntes Wort“ (Alt+F7 / Alt+Umschalt+F7) sind jetzt auch eigene Befehle und damit im Tastatur-Manager änderbar.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.24</title>
+<link>https://mailtool.github.io/changelogs/version-0-24/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-24/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> S/MIME: Nachrichten mit Zertifikaten verschlüsseln (AES-256) und unterschreiben (SHA-256), S/MIME-Nachrichten im Viewer entschlüsseln und die Unterschrift samt Zertifikatskette prüfen; mit der Kryptografie und den Zertifikatspeichern von Windows, ohne Zusatzprogramm.</li>
+<li><strong>Neu:</strong> S/MIME-Zertifikate verwalten (Extras): eigene Zertifikate (.p12/.pfx mit Kennwort) und die anderer Personen (.cer usw.) importieren, anzeigen, exportieren, löschen; Zertifikate von Absendern gültig unterschriebener Nachrichten übernimmt Mail-Tool selbst.</li>
+<li><strong>Neu:</strong> Sicherheitsmethode im Schreibfenster (Alt+M): OpenPGP oder S/MIME; die Kästchen heißen jetzt einfach „Verschlüsseln“ und „Unterschreiben“.</li>
+<li><strong>Fehler:</strong> Papierkörbe: Der Papierkorb der Anwendung hatte alle Einträge gezählt, die Papierkörbe der Konten die ungelesenen und trugen den Namen vom Server („Trash“, „Gelöschte Elemente“ …). <strong>Behoben:</strong> Papierkörbe: Alle heißen jetzt „Papierkorb“ und zeigen nur die Zahl der ungelesenen Nachrichten.</li>
+<li><strong>Neu:</strong> Menü Datei: „E-Mail-Datei öffnen...“ heißt jetzt kurz „Öffnen...“ (Strg+O).</li>
+<li><strong>Fehler:</strong> Anleitung: Unter „Bekannte Grenzen“ und bei der Übernahme aus Thunderbird hatte noch gestanden, Mail-Tool könne kein OAuth 2.0. <strong>Behoben:</strong> Anleitung: Die Anmeldung im Browser (OAuth 2.0) gibt es seit 0.18; die Abschnitte sind berichtigt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.23</title>
+<link>https://mailtool.github.io/changelogs/version-0-23/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-23/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Kopfzeilen ausgeblendet: Oben im Viewer hatte eine leere Zeile gestanden. <strong>Behoben:</strong> Kopfzeilen ausgeblendet: Die Einfügemarke steht jetzt am Anfang der ersten Zeile mit Text.</li>
+<li><strong>Neu:</strong> E-Mail-Dateien öffnen: Datei → „E-Mail-Datei öffnen“ (Strg+O) zeigt eine oder mehrere .eml-Dateien im Viewer; auch „mailtool.exe nachricht.eml“ bzw. „Öffnen mit“ im Explorer. Läuft Mail-Tool schon, öffnet das laufende Programm die Datei.</li>
+<li><strong>Neu:</strong> Als Datei in die Zwischenablage: Strg+Umschalt+E legt die Nachricht (im Hauptfenster auch mehrere ausgewählte) als .eml-Datei in die Zwischenablage; mit Strg+V im Explorer, auf dem Desktop oder als Anhang einfügen.</li>
+<li><strong>Fehler:</strong> Von Link zu Link (K / Umschalt+K): Das Unterstreichen der Links hatte die blinkende Einfügemarke übermalt, sodass sie an einer falschen Stelle sichtbar blieb; die Pfeiltasten wirkten dadurch, als spränge die Marke vom Link weg. <strong>Behoben:</strong> Von Link zu Link: Die Einfügemarke bleibt beim Zeichnen unberührt und steht nach dem Sprung sichtbar am Anfang des Links; Screenreader werden über die neue Stelle benachrichtigt.</li>
+<li><strong>Fehler:</strong> Inhaltsverzeichnis in HTML-Nachrichten: Ein Klick auf einen Eintrag (z. B. „KI-Brillen unter Druck …“) hatte den Fokus nicht zum Abschnitt gebracht. <strong>Behoben:</strong> Inhaltsverzeichnis: Mail-Tool springt jetzt selbst zum Ziel, setzt den Fokus auf die Überschrift, und der Screenreader liest dort weiter.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.22</title>
+<link>https://mailtool.github.io/changelogs/version-0-22/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-22/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Links in der Text-Ansicht: Adressen und E-Mail-Adressen im Text und in den Kopfdaten sind blau unterstrichen und mit Klick oder Eingabetaste im Standardbrowser zu öffnen (E-Mail-Adresse: neue Nachricht), wie in Thunderbird.</li>
+<li><strong>Neu:</strong> Von Link zu Link: K und Umschalt+K springen zum nächsten bzw. vorigen Link und sagen ihn an; Strg+Umschalt+C kopiert die Linkadresse; neues Menü „Links“.</li>
+<li><strong>Neu:</strong> Ansage „Link“: Erreicht die Einfügemarke einen Link (bzw. eine Zeile mit Links), sagt der Screenreader es an; abschaltbar.</li>
+<li><strong>Neu:</strong> HTML-Ansicht ohne Rückfrage: Links öffnen sich direkt im Standardbrowser; nur wenn der sichtbare Linktext eine andere Adresse vortäuscht, warnt Mail-Tool vor möglichem Betrug.</li>
+<li><strong>Fehler:</strong> Inhaltsverzeichnis in HTML-Nachrichten: Sprungmarken (z. B. im Inhaltsverzeichnis eines Newsletters) waren entfernt worden und hatten nichts bewirkt. <strong>Behoben:</strong> Inhaltsverzeichnis: Ein Klick bzw. Eingabe springt jetzt zum Abschnitt in der Nachricht.</li>
+<li><strong>Neu:</strong> Kopfzeilen ein- und ausblenden: Ansicht → „Kopfzeilen anzeigen“ (Strg+H), bleibt dauerhaft eingestellt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.21</title>
+<link>https://mailtool.github.io/changelogs/version-0-21/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-21/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Rechtschreibfehler beim Schreiben unterstrichen: Unbekannte Wörter in Betreff und Nachricht sind rot gewellt unterstrichen, wie in Thunderbird.</li>
+<li><strong>Neu:</strong> Ansage für den Screenreader: Erreicht die Schreibmarke ein unbekanntes Wort, sagt Mail-Tool „Rechtschreibfehler: …“ an; beim Zeilenwechsel nennt es die unbekannten Wörter der Zeile.</li>
+<li><strong>Neu:</strong> Alt+F7 / Alt+Umschalt+F7: springt zum nächsten bzw. vorigen unbekannten Wort und sagt es mit Vorschlägen an.</li>
+<li><strong>Fehler:</strong> Ton bei Tippfehlern: Der Windows-Hinweiston hatte wie eine Fehlermeldung geklungen. <strong>Behoben:</strong> Ton bei Tippfehlern: Mail-Tool spielt jetzt einen eigenen, kurzen und leisen Doppelton; ein eigener Klang ist in mailtool.ini möglich.</li>
+<li><strong>Neu:</strong> Ordner der Wörterbücher: Die Wörterbücher liegen jetzt im Datenordner (data\dictionaries); vorhandene werden beim Start übernommen.</li>
+<li><strong>Neu:</strong> Vorgaben bei der ersten Nutzung: älteste Nachricht zuerst und tägliche Update-Prüfung an (Abruf 600 Sekunden, IDLE, Text, Klang wie bisher).</li>
+<li><strong>Neu:</strong> OpenPGP nach dem ersten Konto: Mail-Tool fragt, ob GnuPG gleich heruntergeladen und eingerichtet werden soll.</li>
+<li><strong>Neu:</strong> GnuPG-Update bei der automatischen Prüfung: Ist GnuPG im Programmordner eingerichtet, wird auch nach einer neueren GnuPG-Version gesehen; ohne neue Version erscheint nichts.</li>
+<li><strong>Fehler:</strong> Statistik: Die Nachrichten in den Papierkörben der Konten hatten bei „Im Papierkorb“ gefehlt (Anzeige 0). <strong>Behoben:</strong> Statistik: Sie zählt jetzt den Papierkorb der Anwendung und die Papierkörbe der Konten.</li>
+<li><strong>Neu:</strong> Papierkörbe automatisch leeren: in den Einstellungen für den Papierkorb der Anwendung und in den Konto-Einstellungen für den Papierkorb des Kontos, jeweils nach einer Anzahl von Tagen.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.20</title>
+<link>https://mailtool.github.io/changelogs/version-0-20/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-20/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Rechtschreibprüfung beim Schreiben: F7 bzw. die Schaltfläche „Rechtschreibung“ prüft Betreff und Nachricht, mit Vorschlägen, Ändern, Alle ändern, Ignorieren und eigenem Wörterbuch; auf Wunsch automatisch vor dem Senden.</li>
+<li><strong>Neu:</strong> Vorschläge im Kontextmenü: Die Kontextmenütaste im Betreff oder in der Nachricht zeigt Vorschläge für das Wort an der Schreibmarke und schaltet Wörterbücher ein und aus.</li>
+<li><strong>Neu:</strong> Ton bei Tippfehlern (abschaltbar, zunächst aus): Ist ein eben getipptes Wort unbekannt, ertönt ein kurzer Ton.</li>
+<li><strong>Neu:</strong> Wörterbuch-Verwaltung: dieselben Wörterbücher wie in Thunderbird (u. a. Deutsch, British English, Kurdisch, Türkisch) sowie die Wörterbücher von LibreOffice und wooorm/dictionaries auswählen, herunterladen und aktivieren; mehrere gleichzeitig; Installation auch aus einer .xpi-, .oxt-, .zip- oder .dic-Datei.</li>
+<li><strong>Neu:</strong> Schaltflächen im Schreibfenster: Die Reihe passt sich der Fensterbreite an.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.19</title>
+<link>https://mailtool.github.io/changelogs/version-0-19/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-19/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Anmeldung im Browser nach OAuth 2.0 für weitere Anbieter: Neben Google und Microsoft lassen sich eigene Anmeldedienste (z. B. der Firmen-Mailserver) in <code>mailtool.ini</code> eintragen; der Konto-Assistent bietet sie für die passenden Mailadressen an.</li>
+<li><strong>Neu:</strong> Anmeldeverfahren OAUTHBEARER: Mail-Tool meldet sich bei IMAP, POP3 und SMTP auch mit dem genormten Verfahren an, wenn der Server es anbietet, und wählt selbst zwischen XOAUTH2 und OAUTHBEARER.</li>
+<li><strong>Fehler:</strong> Anmeldung im Browser: Lehnte der Mailserver ein noch gültig geglaubtes Zugangs-Token ab, hatte das bis zu einer Stunde lang Fehler beim Abruf und Versand verursacht. <strong>Behoben:</strong> Anmeldung im Browser: Mail-Tool verwirft das Token, holt sofort ein neues und versucht es noch einmal.</li>
+<li><strong>Fehler:</strong> mehrere Konten: Eine langsame Antwort des Anmeldedienstes hatte den Abruf aller Konten mit Anmeldung im Browser aufgehalten. <strong>Behoben:</strong> mehrere Konten: Jedes Konto erneuert seinen Zugang jetzt für sich.</li>
+<li><strong>Fehler:</strong> Fehlermeldung: Eine falsche Anwendungskennung hatte die Frage „Jetzt erneut im Browser anmelden?“ verursacht, die nicht weiterhalf. <strong>Behoben:</strong> Fehlermeldung: Mail-Tool nennt jetzt die eigentliche Ursache.</li>
+<li><strong>Neu:</strong> Fehlerbeschreibung: Lehnt der Server die Anmeldung ab, steht seine Begründung in der Fehlermeldung und im Debug-Protokoll.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.18.2</title>
+<link>https://mailtool.github.io/changelogs/version-0-18-2/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-18-2/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Fassung für Windows on ARM: <code>mailtool_arm64.exe</code> läuft auf Geräten mit ARM-Prozessor (z. B. Snapdragon) ohne Emulation; Updates ersetzen sie wie die anderen Fassungen.</li>
+<li><strong>Behoben:</strong> Protokoll: Das Debug-Protokoll nennt bei der ARM-Fassung die Architektur „ARM64“ statt „x64“.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.18.1</title>
+<link>https://mailtool.github.io/changelogs/version-0-18-1/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-18-1/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Anmeldeverfahren: In den Konto-Einstellungen und im Assistenten fehlte bei Gmail- und Outlook-Konten die Auswahl „Im Browser anmelden“, solange keine Anwendungskennung eingetragen war. <strong>Behoben:</strong> Anmeldeverfahren: Die Auswahl erscheint immer; ohne Kennung mit dem Zusatz „nicht eingerichtet“ und einer Erklärung beim Auswählen.</li>
+<li><strong>Behoben:</strong> Anmeldung im Browser: Mail-Tool nimmt die Rückleitung des Browsers auch an, wenn der Browser vorab leere Verbindungen öffnet (Chrome, Edge und andere Chromium-Browser).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.18</title>
+<link>https://mailtool.github.io/changelogs/version-0-18/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-18/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Anmeldung im Browser (OAuth2): Konten bei Google (Gmail) und Microsoft (Outlook.com, Hotmail, Microsoft 365) melden sich im Standardbrowser an statt mit Kennwort; gilt für IMAP, POP3, IMAP IDLE und SMTP.</li>
+<li><strong>Neu:</strong> dauerhaft angemeldet: Mail-Tool speichert ein verschlüsseltes Anmelde-Token und erneuert den Zugang selbst; nach Ablauf oder Widerruf fragt es nach einer erneuten Anmeldung.</li>
+<li><strong>Neu:</strong> Anmeldeverfahren: im Konto-Assistenten und in den Konto-Einstellungen wählbar (Kennwort oder Im Browser anmelden).</li>
+<li><strong>Neu:</strong> Update-Prüfung bei jedem Start: Mail-Tool meldet sich nur bei einer neuen Version (Ja/Nein); die tägliche Prüfung gilt zusätzlich, solange das Programm läuft.</li>
+<li><strong>Behoben:</strong> Update-Hinweis: Eine im Hintergrund gefundene Version wurde nicht gemeldet, wenn gerade ein anderes Fenster offen war; jetzt kommt die Frage, sobald es geschlossen ist.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.17</title>
+<link>https://mailtool.github.io/changelogs/version-0-17/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-17/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Testversion: Mail-Tool lässt sich 14 Tage ab dem ersten Start mit allen Funktionen ausprobieren; danach sind Abruf und Import abgeschaltet, alle gespeicherten Nachrichten bleiben lesbar, durchsuchbar und exportierbar.</li>
+<li><strong>Neu:</strong> Lizenzdatei: Eine persönliche, signierte Lizenzdatei (jährlich gegen eine kleine Spende) schaltet Abruf und Import wieder frei; einspielen über ? → Lizenzdatei einspielen.</li>
+<li><strong>Neu:</strong> Lizenzinformationen: ? → Lizenzinformationen zeigt Zustand, Lizenz-Nr. und „gültig bis“; Erinnerung vor dem Ablauf.</li>
+<li><strong>Neu:</strong> Nutzungsbedingungen: LICENSE.txt und LICENSE_en.txt mit Nutzungsbedingungen, Lizenz- und Haftungshinweisen, auch unter ? → Nutzungsbedingungen und Lizenz.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.16</title>
+<link>https://mailtool.github.io/changelogs/version-0-16/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-16/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Übernahme aus Thunderbird: Datei &gt; Aus Thunderbird importieren übernimmt Konten mit Einstellungen, Ordner und Nachrichten (POP3 und Lokale Ordner), Kennwörter und OpenPGP-Schlüssel aus einem gefundenen Profil, einem angegebenen Profilordner (z. B. Thunderbird Portable) oder einer Thunderbird-Sicherung (ZIP).</li>
+<li><strong>Neu:</strong> Export nach Thunderbird: Datei &gt; Nach Thunderbird exportieren schreibt Konten, Ordner, Nachrichten, Kennwörter und Schlüssel in ein vorhandenes Profil, in einen leeren Ordner als neues Profil oder in eine Sicherung (ZIP) für Extras &gt; Importieren.</li>
+<li><strong>Neu:</strong> Thunderbird-Versionen: Kennwortspeicher key3.db (bis 57) und key4.db (ab 58, auch mit AES), mit und ohne Hauptpasswort; OpenPGP über Enigmail (bis 77), mit automatischem Kennwort (ab 78) und mit eigenem Kennwort je Schlüssel (ab 115).</li>
+<li><strong>Neu:</strong> Profilsuche: findet installiertes Thunderbird und Thunderbird Portable; beim ersten Start ohne Konto bietet Mail-Tool die Übernahme an.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.15</title>
+<link>https://mailtool.github.io/changelogs/version-0-15/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-15/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Antworten an Liste: antwortet bei Nachrichten einer Mailingliste an die Listenadresse (Strg+Umschalt+L; Menü Nachricht im Hauptfenster und im Viewer, Kontextmenü der Nachrichtenliste).</li>
+<li><strong>Neu:</strong> Adressvorschläge: An, Kopie und Blindkopie schlagen beim Tippen Kontakte und Listen aus dem Adressbuch vor; Pfeil runter wählt, Eingabe übernimmt.</li>
+<li><strong>Neu:</strong> Trennzeichen: Mehrere Empfänger lassen sich mit Komma oder Semikolon trennen, auch gemischt; ein Semikolon direkt nach einem übernommenen Vorschlag ersetzt dessen Komma.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.14</title>
+<link>https://mailtool.github.io/changelogs/version-0-14/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-14/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Update-Adresse: Die eingebaute Update-Adresse hatte nicht gewirkt, sobald die Einstellungen einmal gespeichert waren; Updates klappten nur mit einem Eintrag im Einstellungsdialog. <strong>Behoben:</strong> Update-Adresse: Mail-Tool fragt immer zuerst die eingebaute Adresse ab und nur, wenn das scheitert, die im Dialog eingetragene.</li>
+<li><strong>Neu:</strong> Ausweichadresse: Das Feld „Update-Adresse“ dient nur noch als Ausweichadresse und bleibt normalerweise leer; die eingebaute Adresse wird nicht angezeigt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.13</title>
+<link>https://mailtool.github.io/changelogs/version-0-13/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-13/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Update-Adresse: holt Programm-Updates von einer einstellbaren Adresse (Extras → Einstellungen → Programm-Updates → Update-Adresse); die Einstellung aus 0.12 wird übernommen.</li>
+<li><strong>Neu:</strong> Anleitung: richtet sich nur noch an Nutzer; Änderungen stehen je Version als kurze Stichpunkte.</li>
+<li><strong>Fehler:</strong> Update-Paket: Das Paket für Version 0.12 hatte nur die Datei mailtool_x86.map enthalten, ein Update damit war nicht möglich. <strong>Behoben:</strong> Update-Paket: enthält wieder alle Programmdateien und wird beim Packen auf Vollständigkeit geprüft.</li>
+<li><strong>Fehler:</strong> Zugriffstaste: In den Einstellungen hatten „Datenbank aufräumen“ und „Update-Adresse“ dieselbe Taste (Alt+A). <strong>Behoben:</strong> Zugriffstaste: „Datenbank aufräumen“ hat jetzt Alt+B.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.12</title>
+<link>https://mailtool.github.io/changelogs/version-0-12/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-12/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Programm-Updates: „? → Auf Update prüfen...“ lädt, prüft und installiert neue Versionen; Sicherung der alten Version und Rückkehr zu ihr bei Fehlern.</li>
+<li><strong>Neu:</strong> tägliche Update-Prüfung: einschaltbar unter Extras → Einstellungen → Programm-Updates.</li>
+<li><strong>Neu:</strong> mehrere Schlüssel je Adresse: Schlüsselliste mit Spalten „Erstellt“ und „Zugeordnet zu“; Zuordnungen lassen sich aufheben.</li>
+<li><strong>Neu:</strong> Schlüsselwahl: wählt den passenden Schlüssel selbst, sonst Auswahlfenster mit Bestätigung.</li>
+<li><strong>Neu:</strong> fehlender geheimer Schlüssel: Der Viewer bietet den Schlüsselbund an und entschlüsselt danach erneut.</li>
+<li><strong>Fehler:</strong> Hauptpasswort: „Abbrechen“ beim Start hatte trotzdem das Hauptfenster geöffnet. <strong>Behoben:</strong> Hauptpasswort: Abfrage vor dem Hauptfenster; „Abbrechen“ beendet das Programm, falsche Eingaben führen zu einer Wartezeit (abschaltbar unter Extras → Hauptpasswort).</li>
+<li><strong>Fehler:</strong> Konto-Eigenschaften: Das Fenster hatte keine Schaltfläche zum Schließen. <strong>Behoben:</strong> Konto-Eigenschaften: Schaltfläche „OK“ (auch Eingabe und Esc).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.11</title>
+<link>https://mailtool.github.io/changelogs/version-0-11/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-11/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Auswahl je Ordner: Jeder Ordner merkt sich die zuletzt gewählte Nachricht; F6/Tab springt direkt darauf, auch nach einem Neustart.</li>
+<li><strong>Neu:</strong> „Über Mail-Tool“: zeigt GnuPG-Version, Pfad von gpg.exe und 7-Zip-Version.</li>
+<li><strong>Neu:</strong> entschlüsselter Betreff: Die Nachrichtenliste zeigt nach dem Entschlüsseln den echten Betreff statt „...“ (nur im Arbeitsspeicher).</li>
+<li><strong>Neu:</strong> IMAP-Version: IMAP4rev1/IMAP4rev2 wird automatisch gewählt, auch für Server nur mit IMAP4rev2; Anzeige in den Konto-Eigenschaften.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.10</title>
+<link>https://mailtool.github.io/changelogs/version-0-10/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-10/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> GnuPG herunterladen: lädt, prüft und entpackt „GnuPG für Windows“ in den Ordner <code>pgp</code>, ohne Installation.</li>
+<li><strong>Neu:</strong> GnuPG aktualisieren: prüft auf eine neue Version und ersetzt den Ordner <code>pgp</code>.</li>
+<li><strong>Neu:</strong> GnuPG-Ordner: Vorgabe <code>pgp\bin</code> neben dem Programm.</li>
+<li><strong>Neu:</strong> angehängte Schlüssel: Der Viewer erkennt öffentliche Schlüssel am Inhalt und importiert einzelne Anhänge über das Kontextmenü.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.9</title>
+<link>https://mailtool.github.io/changelogs/version-0-9/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-9/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> OpenPGP: verschlüsseln, entschlüsseln, unterschreiben und prüfen über GnuPG, mit geschütztem Betreff.</li>
+<li><strong>Neu:</strong> Schlüsselverwaltung: erzeugen, importieren, online suchen, exportieren, sichern, Akzeptanz festlegen.</li>
+<li><strong>Neu:</strong> Einstellungen OpenPGP: GnuPG-Ordner, Dauer des Kennwort-Zwischenspeichers, Kennwort vergessen.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.8</title>
+<link>https://mailtool.github.io/changelogs/version-0-8/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-8/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Papierkörbe leeren: „Datei → Alle Papierkörbe leeren“ bzw. „Ordner → Papierkorb leeren“ nur für den gewählten Papierkorb.</li>
+<li><strong>Neu:</strong> Speichern und Exportieren im Viewer: <code>.eml</code>, <code>.txt</code>, <code>.html</code>, <code>.mbox</code>, <code>.emlx</code>.</li>
+<li><strong>Neu:</strong> Betreffzeile im Viewer: steht unter „Größe“; Einfügemarke beim Öffnen und nach F6/Tab/Strg+1 am Anfang der Betreffzeile; HTML-Ansicht bekommt den Fokus, sobald sie geladen ist.</li>
+<li><strong>Neu:</strong> Statistik: Dialog mit Schaltfläche „OK“.</li>
+<li><strong>Fehler:</strong> Zugriffstaste (englisch): Im Menü Ordner hatten zwei Einträge dieselbe Taste. <strong>Behoben:</strong> Zugriffstaste: „Empt&amp;y trash...“.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.7</title>
+<link>https://mailtool.github.io/changelogs/version-0-7/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-7/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Standardordner in der Sprache der Oberfläche: Posteingang, Gesendet, Entwürfe, Papierkorb, Junk heißen wie in der gewählten Sprache.</li>
+<li><strong>Neu:</strong> Papierkorb des IMAP-Kontos als Standardordner, bei Bedarf auf dem Server angelegt.</li>
+<li><strong>Neu:</strong> Ordner abonnieren (IMAP) und Umbenennen aller abonnierten Ordner.</li>
+<li><strong>Neu:</strong> POP3: auf Wunsch schon beim Verschieben in den Papierkorb auf dem Server löschen.</li>
+<li><strong>Neu:</strong> Textkodierung im Viewer: Ansicht → Textkodierung mit 24 Kodierungen.</li>
+<li><strong>Neu:</strong> Nachrichtenfilter und lernender Junk-Filter.</li>
+<li><strong>Neu:</strong> Protokolle: IMAP4rev2, UTF-8-Ordnernamen, schnellere Ordnerliste; POP3 mit STLS, UTF8 und AUTH PLAIN.</li>
+<li><strong>Fehler:</strong> IDLE: Die Verbindung wurde beim Beenden ohne Abmeldung getrennt. <strong>Behoben:</strong> IDLE: meldet sich sauber ab.</li>
+<li><strong>Fehler:</strong> Protokoll: Jedes Sitzungsticket des Servers hatte mehrere Zeilen erzeugt. <strong>Behoben:</strong> Protokoll: eine Zeile.</li>
+<li><strong>Fehler:</strong> Abbrechen: Ein abgebrochener Abruf hatte „Fehler: Cancelled“ ins Protokoll geschrieben. <strong>Behoben:</strong> Abbrechen: Eintrag „Abgebrochen“.</li>
+<li><strong>Fehler:</strong> neue Ordner: Ordner vom Server erschienen erst nach einem Neustart als Dateiordner. <strong>Behoben:</strong> neue Ordner: erscheinen sofort.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.6</title>
+<link>https://mailtool.github.io/changelogs/version-0-6/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-6/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> IMAP in beide Richtungen: Ordner und Nachrichten werden mit dem Server abgeglichen, Änderungen sofort übertragen.</li>
+<li><strong>Neu:</strong> IMAP IDLE: neue Nachrichten im Posteingang erscheinen sofort.</li>
+<li><strong>Neu:</strong> POP3-Abgleich: Löschungen in beide Richtungen, Löschen nach Tagen.</li>
+<li><strong>Neu:</strong> schnelle Nachrichtenliste: auch Ordner mit zehntausenden Nachrichten öffnen sofort.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.5</title>
+<link>https://mailtool.github.io/changelogs/version-0-5/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-5/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Protokolle je Mailkonto: Einträge zu einem Konto stehen im Ordner <code>logs</code> des Kontos, das allgemeine Protokoll enthält keine Kontodaten mehr.</li>
+<li><strong>Neu:</strong> Kopf nur einmal je Protokolldatei; geänderte Einstellungen als eigene Einträge.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.4</title>
+<link>https://mailtool.github.io/changelogs/version-0-4/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-4/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Debug-Protokoll: Extras → Einstellungen → Debug-Protokoll, vier Stufen, eine Datei pro Tag, Absturzbericht mit Minidump.</li>
+<li><strong>Fehler:</strong> Zugriffstaste (englisch): Im Einstellungsdialog hatten zwei Einträge dieselbe Taste. <strong>Behoben:</strong> Zugriffstaste: „Empty t&amp;rash...“.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.3</title>
+<link>https://mailtool.github.io/changelogs/version-0-3/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-3/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Zustand beim Neustart: Baum, gewählter Ordner, Nachricht und Fokus werden wiederhergestellt.</li>
+<li><strong>Neu:</strong> eigene Reihenfolge von Konten und Ordnern (Strg+Umschalt+Pfeil hoch/runter).</li>
+<li><strong>Fehler:</strong> Baum: Ein Neuaufbau während der Sitzung hatte alle Knoten aufgeklappt. <strong>Behoben:</strong> Baum: Auf- und Zugeklappt bleibt erhalten.</li>
+<li><strong>Fehler:</strong> Zugriffstasten: Mehrere Menüeinträge hatten dieselbe Taste. <strong>Behoben:</strong> Zugriffstasten: „Neuer Or&amp;dner“, „Alle Nachrichten als gelesen &amp;markieren“ (englisch entsprechend).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.2</title>
+<link>https://mailtool.github.io/changelogs/version-0-2/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-2/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Adressbuch: eigene Datei, Listen, Suche, Import und Export (vCard, CSV).</li>
+<li><strong>Neu:</strong> Adressen sammeln: Empfänger gesendeter Nachrichten kommen nach „Gesammelte Adressen“.</li>
+<li><strong>Neu:</strong> Namen auflösen: Strg+K bzw. beim Senden.</li>
+<li><strong>Neu:</strong> Ablage mit Unterordnern je Mailordner; Daten aus 0.1 werden einmalig umgezogen.</li>
+<li><strong>Fehler:</strong> Zugriffstasten (englisch): Im Verfassen-Fenster hatten Felder dieselbe Taste. <strong>Behoben:</strong> Zugriffstasten: eindeutige Tasten.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.1</title>
+<link>https://mailtool.github.io/changelogs/version-0-1/</link>
+<guid>https://mailtool.github.io/changelogs/version-0-1/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Mailkonten mit Assistent und Zugangsprüfung (POP3, IMAP, SMTP; SSL/TLS und STARTTLS).</li>
+<li><strong>Neu:</strong> Hauptfenster mit Baum und Nachrichtenliste, Viewer (Text und HTML), Verfassen, Suche.</li>
+<li><strong>Neu:</strong> Ordner und gemeinsamer Papierkorb; Ablage als Einzeldateien oder SQLite-Mailbox.</li>
+<li><strong>Neu:</strong> Kennwortschutz über Windows oder Hauptpasswort; Zertifikatsprüfung mit Ausnahmen.</li>
+</ul>
+]]></description>
+
+</item>
+
+</channel>
+</rss>

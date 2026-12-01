@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Version 0.40 – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="version-0-40">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/" aria-current="page">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/changelogs/">Changelog</a></p>
+<h1>Version 0.40</h1>
+<ul>
+<li><strong>Neu:</strong> Ansage-Manager (Extras → Ansagen): Alle Ansagen von Mail-Tool an einer Stelle - je Ereignis Ausführlichkeit (aus, kurz, ausführlich), Ausgabe als Sprache, Klang oder beides, Vorrang, Braille und eigene Texte mit Platzhaltern, jeweils mit „Anhören“. 43 Ereignisse, darunter neue Nachrichten, Abruf fehlgeschlagen, Verbindung unterbrochen und wieder da, Offline, gesendet, Senden fehlgeschlagen, Filter und Junk, Papierkorb geleert, Rechtschreibung, Links, Unterschrift und Update.</li>
+<li><strong>Neu:</strong> Ansagen direkt über JAWS bzw. NVDA, sonst über UI Automation - immer nur über einen Weg. Gleiche Ansagen werden zusammengefasst („3 neu“), im Schreibfenster kommen nur Fehler und die Rechtschreibung, im Viewer werden neue Nachrichten zurückgehalten.</li>
+<li><strong>Neu:</strong> Ansage-Verlauf (Strg+Umschalt+H), letzte Ansage wiederholen (Strg+Umschalt+Leertaste), Status ansagen (Strg+Umschalt+S), markierte Nachricht ansagen (Strg+Umschalt+N), Kopfzeilen ansagen (Alt+1 bis Alt+5 in Liste und Viewer).</li>
+<li><strong>Neu:</strong> Kürzere Ansagen beim Lesen von Titel, Baum und Liste: „Mail-Tool - Posteingang, 3 ungelesen“, „Posteingang, 3 ungelesen“, „Nachrichten, 718“ statt Zahlen in Klammern mit unterschiedlicher Bedeutung.</li>
+<li><strong>Neu:</strong> Senden verzögern (Standard 10 Sekunden) mit Strg+Z zum Zurückholen, später senden (Strg+Umschalt+Eingabe) und Postausgang (Nachricht → Postausgang).</li>
+<li><strong>Neu:</strong> Erinnerung an fehlende Anlagen („anbei“, „Anhang“, „attached“ ...) und auf Wunsch Ansage der Empfänger vor dem Senden, Blindkopie getrennt.</li>
+<li><strong>Neu:</strong> Textbausteine mit Kürzel und Platzhaltern (Extras → Textbausteine, im Schreibfenster Strg+Umschalt+T), auch als Vorlage mit Betreff.</li>
+<li><strong>Neu:</strong> Zitate überspringen: Z / Umschalt+Z im Text des Viewers springt zum nächsten bzw. vorigen Absatz, der kein Zitat ist.</li>
+<li><strong>Neu:</strong> Stern und Schlagwörter (Strg+Umschalt+F, Strg+1 bis Strg+5) mit Abgleich über IMAP in beide Richtungen, wie Thunderbird.</li>
+<li><strong>Neu:</strong> Konto hinzufügen (Assistent) liegt jetzt auf Strg+Umschalt+A; Strg+Umschalt+N sagt die markierte Nachricht an.</li>
+<li><strong>Fehler:</strong> Unter „Bekannte Grenzen“ hatte noch gestanden, die Zertifikate der Mailserver würden nicht auf Widerruf geprüft. <strong>Behoben:</strong> Anleitung macht jetzt: Seit 0.30 werden sie geprüft; die Grenzen der Prüfung stehen dort.</li>
+<li><strong>Fehler:</strong> tools\make_sounds.py hatte eine eigene res\spell_error_classic.wav überschrieben. <strong>Behoben:</strong> Klänge erzeugen macht jetzt: Beide Tippfehler-Klänge bleiben unangetastet, wenn es sie schon gibt.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/changelogs/version-0-41/">Neuere Version: Version 0.41</a>
+<a rel="next" href="/changelogs/version-0-30-2/">Ältere Version: Version 0.30.2</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.40 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

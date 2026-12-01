@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenPGP (verschlüsselte und unterschriebene Nachrichten) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="openpgp">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>OpenPGP (verschlüsselte und unterschriebene Nachrichten)</h1>
+<p>Mail-Tool steuert dafür <strong>GnuPG</strong> an; das Kennwort fragt GnuPG in einem
+eigenen Fenster (Pinentry) ab – Mail-Tool sieht es nie.</p>
+<h2>GnuPG einrichten</h2>
+<ul>
+<li><strong>Extras → Einstellungen → OpenPGP → GnuPG herunterladen und
+    einrichten...</strong> (Alt+C): lädt „GnuPG für Windows“ von gnupg.org, prüft die
+    digitale Signatur des Herstellers und entpackt es in den Ordner <code>pgp</code> neben
+    dem Programm. Der Installer wird nicht ausgeführt, es braucht keine
+    Administratorrechte.</li>
+<li><strong>GnuPG auf neue Version prüfen...</strong> (Alt+Ü): aktualisiert den Ordner <code>pgp</code>.</li>
+<li>Ein bereits installiertes GnuPG oder Gpg4win wird ebenfalls gefunden; ein
+    anderer Ort lässt sich unter <strong>GnuPG-Ordner</strong> eintragen.</li>
+<li><strong>? → Über Mail-Tool</strong> (F1) zeigt die verwendete GnuPG-Version.</li>
+</ul>
+<h2>Schlüssel verwalten</h2>
+<p><strong>Extras → OpenPGP-Schlüssel verwalten...</strong> (Strg+Umschalt+K):</p>
+<table>
+<thead>
+<tr>
+<th>Schaltfläche</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neues Schlüsselpaar... (Alt+N)</td>
+<td>eigenes Schlüsselpaar erzeugen (ECC empfohlen oder RSA 4096)</td>
+</tr>
+<tr>
+<td>Importieren (Datei)... (Alt+I)</td>
+<td>Schlüssel aus <code>.asc</code>, <code>.gpg</code>, <code>.pgp</code>, <code>.key</code></td>
+</tr>
+<tr>
+<td>Aus Zwischenablage importieren (Alt+Z)</td>
+<td>Schlüsselblock aus der Zwischenablage</td>
+</tr>
+<tr>
+<td>Schlüssel online suchen... (Alt+O)</td>
+<td>Schlüssel zu einer Adresse im Internet suchen (WKD, keys.openpgp.org)</td>
+</tr>
+<tr>
+<td>Öffentlichen Schlüssel exportieren... (Alt+X)</td>
+<td>zum Weitergeben (<code>.asc</code>)</td>
+</tr>
+<tr>
+<td>Geheimen Schlüssel sichern... (Alt+S)</td>
+<td>Sicherung des eigenen Schlüssels</td>
+</tr>
+<tr>
+<td>Eigenschaften (Akzeptanz)... (Alt+E, Eingabe)</td>
+<td>Fingerabdruck, Akzeptanz, Zuordnungen (aufheben)</td>
+</tr>
+<tr>
+<td>Löschen (Alt+L, Entf)</td>
+<td>Schlüssel samt Zuordnungen löschen</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Spalten der Liste: Name, E-Mail, Schlüssel-ID, Art, Erstellt, Gültig bis,
+    Zustand, Zugeordnet zu.</li>
+<li><strong>Akzeptanz wie in Thunderbird:</strong> Ein fremder Schlüssel wird erst benutzt,
+    wenn er akzeptiert ist („akzeptiert, nicht geprüft“ oder „akzeptiert und
+    Fingerabdruck geprüft“). Widerrufene und abgelaufene Schlüssel werden nie
+    benutzt.</li>
+<li>Zu einer Adresse dürfen mehrere Schlüssel vorhanden sein (alter und neuer).</li>
+<li>Ein Anhang, der ein öffentlicher Schlüssel ist, trägt im Viewer den Zusatz
+    „OpenPGP-Schlüssel“ und lässt sich über sein Kontextmenü importieren.</li>
+</ul>
+<h2>Verschlüsseln und unterschreiben</h2>
+<ul>
+<li>Im Fenster <strong>Nachricht verfassen</strong>: <strong>Verschlüsseln</strong> (Alt+L),
+    <strong>Unterschreiben</strong> (Alt+U), <strong>Eigenen öffentlichen Schlüssel anfügen</strong>
+    (Alt+F).</li>
+<li>Verschlüsselt werden Text, Betreff und alle Anhänge; nach außen steht als
+    Betreff nur „...“. Verschlüsselt wird für jeden Empfänger und immer auch
+    für den eigenen Schlüssel (damit „Gesendet“ lesbar bleibt).</li>
+<li><strong>Schlüsselwahl:</strong> Mail-Tool nimmt einen fest zugeordneten Schlüssel, sonst
+    den einzigen akzeptierten, bei mehreren den einzigen geprüften. Bleibt die
+    Wahl offen oder fehlt ein Schlüssel, öffnet sich <strong>„Schlüssel für
+    <Adresse> wählen“</strong>: Hinweis, Liste der Schlüssel, „Alle brauchbaren
+    Schlüssel anzeigen“, „Wahl für <Adresse> merken“, „Schlüsselbund
+    öffnen...“, <strong>Verwenden</strong> bzw. <strong>Abbrechen</strong> (dann wird nicht gesendet).</li>
+<li>Entwürfe werden verschlüsselt gespeichert; Antworten auf verschlüsselte
+    Nachrichten werden automatisch wieder verschlüsselt.</li>
+</ul>
+<h2>Entschlüsseln und prüfen</h2>
+<ul>
+<li>Der Viewer entschlüsselt beim Öffnen; liegt das Kennwort noch im
+    Zwischenspeicher (Dauer in den Einstellungen), ohne Abfrage.</li>
+<li>Die Zeile <strong>„OpenPGP:“</strong> unter dem Betreff nennt das Ergebnis (z. B.
+    „Entschlüsselt (nur im Speicher). Gültige Unterschrift von ...“).</li>
+<li><strong>OpenPGP → Entschlüsseln bzw. Unterschrift prüfen</strong> (Alt+O, E) versucht es
+    erneut. Fehlt der geheime Schlüssel, bietet der Viewer den Schlüsselbund an.</li>
+<li>Die entschlüsselte Nachricht liegt nur im Arbeitsspeicher. Die
+    Nachrichtenliste zeigt den entschlüsselten Betreff bis zum Beenden bzw. bis
+    <strong>Extras → OpenPGP-Kennwort vergessen</strong>.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/bekannte-grenzen/">Vorheriges Kapitel: Bekannte Grenzen</a>
+<a rel="next" href="/handbuch/s-mime/">Nächstes Kapitel: S/MIME (Zertifikate, ab 0.24)</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

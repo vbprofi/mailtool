@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Readme – Mail-Tool</title>
+    <meta name="description" content="Das Wichtigste zu Mail-Tool auf einer Seite: was es ist, was es braucht, wo die Daten liegen und was es (noch) nicht kann.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="readme">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/" aria-current="page">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<h1>Readme – Mail-Tool 0.44</h1>
+<p class="lead">Das Wichtigste auf einer Seite. Die ausführliche Anleitung steht im <a href="/handbuch/">Handbuch</a>.</p>
+
+<h2>Was ist Mail-Tool?</h2>
+<p>Mail-Tool ist ein barrierefreier E-Mail-Client für Windows, der vollständig mit Screenreadern wie NVDA und JAWS bedienbar ist. Er beherrscht POP3, IMAP und SMTP mit verschlüsselten Verbindungen, hat ein Adressbuch, Nachrichtenfilter, einen lernenden Junk-Filter und Verschlüsselung mit OpenPGP und S/MIME. Aufbau und Bedienung sind an Thunderbird angelehnt. Das Programm ist portabel: Alles liegt im Programmordner und lässt sich auf einem USB-Stick mitnehmen.</p>
+<p>Copyright © 2026 Imam Kahraman.</p>
+
+<h2>Schnellstart</h2>
+<ol>
+<li>Den Inhalt von <a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip</a> in einen eigenen Ordner entpacken – nicht nach <code>C:\Programme</code>, damit Updates die Dateien ersetzen können.</li>
+<li><code>mailtool.exe</code> starten (64-Bit-Windows), <code>mailtool_x86.exe</code> (32 Bit) oder <code>mailtool_arm64.exe</code> (ARM-Prozessor). Alle drei nutzen dieselben Daten.</li>
+<li>Der Assistent richtet in vier Schritten das erste Mailkonto ein (später: <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>A</kbd>). Findet Mail-Tool ein Thunderbird-Profil, bietet es an, alles daraus zu übernehmen.</li>
+<li>Für verschlüsselte Mails: <strong>Extras → Einstellungen</strong>, Registerkarte <strong>Sicherheit</strong> → <strong>GnuPG herunterladen und einrichten…</strong></li>
+<li>Updates kommen von selbst: Bei jedem Start sieht Mail-Tool nach einer neuen Version.</li>
+<li>Testversion: 14 Tage mit allen Funktionen; danach eine persönliche Lizenz jährlich gegen eine Spende von 20 €.</li>
+</ol>
+<p>Ausführlich: <a href="/installation/">Installation und erster Start</a>.</p>
+
+<h2>Aufbau der Oberfläche</h2>
+<ul>
+<li>oben das Hauptmenü: Datei, Bearbeiten, Konten, Nachricht, Ordner, Ansicht, Suche, Extras, ?</li>
+<li>links der Ordnerbaum: „Alle Konten“ mit den Mailkonten und ihren Ordnern, darunter die eigenen Ordner, zuletzt der Papierkorb</li>
+<li>rechts die Liste der Nachrichten des gewählten Ordners</li>
+<li>unten die Statusleiste</li>
+<li>Kontextmenüs überall mit Kontextmenütaste oder Umschalt+F10</li>
+</ul>
+<p>Hinter Konten und Ordnern steht in Klammern die Zahl der ungelesenen Nachrichten.</p>
+
+<h2>Wo Ihre Daten liegen</h2>
+<pre><code>mailtool.exe
+mailtool.ini       Einstellungen, eigene Tastenbelegung, Spalten
+nvda\              NVDA Controller Client (für direkte Ansagen mit NVDA)
+pgp\               GnuPG (wenn eingerichtet)
+data\              Konten, Nachrichten, Adressbuch, Wörterbücher, Lizenz
+  mailtool.db      Index der Nachrichten
+  addressbook.db   Adressbuch
+  license.mtlic    Ihre Lizenzdatei
+  &lt;Mailadresse&gt;\   ein Ordner je Konto</code></pre>
+<p>Ein Update ändert nichts an <code>data</code>, <code>pgp</code> und <code>mailtool.ini</code>. Zum Sichern kopieren Sie einfach den ganzen Ordner. Mehr unter <a href="/handbuch/ablage-der-daten/">Ablage der Daten</a>.</p>
+
+<h2>Datenschutz</h2>
+<p>Mail-Tool arbeitet nur auf Ihrem Rechner. Es verbindet sich mit Ihren Mailservern, mit GitHub (Suche nach Updates), mit gnupg.org (nur wenn Sie GnuPG herunterladen) und mit Schlüsselservern (nur wenn Sie OpenPGP-Schlüssel online suchen). An den Herausgeber wird nichts übermittelt.</p>
+
+<h2>Hilfe bei Problemen</h2>
+<ul>
+<li><strong>Anmeldung klappt nicht:</strong> Bei Gmail, Microsoft, GMX, WEB.DE, Yahoo und iCloud die <a href="/handbuch/einrichtungshilfe-fuer-gmail-microsoft-gmx-und-andere/">Einrichtungshilfe</a> nutzen (im Konto-Assistenten <kbd>Alt</kbd>+<kbd>H</kbd>). Bei Gmail hilft fast immer ein <a href="/handbuch/gmail-mit-app-passwort/">App-Passwort</a> (<kbd>Alt</kbd>+<kbd>A</kbd>).</li>
+<li><strong>NVDA oder die Sprachausgabe sagen nichts an:</strong> Ab 0.44 behoben. Unter <strong>Extras → Ansagen → Einstellungen</strong>, Registerkarte „Allgemein“, steht, welcher Screenreader erkannt wurde und ob der NVDA Controller Client geladen ist.</li>
+<li><strong>Zertifikatswarnung:</strong> Der Dialog nennt Grund und Fingerabdruck. Im Zweifel „Ablehnen“ und beim Anbieter nachfragen.</li>
+<li><strong>Fehler melden:</strong> Unter <strong>Extras → Einstellungen</strong>, Registerkarte <strong>Wartung</strong>, das Debug-Protokoll einschalten, den Fehler wiederholen und die Datei aus <code>data\protocols</code> bzw. <code>data\&lt;Konto&gt;\logs</code> mitschicken. Kennwörter stehen nie darin – bitte trotzdem vorher ansehen. Mehr im Kapitel <a href="/handbuch/debug-protokoll/">Debug-Protokoll</a>.</li>
+<li>Kontakt: <a href="mailto:imam.kahraman@gmail.com">imam.kahraman@gmail.com</a></li>
+</ul>
+
+<h2>Bekannte Grenzen</h2>
+<ul>
+<li>Versand nur als reiner Text; in der HTML-Ansicht werden keine Bilder geladen.</li>
+<li>Der Postausgang lebt nur, solange Mail-Tool läuft; beim Beenden werden wartende Nachrichten gesendet oder als Entwurf gespeichert.</li>
+<li>Abgeglichen werden der Stern und die fünf Standard-Schlagwörter von Thunderbird; eigene Schlagwörter anderer Programme nicht.</li>
+<li>Filter laufen im Programm, nicht auf dem Server, und automatisch nur für den Posteingang.</li>
+<li>Der Kalender gilt nur auf diesem PC, ohne Abgleich mit CalDAV, Exchange oder Google.</li>
+<li>Rückgängig gilt bis zum Beenden, nicht für endgültig gelöschte Nachrichten.</li>
+<li>Adressbuch ohne CardDAV/LDAP, ohne Fotos und Geburtstage.</li>
+<li>Thunderbird-Übernahme ohne Filterregeln, Kalender und Feeds.</li>
+<li>Updates nur als vollständiges Paket; in einem schreibgeschützten Ordner (z. B. <code>C:\Programme</code>) kann der Updater die Dateien nicht ersetzen.</li>
+</ul>
+<p>Die vollständige Liste steht im Handbuch unter <a href="/handbuch/bekannte-grenzen/">Bekannte Grenzen</a>.</p>
+
+<h2>Lizenz</h2>
+<p>Es gelten die <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a> (<code>LICENSE.txt</code>, englisch <code>LICENSE_en.txt</code>: <a href="/terms/" lang="en">Terms of use</a>). Mail-Tool enthält bzw. nutzt:</p>
+<ul>
+<li>SQLite (Public Domain)</li>
+<li>einen Auszug aus 7-Zip von Igor Pavlov (GNU LGPL, <code>LICENSE-7zip.txt</code>)</li>
+<li>Hunspell 1.7.6 für die Rechtschreibprüfung (MPL 1.1, wahlweise GPL 2 oder LGPL 2.1, <code>LICENSE-hunspell.txt</code>)</li>
+<li>den NVDA Controller Client von NV Access im Ordner <code>nvda</code> (GNU LGPL 2.1, <code>LICENSE-nvda.txt</code>)</li>
+</ul>
+<p>GnuPG und Wörterbücher werden nicht mitgeliefert, sondern auf Wunsch heruntergeladen; sie unterliegen ihren eigenen Lizenzen. Mehr unter <a href="/spenden/">Spenden und Lizenz</a>.</p>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

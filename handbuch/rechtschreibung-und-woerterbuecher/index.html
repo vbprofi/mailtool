@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rechtschreibung und Wörterbücher (ab 0.20) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="rechtschreibung-und-woerterbuecher">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Rechtschreibung und Wörterbücher (ab 0.20)</h1>
+<p>Mail-Tool prüft Betreff und Nachricht mit denselben Wörterbüchern wie
+Thunderbird, Firefox und LibreOffice. Es lassen sich mehrere Wörterbücher
+gleichzeitig einschalten (etwa Deutsch, Englisch und Türkisch); ein Wort gilt
+als richtig, wenn es in einem davon steht.</p>
+<p><strong>Prüfen:</strong> F7 oder die Schaltfläche „Rechtschreibung“ im Fenster „Nachricht
+verfassen“. Das Fenster „Rechtschreibung“ zeigt das erste unbekannte Wort,
+den Satz, in dem es steht, und Vorschläge. Der Fokus steht jeweils auf den
+Vorschlägen; der Screenreader nennt dabei das falsche Wort („Vorschläge für
+‚Fehlr‘“). Mit Eingabe wird ersetzt, danach geht es zum nächsten Wort. Im
+Schreibfenster ist das Wort zugleich markiert. Nach dem letzten Wort meldet
+Mail-Tool „Die Rechtschreibprüfung ist abgeschlossen“.</p>
+<p><strong>Beim Schreiben (ab 0.21 wie in Thunderbird):</strong></p>
+<ul>
+<li>Unbekannte Wörter in Betreff und Nachricht sind <strong>rot gewellt
+    unterstrichen</strong> (bei hohem Kontrast in der Textfarbe). Das Wort, das man
+    gerade tippt, wird erst markiert, wenn man weiterschreibt oder das Feld
+    verlässt.</li>
+<li><strong>Ansage für den Screenreader:</strong> Erreicht die Schreibmarke ein unbekanntes
+    Wort (Pfeiltasten, Strg+Pfeil, Pos1/Ende, Mausklick), sagt Mail-Tool nach
+    dem Vorlesen „Rechtschreibfehler: Fehlr“ an. Beim Wechsel in eine andere
+    Zeile (Pfeil hoch/runter, Bild hoch/runter) nennt es alle unbekannten Wörter
+    dieser Zeile („Rechtschreibfehler in der Zeile: Fehlr, Tesst“). Ab 0.43
+    ertönt dabei am Anfang einer solchen Zeile zusätzlich der Fehler-Klang, so
+    dass man beim zeilenweisen Durchgehen Zeilen mit Fehlern sofort erkennt
+    (Extras → Wörterbücher und Rechtschreibung → Optionen → „Fehler-Klang am
+    Anfang einer Zeile mit Fehlern“, zunächst an; der Klang kommt auch, wenn
+    der Ton beim Tippen aus ist, aber nicht im Modus Stumm). Die Ansage
+    läuft über den Ansage-Manager: direkt über JAWS bzw. NVDA, sonst über UI
+    Automation (Windows-Sprachausgabe und NVDA ohne Controller Client; ab
+    Windows 10, Version 1709; ab 0.44 auch dort zuverlässig, siehe <a href="/handbuch/ansagen/">„Ansagen“</a>).</li>
+<li><strong>Alt+F7</strong> springt zum nächsten unbekannten Wort im Feld (Alt+Umschalt+F7 zum
+    vorigen), markiert es und sagt es mit den ersten Vorschlägen an. Danach
+    bietet die Kontextmenütaste die Vorschläge zum Ersetzen an.</li>
+<li>Mit der Kontextmenütaste (oder Umschalt+F10) im Betreff oder in der
+    Nachricht erscheinen Vorschläge für das Wort an der Schreibmarke – ganz
+    oben, wenn das Wort unbekannt ist. Dort lassen sich Wörterbücher auch
+    schnell ein- und ausschalten.</li>
+<li>Wer möchte, hört beim Tippen einen <strong>kurzen, leisen Klang</strong>, sobald ein
+    eben beendetes Wort unbekannt ist (zunächst aus). Welcher Klang ertönt,
+    lässt sich unter Extras → Einstellungen → Klänge einstellen... wählen
+    (siehe <a href="/handbuch/klaenge/">„Klänge“</a>).</li>
+</ul>
+<p><strong>Nicht geprüft werden:</strong> Internet- und Mailadressen, Wörter mit Ziffern,
+einzelne Buchstaben, zitierte Zeilen („&gt; …“) und Wörter in GROSSBUCHSTABEN
+(Abkürzungen wie PGP); die letzten beiden lassen sich einschalten.</p>
+<p><strong>Wörterbücher verwalten</strong> (Extras → Wörterbücher und Rechtschreibung, im
+Rechtschreibfenster „Wörterbücher…“ oder in den Einstellungen):</p>
+<ul>
+<li><em>Installierte Wörterbücher</em>: Die Leertaste schaltet ein Wörterbuch ein
+    oder aus. „Entfernen“ löscht es. Unten stehen Sprache, Herkunft, Version
+    und Lizenz des gewählten Wörterbuchs.</li>
+<li><em>Zum Herunterladen</em>: In der Liste mit der Leertaste ein oder mehrere
+    Wörterbücher auswählen, dann „Ausgewählte herunterladen und aktivieren“.
+    Sie werden geladen, geprüft, installiert und gleich eingeschaltet.
+    Quellen:<ul>
+<li><strong>Empfohlen</strong>: die Thunderbird-Wörterbücher „Deutsches Wörterbuch (neue
+    Rechtschreibung)“, „British English Dictionary (Marco Pinto)“,
+    „Rastnivîs“ (Kurdisch) und „Türkçe Yazım Denetimi“ sowie dieselben
+    Sprachen aus den Wörterbüchern von LibreOffice und aus der Sammlung
+    wooorm/dictionaries (beide auf GitHub) als Alternative;</li>
+<li><strong>alle Mozilla-Wörterbücher</strong> (über 200 Sprachen und Varianten);</li>
+<li><strong>alle Wörterbücher von wooorm/dictionaries</strong> (über 90 Sprachen).
+Mit „Suchen“ lässt sich die Liste eingrenzen, z. B. mit „tr“ oder
+„Deutsch“.</li>
+</ul>
+</li>
+<li><em>Mozilla-Add-on</em>: Eine Adresse wie
+    <code>addons://detail/de-DE@dictionaries.addons.mozilla.org</code> (so zeigt sie
+    Thunderbird), die Adresse der Add-on-Seite oder die Kennung eintragen und
+    „Zur Liste hinzufügen“ – das Wörterbuch steht dann ausgewählt in der Liste.</li>
+<li><em>Aus Datei installieren</em>: ein Wörterbuch als .xpi (Thunderbird/Firefox),
+    .oxt (LibreOffice), .zip oder .dic (mit gleichnamiger .aff im selben
+    Ordner).</li>
+<li><em>Eigenes Wörterbuch bearbeiten</em>: öffnet die Liste der selbst
+    hinzugefügten Wörter im Editor (ein Wort je Zeile).</li>
+<li><em>Optionen</em>: vor dem Senden prüfen, Ton bei Tippfehlern, zitierte Zeilen
+    und Wörter in GROSSBUCHSTABEN übergehen, Fehler rot unterstreichen und
+    Fehler an der Schreibmarke ansagen (die letzten beiden zunächst an) sowie
+    Fehler-Klang am Anfang einer Zeile mit Fehlern (ab 0.43, zunächst an).</li>
+</ul>
+<p>Ist noch kein Wörterbuch installiert, bietet Mail-Tool beim ersten Prüfen
+die Verwaltung an und hat das Wörterbuch der Oberflächensprache schon
+ausgewählt. Die Wörterbücher liegen (ab 0.21) im Datenordner unter
+<code>data\dictionaries</code>, jedes mit seiner Lizenzdatei; Wörterbücher aus dem
+früheren Ordner <code>dictionaries</code> neben dem Programm übernimmt Mail-Tool beim
+Start. Mozilla-Wörterbücher werden vor der
+Installation mit der Prüfsumme (SHA-256) des Add-on-Verzeichnisses
+verglichen; übernommen werden nur die Wörterbuchdateien, nie Programmteile.</p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/schreiben/">Vorheriges Kapitel: Schreiben</a>
+<a rel="next" href="/handbuch/adressbuch/">Nächstes Kapitel: Adressbuch</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

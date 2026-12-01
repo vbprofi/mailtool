@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kalender und Einladungen (ab 0.41) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="kalender-und-einladungen">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Kalender und Einladungen (ab 0.41)</h1>
+<p><strong>Extras → Kalender...</strong> (Strg+Umschalt+T): Liste der Termine mit Wann, Titel,
+Ort und Hinweis (Antwort, Wiederholung, Erinnerung).</p>
+<ul>
+<li><em>Ansicht</em>: Tag, Woche, Monat, nächste 30 Tage (Vorgabe) oder alle kommenden
+    Termine; <em>Datum</em> wählt den Bezugstag. <em>Heute</em>, <em>Zurück</em> und <em>Vor</em>
+    wechseln den Zeitraum (in der Liste auch Strg+Bild auf / Strg+Bild ab);
+    Mail-Tool sagt dann Zeitraum und Zahl der Termine an.</li>
+<li><em>Neu</em> (Strg+N in der Liste), <em>Bearbeiten</em> (Eingabe, F2), <em>Löschen</em> (Entf).
+    Bei einem wiederkehrenden Termin fragt Löschen, ob nur dieser Termin oder
+    die ganze Serie gehen soll.</li>
+<li><em>Importieren</em> liest .ics-Dateien (Termine mit gleicher Kennung werden
+    aktualisiert), <em>Exportieren</em> schreibt alle Termine in eine .ics-Datei, die
+    Outlook, Thunderbird und Google Kalender lesen.</li>
+</ul>
+<p><strong>Termin bearbeiten:</strong> Titel, Ort, ganztägig, Beginn und Ende (Datum und
+Uhrzeit; verschiebt man den Beginn, wandert das Ende mit), Wiederholung
+(täglich, werktags, wöchentlich, alle 2 Wochen, monatlich, jährlich) mit
+„Wiederholen bis“, Erinnerung (keine, zum Beginn, 5 Minuten bis 1 Woche
+vorher; Vorgabe 15 Minuten) und Beschreibung. Bei Einladungen stehen
+darunter Organisator, eigene Antwort und Teilnehmer mit ihrem Status.</p>
+<p><strong>Einladungen im Viewer:</strong> Enthält eine Nachricht einen Termin (Einladung aus
+Outlook, Thunderbird, Google, Teams, Zoom ... oder eine .ics-Datei), steht
+in den Kopfdaten unter dem Betreff eine Zeile „Termin:“, etwa „Einladung:
+Teamrunde, Mittwoch, 2. Dezember 2026, 10:00 bis 11:30, Ort: Raum 2, von Anna
+Muster, Antwort erbeten“. Beim Öffnen wird sie angesagt. Das Menü
+<strong>Termin</strong> (Alt+T) bietet:</p>
+<ul>
+<li><em>Zusagen</em>, <em>Vorläufig zusagen</em>, <em>Absagen</em>: nach einer Rückfrage geht eine
+    Antwort an den Organisator (wie in Outlook und Thunderbird, mit
+    „Zugesagt: ...“ im Betreff); zugesagte Termine kommen in den Kalender,
+    abgesagte werden dort entfernt.</li>
+<li><em>In den Kalender übernehmen</em>: ohne Antwort eintragen. Bei der Antwort eines
+    Teilnehmers auf einen eigenen Termin wird sein Status übernommen.</li>
+<li><em>Absage übernehmen</em>: bei einer Absage des Organisators den Termin aus dem
+    Kalender entfernen.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/stern-und-schlagwoerter/">Vorheriges Kapitel: Stern und Schlagwörter (ab 0.40)</a>
+<a rel="next" href="/handbuch/testversion-und-lizenz/">Nächstes Kapitel: Testversion und Lizenz</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

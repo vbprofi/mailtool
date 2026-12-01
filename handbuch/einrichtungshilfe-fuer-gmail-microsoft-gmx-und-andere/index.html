@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Einrichtungshilfe für Gmail, Microsoft, GMX und andere (ab 0.29) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="einrichtungshilfe-fuer-gmail-microsoft-gmx-und-andere">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Einrichtungshilfe für Gmail, Microsoft, GMX und andere (ab 0.29)</h1>
+<p>Viele Anbieter lassen Mail-Programme nicht mehr einfach mit dem normalen
+Kennwort zu. Je nach Anbieter braucht man stattdessen eine Anmeldung im
+Browser, ein App-Passwort oder eine Freischaltung im Postfach. Die
+Einrichtungshilfe nimmt Ihnen die Suche nach den richtigen Seiten und das
+Abtippen ab.</p>
+<p><strong>So geht es:</strong></p>
+<ol>
+<li><strong>Konten → Konto hinzufügen (Assistent)...</strong> (Strg+Umschalt+A, bis 0.30 Strg+Umschalt+N).</li>
+<li>Namen und Mailadresse eintragen. Beim Verlassen des Feldes
+      „E-Mail-Adresse“ (Tab) erkennt Mail-Tool den Anbieter und öffnet die
+      <strong>Einrichtungshilfe</strong>. Der Fokus steht auf dem Text mit den Schritten für
+      diesen Anbieter; der Screenreader liest ihn vor.
+      Ohne automatisches Öffnen geht es über die Schaltfläche
+      <strong>„Einrichtungshilfe für den Anbieter...“</strong> (ab 0.42 Alt+H, vorher Alt+E)
+      direkt unter der Mailadresse. Daneben öffnet <strong>„App-Passwort im Browser
+      erstellen...“</strong> (Alt+A) die Hilfe gleich mit der Seite für App-Passwörter.</li>
+<li>In der Einrichtungshilfe:<ul>
+<li><strong>Im Browser anmelden</strong> (Google, Microsoft): öffnet die Anmeldeseite
+      des Anbieters, danach ist das Konto ohne Kennwort freigegeben.</li>
+<li><strong>Schaltflächen 1 bis 3</strong> (Alt+1, Alt+2, Alt+3) öffnen die passenden
+      Seiten des Anbieters: Bestätigung in zwei Schritten einschalten,
+      App-Passwort erstellen, IMAP freischalten oder die Anleitung des
+      Anbieters.</li>
+<li><strong>App-Passwort aus der Zwischenablage:</strong> Kopieren Sie das neue
+      App-Passwort auf der Seite des Anbieters (Strg+C). Mail-Tool erkennt es,
+      trägt es ein, leert die Zwischenablage und gibt einen Ton aus. Zurück mit
+      Alt+Tab steht der Fokus im Feld „App-Passwort (aus der Zwischenablage
+      übernommen ...)“. Man kann es auch von Hand eintippen.</li>
+<li><strong>Anmeldung prüfen</strong> (Alt+P) meldet sich gleich bei Posteingang und
+      Postausgang des Anbieters an.</li>
+<li><strong>Übernehmen</strong> (Alt+N) trägt alles in den Assistenten ein: das
+      Anmeldeverfahren, das App-Passwort im Feld „Kennwort“ und im Feld
+      „Kennwort“ des Postausgangs, dazu die Server des Anbieters.
+      <strong>Ohne Hilfe weiter</strong> schließt die Hilfe, alles bleibt wie eingetippt.</li>
+</ul>
+</li>
+<li>Mit <strong>Weiter</strong> durch die übrigen Schritte; die Server sind schon
+      eingetragen.</li>
+</ol>
+<p><strong>Was die einzelnen Anbieter verlangen:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Anbieter</th>
+<th>Anmeldung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gmail (gmail.com, googlemail.com)</td>
+<td>App-Passwort (empfohlen, nur mit Bestätigung in zwei Schritten) oder im Browser (nur wenn Ihr Konto für diese Ausgabe freigeschaltet ist, siehe <a href="/handbuch/anmeldung-im-browser/">„Anmeldung im Browser (OAuth2)“</a>); das normale Kennwort geht nicht</td>
+</tr>
+<tr>
+<td>Microsoft (outlook.*, hotmail.*, live.*, msn.com)</td>
+<td>nur im Browser; Kennwort und App-Passwort lehnt Microsoft seit September 2024 ab</td>
+</tr>
+<tr>
+<td>GMX, WEB.DE</td>
+<td>erst im Postfach „POP3 und IMAP Zugriff erlauben“, dann normales Kennwort, mit Zwei-Faktor-Authentifizierung ein App-Passwort</td>
+</tr>
+<tr>
+<td>Yahoo</td>
+<td>App-Passwort</td>
+</tr>
+<tr>
+<td>iCloud (icloud.com, me.com, mac.com)</td>
+<td>app-spezifisches Passwort (Zwei-Faktor-Authentifizierung nötig)</td>
+</tr>
+<tr>
+<td>eigene Domain bei Google Workspace oder Microsoft 365</td>
+<td>wie Gmail bzw. Microsoft; erkannt an den MX-Einträgen der Domain</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gut zu wissen:</strong></p>
+<ul>
+<li><strong>App-Passwörter erzeugt der Anbieter, nicht Mail-Tool.</strong> Keiner der
+    Anbieter erlaubt es einem Programm, App-Passwörter selbst anzulegen; das
+    geht nur angemeldet auf seiner Webseite. Mail-Tool öffnet deshalb die
+    richtige Seite und übernimmt das kopierte Passwort.</li>
+<li><strong>Standardbrowser statt eigenem Browserfenster:</strong> Alle Seiten öffnen sich
+    in Ihrem gewohnten Browser. Dort sind Sie oft schon angemeldet, und Ihr
+    Screenreader und Ihr Passwort-Manager arbeiten wie gewohnt. Google lässt
+    die Anmeldung in eingebetteten Browserfenstern ohnehin nicht zu.</li>
+<li><strong>Zwischenablage:</strong> Mail-Tool beobachtet sie nur, solange die Hilfe offen
+    ist und „App-Passwort automatisch aus der Zwischenablage übernehmen“
+    angehakt ist. Übernommen wird nur, was wie ein App-Passwort des Anbieters
+    aussieht (bei Gmail und Yahoo 16 Buchstaben, bei iCloud
+    xxxx-xxxx-xxxx-xxxx); Adressen und Mailadressen werden übergangen. Ist der
+    Zwischenablage-Verlauf von Windows (Windows+V) eingeschaltet, bleibt das
+    Passwort dort stehen; es lässt sich im Verlauf löschen.</li>
+<li><strong>GMX und WEB.DE:</strong> Beim Einschalten von IMAP verlangt der Anbieter eine
+    Sicherheitsabfrage (zwei Symbole übereinanderschieben), die sich mit
+    Screenreader möglicherweise nicht bedienen lässt. Wird das Postfach längere
+    Zeit nicht über IMAP abgerufen, schaltet der Anbieter den Zugang wieder ab.</li>
+<li><strong>Microsoft und Google im Browser</strong> gehen nur, wenn in Ihrer Ausgabe von
+    Mail-Tool die Anwendungskennung eingetragen ist (siehe „Anmeldung im
+    Browser (OAuth2)“); sonst steht „(in dieser Ausgabe nicht eingerichtet)“
+    dabei. Ein Microsoft-Konto lässt sich dann nicht einrichten.</li>
+<li><strong>Eigene Domain:</strong> Mail-Tool fragt die MX-Einträge der Domain beim
+    DNS-Server Ihres Netzes ab (wie beim Versand jeder Mail üblich). Bei
+    Microsoft 365 und Google Workspace kann der Administrator Ihrer
+    Organisation IMAP, SMTP oder fremde Programme gesperrt haben.</li>
+<li><strong>Nicht mehr von selbst öffnen:</strong> In der Hilfe das Kästchen „Diese Hilfe
+    bei bekannten Anbietern automatisch anbieten“ abhaken. Die Schaltfläche im
+    Assistenten bleibt.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Vorheriges Kapitel: Übernahme aus und nach Thunderbird</a>
+<a rel="next" href="/handbuch/gmail-mit-app-passwort/">Nächstes Kapitel: Gmail mit App-Passwort (ab 0.42)</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

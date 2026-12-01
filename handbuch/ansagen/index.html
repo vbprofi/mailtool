@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ansagen (ab 0.40) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="ansagen">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Ansagen (ab 0.40)</h1>
+<p>Mail-Tool sagt Ereignisse selbst an: neue Nachrichten, Abruf fehlgeschlagen,
+Verbindung unterbrochen, gesendet, Papierkorb geleert, Rechtschreibfehler,
+Links und vieles mehr. Alle Ansagen stellt man an einer Stelle ein:
+<strong>Extras → Ansagen → Einstellungen...</strong> (zwei Registerkarten, Strg+Tab
+wechselt; ab 0.43 steht „Allgemein“ vorn und hat beim Öffnen den Fokus).</p>
+<p><strong>Registerkarte „Ereignisse“:</strong> eine Zeile je Ereignis, zum Beispiel
+„Abruf: Neue Nachrichten, Kurz, Sprache“. Für das gewählte Ereignis:</p>
+<ul>
+<li><em>Ausführlichkeit</em>: Aus, Kurz oder Ausführlich. Kurz ist etwa „3 neu“,
+    ausführlich „3 neue Nachrichten in Arbeit, zuletzt von Anna Muster:
+    Treffen am Montag“.</li>
+<li><em>Ausgabe als</em>: Sprache, Klang oder beides. Bei neuen Nachrichten, beim
+    Papierkorb und bei Tippfehlern kommt der Klang wie bisher aus dem Dialog
+    „Klänge“.</li>
+<li><em>Vorrang</em>: Hoch unterbricht, was gerade gesprochen wird (Fehler,
+    Verbindungsabbruch); Normal wartet; Niedrig wird von einer neueren
+    Ansage desselben Ereignisses ersetzt.</li>
+<li><em>Auch auf der Braillezeile</em> (über JAWS bzw. NVDA, zunächst aus).</li>
+<li><em>Text kurz</em> und <em>Text ausführlich</em>: eigene Texte. Leer bleibt der
+    Standardtext (der Screenreader sagt ihn als Beschreibung des Felds an).
+    Platzhalter in geschweiften Klammern, z. B. <code>{anzahl} neue in {konto}</code>;
+    „Platzhalter...“ fügt sie ein. <code>{anzahl|Nachricht|Nachrichten}</code> wählt
+    Einzahl oder Mehrzahl; Text in eckigen Klammern entfällt, wenn ein
+    Platzhalter darin leer ist: <code>{anzahl} neu[ von {absender}]</code>.</li>
+<li><em>Anhören</em> spricht den aktuellen Stand mit Beispielwerten, <em>Standard</em>
+    setzt das Ereignis zurück.</li>
+</ul>
+<p><strong>Registerkarte „Allgemein“:</strong></p>
+<ul>
+<li><em>Ansagen von Mail-Tool einschalten</em> (auch Extras → Ansagen → Ansagen
+    sprechen).</li>
+<li><em>Ansagen sprechen über</em>: Automatisch, JAWS, NVDA oder Windows (UI
+    Automation). Automatisch nimmt JAWS, wenn es läuft, sonst NVDA, sonst UI
+    Automation (Windows-Sprachausgabe und andere). Gesprochen wird immer nur
+    über einen Weg, nie doppelt. Darunter steht, was erkannt wurde (ab 0.44
+    wird beim Öffnen neu erkannt, auch die Windows-Sprachausgabe; läuft NVDA
+    ohne Controller Client, steht das dort ebenfalls).</li>
+<li><em>Gleiche Ansagen zusammenfassen</em> (0 bis 10 Sekunden, Standard 2): melden
+    drei Konten kurz nacheinander neue Nachrichten, kommt eine Ansage „3 neu“.</li>
+<li><em>Beim Schreiben</em>: andere Ansagen zurückhalten (Standard), verwerfen oder
+    alles sagen. Im Schreibfenster kommen sonst nur Fehler und die
+    Rechtschreibung; zurückgehaltene Ansagen folgen, sobald man das Fenster
+    verlässt. Im Viewer werden neue Nachrichten ebenso zurückgehalten (der
+    Klang kommt trotzdem).</li>
+<li><em>Ungelesene im Fenstertitel nennen</em>: „Mail-Tool - Posteingang, 3
+    ungelesen“. Der Baum zeigt die Zahl ebenso benannt („Posteingang, 3
+    ungelesen“), die Nachrichtenliste heißt „Nachrichten, 718“ (mit
+    <em>Ordner im Namen der Nachrichtenliste</em>: „Nachrichten - Posteingang, 718“).</li>
+<li><em>Eigene Zeilenansage in der Nachrichtenliste (Versuch)</em>: gibt jeder
+    Listenzeile einen eigenen Namen (Status, Betreff, von, Datum, Anhang).
+    Ob JAWS bzw. NVDA ihn nutzen, hängt vom Screenreader ab; zuverlässig ist
+    Strg+Umschalt+N.</li>
+<li><em>Namen der Bereiche ansagen</em> (ab 0.43, Standard an): Aus nimmt dem
+    Ordnerbaum und der Nachrichtenliste ihre Namen („Konten und Ordner“,
+    „Nachrichten, 718“). Der Screenreader sagt sie dann beim Wechsel mit
+    Tab, Umschalt+Tab oder F6 nicht mehr an; die Beschriftungen über Baum und
+    Liste bleiben leer.</li>
+<li><em>Ordner im Fenstertitel nennen</em> (ab 0.43, Standard an): Aus lässt den
+    Ordner im Titel weg („Mail-Tool, 3 ungelesen“ statt „Mail-Tool -
+    Papierkorb, 3 ungelesen“). Den Titel liest der Screenreader beim
+    Umschalten zwischen Fenstern vor.</li>
+<li><em>Ansagen des Screenreaders...</em> (ab 0.43) erklärt, was der Screenreader
+    von sich aus ansagt und wo es sich abschalten lässt (siehe unten).</li>
+<li><em>Verlauf speichern</em> (mit Aufbewahren 1 bis 30 Tage) und <em>Auch stumme
+    Ereignisse in den Verlauf</em>. Ohne „Verlauf speichern“ steht der Verlauf nur
+    im Speicher. Der Verlauf enthält Absender und Betreffe.</li>
+</ul>
+<p><strong>Ansage-Verlauf</strong> (Strg+Umschalt+H, auch im Viewer und Schreibfenster): die
+letzten Ansagen, neueste oben, mit Uhrzeit. Eingabe spricht den Eintrag noch
+einmal, Strg+C kopiert ihn, Entf leert den Verlauf, „Gruppe“ filtert. Eine
+verpasste oder unterbrochene Ansage ist so nicht verloren;
+Strg+Umschalt+Leertaste wiederholt die letzte.</p>
+<p><strong>Weitere Befehle:</strong> Strg+Umschalt+S sagt den Status an, Strg+Umschalt+N die
+markierte Nachricht („Treffen am Montag, von Anna Muster, heute 11:20, mit
+Anhang“; „an“ nur, wenn es nicht die eigene Adresse ist, das Konto nur unter
+„Alle Konten“), Alt+1 bis Alt+5 eine Kopfzeile. Alle Tasten lassen sich im
+Tastatur-Manager ändern.</p>
+<p><strong>Zeilenansage einstellen</strong> (ab 0.41, Extras → Ansagen → Zeilenansage...):
+welche Teile Strg+Umschalt+N (und die eigene Zeilenansage) in welcher
+Reihenfolge nennt – Status, Betreff, Absender, Empfänger, Datum, Anhang,
+Größe, Konto, Ordner –, auf Wunsch mit Namen („Betreff: ..., Von: ...“).
+Leertaste schaltet einen Teil ein und aus, „Nach oben“ und „Nach unten“
+ändern die Reihenfolge; darunter steht ein Beispiel mit der markierten
+Nachricht.</p>
+<p><strong>NVDA direkt ansprechen:</strong> Dafür braucht Mail-Tool den „NVDA Controller
+Client“ (nvdaControllerClient.dll) im Unterordner <code>nvda\x64</code> (bzw. <code>x86</code>,
+<code>arm64</code>) des Programmordners; ab 0.44 auch direkt im Programmordner oder
+unter dem älteren Namen nvdaControllerClient64.dll bzw. 32.dll. Fehlt er,
+spricht NVDA die Ansagen über UI Automation – dann ohne Braille-Ausgabe
+der Ansagen und ohne Abbrechen laufender Ansagen. Ab 0.41 liegt er dem
+Update-Paket bei (Ordner <code>nvda</code>, Lizenz in <code>LICENSE-nvda.txt</code>), sofern er
+beim Packen vorlag.</p>
+<p><strong>Windows-Sprachausgabe und NVDA ohne Controller Client</strong> (ab 0.44): Die
+Ansagen kommen über UI Automation von einem eigenen, unsichtbaren Element
+im aktiven Fenster. Bis 0.43 kamen sie vom fokussierten Eingabefeld selbst;
+solche Meldungen haben NVDA und die Sprachausgabe verworfen, so dass etwa
+Rechtschreibfehler beim Schreiben nicht angesagt wurden (nur der Klang
+kam). JAWS ist davon nicht betroffen, es wird direkt angesprochen.</p>
+<p><strong>Was der Screenreader selbst ansagt:</strong> Beim Wechsel zwischen Baum und
+Liste sagt JAWS etwa „Konten und Ordner Strukturansicht, Papierkorb, 2 von
+2, Zum Bewegen und Erweitern von Einträgen verwenden Sie die Pfeiltasten“.
+Davon steuert Mail-Tool nur den Namen („Konten und Ordner“ bzw.
+„Nachrichten, 718“, siehe <em>Namen der Bereiche ansagen</em>) und den
+Fenstertitel. Die Art des Steuerelements („Strukturansicht“,
+„Listenansicht“), die Position („2 von 2“), „Keine Einträge“ und die
+Hilfemeldungen („Zum Bewegen und Erweitern ...“, „Zu Einträgen gelangen
+Sie mit den Pfeiltasten“) kommen von JAWS selbst. Sie lassen sich in JAWS
+nur für Mail-Tool abschalten, während Mail-Tool im Vordergrund ist:
+Einfügen+V (Schnelleinstellungen), dort z. B. „Tutor-Meldungen“ und
+„Positionsinformationen“ suchen; die Art des Steuerelements über das
+Einstellungscenter (Einfügen+6, Ausführlichkeit) bzw. das Sprach- und
+Klangschema. Bei NVDA: NVDA+Strg+P (Objektdarstellung) in einem
+Konfigurationsprofil für Mail-Tool.</p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/s-mime/">Vorheriges Kapitel: S/MIME (Zertifikate, ab 0.24)</a>
+<a rel="next" href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Nächstes Kapitel: Übernahme aus und nach Thunderbird</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
