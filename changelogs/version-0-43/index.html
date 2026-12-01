@@ -45,19 +45,26 @@
 <article class="post">
 <p class="crumbs"><a href="/changelogs/">Changelog</a></p>
 <h1>Version 0.43</h1>
+<h2>Kurz gesagt</h2>
+<ul>
+<li>Neu: Menü Bearbeiten mit Rückgängig, Wiederherstellen, Ausschneiden und Einfügen</li>
+<li>Neu: Suche in der Nachricht, Weitersuchen mit F3</li>
+<li>Offline und Stumm getrennt, Einstellungen auf Registerkarten, Ordner für Anlagen</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Menü Bearbeiten mit Rückgängig (Strg+Z) und Wiederherstellen (Strg+Y), z. B. „Rückgängig: Nachricht löschen“, für Löschen, Verschieben, Kopieren, Einfügen, gelesen, Stern, Schlagwort, Junk und aus dem Papierkorb holen (bei IMAP auch auf dem Server); Strg+Z holt weiterhin auch eine gerade gesendete, noch wartende Nachricht zurück.</li>
 <li><strong>Neu:</strong> Ausschneiden (Strg+X), Kopieren (Strg+C) und Einfügen (Strg+V) von Nachrichten in einen anderen Ordner; Löschen (Entf) und Alles auswählen (Strg+A) stehen ebenfalls im Menü Bearbeiten.</li>
 <li><strong>Neu:</strong> Menü Suche: „In dieser Nachricht suchen...“ (Strg+Umschalt+G, im Viewer Strg+F), „Weitersuchen“ (F3), „Rückwärts suchen“ (Umschalt+F3) und „Adressen suchen...“.</li>
 <li><strong>Neu:</strong> Extras → Offline und Stumm: „Offline“ trennt jetzt alle Verbindungen (Abrufe auch mit F5, Ordnerabgleich, Übertragungen, IDLE; neue Nachrichten warten im Postausgang), „Stumm“ schaltet getrennt davon alle Klänge und Signaltöne aus.</li>
 <li><strong>Neu:</strong> Einstellungen auf Registerkarten: Allgemein, Lesen, Schreiben, Klänge und Ansagen, Sicherheit, Wartung (Strg+Tab wechselt); „Stumm“ und „Ansagen einstellen...“ stehen unter „Klänge und Ansagen“.</li>
-<li><strong>Fehler:</strong> Im Dialog „Ansagen“ hatte die Registerkarte „Ereignisse“ vorn gestanden und den Fokus gehabt. <strong>Behoben:</strong> Registerkarten macht jetzt: „Allgemein“ steht vorn, und der Fokus liegt beim Öffnen auf der Registerkarte.</li>
+<li><strong>Fehler:</strong> Im Dialog „Ansagen“ hatte die Registerkarte „Ereignisse“ vorn gestanden und den Fokus gehabt. <strong>Behoben:</strong> „Allgemein“ steht vorn, und der Fokus liegt beim Öffnen auf der Registerkarte.</li>
 <li><strong>Neu:</strong> Ansagen → Allgemein: „Namen der Bereiche ansagen“ (Baum „Konten und Ordner“, Liste „Nachrichten, 718“) und „Ordner im Fenstertitel nennen“ lassen sich abschalten; „Ansagen des Screenreaders...“ erklärt, wie man „Strukturansicht“, „2 von 2“ und die Hilfemeldungen in JAWS bzw. NVDA für Mail-Tool abschaltet.</li>
 <li><strong>Neu:</strong> Konto hinzufügen und Übernahme aus Thunderbird schlagen „mbox-Dateien wie Thunderbird“ als Ablage vor.</li>
-<li><strong>Fehler:</strong> Die Ansage-Einstellungen (Extras → Ansagen → Einstellungen) hatten sich nach dem Neustart nicht gehalten, wenn in der Datenbank eine Transaktion offen geblieben war (z. B. nach einem gescheiterten Speichern); dann scheiterte jedes weitere Speichern still. <strong>Behoben:</strong> Speichern macht jetzt: Eine offen gebliebene Transaktion wird vor dem nächsten Speichern und beim Beenden abgeschlossen, ein gescheitertes Speichern wird zurückgerollt statt offen gelassen, die Ansage-Einstellungen werden nach dem Speichern zurückgelesen, und scheitert es doch, kommt eine Meldung mit dem Fehler, und der Dialog bleibt offen (ebenso bei der Zeilenansage).</li>
-<li><strong>Fehler:</strong> Im Dialog „Ansagen“ hatten beim erneuten Öffnen alle Optionen als aus gegolten, obwohl die gespeicherten Einstellungen wirkten (unter Windows schrieben die Zahlenfelder beim Anlegen der Seite eine Zahl, und Mail-Tool las dabei die noch leeren Kontrollkästchen ein). <strong>Behoben:</strong> Anzeige macht jetzt: Der Dialog zeigt die gespeicherten Einstellungen; gelesen wird erst, wenn die Seite fertig aufgebaut ist.</li>
-<li><strong>Fehler:</strong> Einige Dialoge (u. a. Junk-Einstellungen, Rechtschreibung, Sicherheit, Adressbuch, Fensterlage) hatten ein Scheitern beim Schreiben der mailtool.ini nicht gemeldet. <strong>Behoben:</strong> Einstellungen macht jetzt: Kann die Datei nicht geschrieben werden, meldet Mail-Tool das einmal mit dem Pfad der Datei.</li>
-<li><strong>Fehler:</strong> Der Konto-Assistent hatte behauptet, die Art der Ablage lasse sich später nicht mehr ändern (ebenso „nicht änderbar“ in den Konto-Einstellungen). <strong>Behoben:</strong> Hinweis macht jetzt: Er verweist auf Konten → Ablage umstellen..., wo sich die Ablage jederzeit ändern lässt.</li>
+<li><strong>Fehler:</strong> Die Ansage-Einstellungen (Extras → Ansagen → Einstellungen) hatten sich nach dem Neustart nicht gehalten, wenn in der Datenbank eine Transaktion offen geblieben war (z. B. nach einem gescheiterten Speichern); dann scheiterte jedes weitere Speichern still. <strong>Behoben:</strong> Eine offen gebliebene Transaktion wird vor dem nächsten Speichern und beim Beenden abgeschlossen, ein gescheitertes Speichern wird zurückgerollt statt offen gelassen, die Ansage-Einstellungen werden nach dem Speichern zurückgelesen, und scheitert es doch, kommt eine Meldung mit dem Fehler, und der Dialog bleibt offen (ebenso bei der Zeilenansage).</li>
+<li><strong>Fehler:</strong> Im Dialog „Ansagen“ hatten beim erneuten Öffnen alle Optionen als aus gegolten, obwohl die gespeicherten Einstellungen wirkten (unter Windows schrieben die Zahlenfelder beim Anlegen der Seite eine Zahl, und Mail-Tool las dabei die noch leeren Kontrollkästchen ein). <strong>Behoben:</strong> Der Dialog zeigt die gespeicherten Einstellungen; gelesen wird erst, wenn die Seite fertig aufgebaut ist.</li>
+<li><strong>Fehler:</strong> Einige Dialoge (u. a. Junk-Einstellungen, Rechtschreibung, Sicherheit, Adressbuch, Fensterlage) hatten ein Scheitern beim Schreiben der mailtool.ini nicht gemeldet. <strong>Behoben:</strong> Kann die Datei nicht geschrieben werden, meldet Mail-Tool das einmal mit dem Pfad der Datei.</li>
+<li><strong>Fehler:</strong> Der Konto-Assistent hatte behauptet, die Art der Ablage lasse sich später nicht mehr ändern (ebenso „nicht änderbar“ in den Konto-Einstellungen). <strong>Behoben:</strong> Er verweist auf Konten → Ablage umstellen..., wo sich die Ablage jederzeit ändern lässt.</li>
 <li><strong>Neu:</strong> Ordner für Anlagen (Extras → Einstellungen → Lesen): Ist er eingetragen, speichert Strg+S im Viewer den gewählten Anhang ohne Rückfrage dorthin, Strg+Umschalt+S alle Anhänge; vorhandene Dateien bleiben, neue bekommen eine Nummer. „Speichern unter...“ (F12) und „Alle speichern unter...“ (Umschalt+F12) fragen weiterhin nach Ordner bzw. Dateiname. Neue Ansage „Anhang gespeichert“.</li>
 <li><strong>Neu:</strong> Rechtschreibung: Beim zeilenweisen Durchgehen des Textes ertönt am Anfang einer Zeile mit Fehlern zusätzlich der Fehler-Klang (Extras → Wörterbücher und Rechtschreibung → Optionen, ein- und ausschaltbar, zunächst an).</li>
 </ul>
@@ -75,7 +82,7 @@
     <div class="wrap footer-grid">
         <section aria-labelledby="footer-spenden">
             <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
-            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
             <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
                 <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
                 <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
@@ -89,7 +96,8 @@
                 <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.43 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
-                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
                 <li><a href="/kontakt/">Kontakt</a></li>
             </ul>
         </section>

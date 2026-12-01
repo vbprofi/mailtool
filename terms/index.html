@@ -45,9 +45,9 @@
 <p class="note">Englische Übersetzung der Nutzungsbedingungen (<code>LICENSE_en.txt</code>). Verbindlich ist die deutsche Fassung: <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>.</p>
 <div lang="en">
 <h1>Terms of use, license and liability notice</h1>
-<p>Version: November 2026 (applies from Mail-Tool 0.17)</p>
+<p>Version: December 2026, Mail-Tool 0.45 (applies from Mail-Tool 0.17)</p>
 <p>Copyright © 2026 by Imam Kahraman. All rights reserved.</p>
-<p>Publisher and contact: Imam Kahraman, e-mail: imam.kahraman@googlemail.com</p>
+<p>Publisher and contact: Imam Kahraman; for the e-mail address see the German version (LICENSE.txt).</p>
 <p>This is a translation for convenience. In case of any discrepancy, the German version (LICENSE.txt) prevails.</p>
 <h2>1. SCOPE</h2>
 <p>1.1 These terms apply to the use of the program "Mail-Tool" (the "Program"), including its documentation and updates. The publisher is Imam Kahraman (the "Publisher").</p>
@@ -76,7 +76,16 @@
 <p>4.3 All rights in the Program not expressly granted remain with the Publisher.</p>
 <h2>5. DATA PROTECTION</h2>
 <p>5.1 The Program works locally on your computer. Your messages, contacts, passwords and settings are not transmitted to the Publisher. The license check works without an internet connection.</p>
-<p>5.2 The Program only connects to the mail servers you have set up, to GitHub when checking for program updates, to gnupg.org when you start the GnuPG download, and to the key server keys.openpgp.org and the server of the respective mail domain (Web Key Directory) when you search for OpenPGP keys online. In doing so, your computer transmits technically necessary data such as the IP address to the respective operators, whose privacy policies apply.</p>
+<p>5.2 The Program only connects</p>
+<ul>
+<li>to the mail servers you have set up,</li>
+<li>to GitHub and, if applicable, to the update address you entered when checking for program updates,</li>
+<li>to gnupg.org when you start the GnuPG download or when a new GnuPG version is looked for,</li>
+<li>to the key server keys.openpgp.org and the server of the respective mail domain (Web Key Directory) when you search for OpenPGP keys online,</li>
+<li>to addons.mozilla.org, addons.thunderbird.net or GitHub when you download dictionaries for spell checking,</li>
+<li>to the sign-in services of Google or Microsoft when you use an account with sign-in in the browser (OAuth 2.0).</li>
+</ul>
+<p>In doing so, your computer transmits technically necessary data such as the IP address to the respective operators, whose privacy policies apply. Links such as "? &gt; Homepage", help pages of mail providers and the sign-in in the browser are opened by your default browser; its settings apply.</p>
 <p>5.3 To issue a license file, the Publisher processes your name, your e-mail address if given, and the license number and validity. This serves to fulfil your request (Art. 6(1)(b) GDPR) and to keep a record of issued licenses. The data is not passed on to third parties and is deleted as soon as it is no longer needed for these purposes and no statutory retention obligations apply. You have the right of access, rectification, erasure, restriction of processing and to lodge a complaint with a data protection supervisory authority. Contact: see above.</p>
 <h2>6. WARRANTY</h2>
 <p>6.1 The Program is developed and tested with care. However, according to the state of the art, freedom from errors cannot be guaranteed. This applies in particular to the interaction with all mail providers, servers, operating system versions, screen readers and third-party programs.</p>
@@ -86,8 +95,9 @@
 <p>7.1 The Publisher is liable without limitation for intent and gross negligence, for injury to life, body or health, under the German Product Liability Act and to the extent of any guarantee given.</p>
 <p>7.2 In cases of slight negligence, the Publisher is liable only for the breach of an essential obligation whose fulfilment makes proper use possible in the first place and on whose observance you may regularly rely (cardinal obligation). Liability is then limited to the typical, foreseeable damage. For the free trial version, liability for slight negligence is excluded (section 521 BGB applied accordingly).</p>
 <p>7.3 For loss of data, the Publisher is only liable to the extent that the loss would also have occurred if you had made regular backups appropriate to the risk. Please back up your program folder regularly, in particular the subfolder "data". This applies especially before updates, imports, exports and deleting messages on the server.</p>
-<p>7.4 The Publisher is not liable for the content of messages, for third-party services and servers (mail providers, GitHub, gnupg.org), or for damage caused by improper operation or by modifications to the Program.</p>
+<p>7.4 The Publisher is not liable for the content of messages, for third-party services and servers (mail providers, sign-in services, GitHub, gnupg.org, dictionary providers), or for damage caused by improper operation or by modifications to the Program.</p>
 <p>7.5 To the extent that the Publisher's liability is excluded or limited, this also applies to the personal liability of his assistants.</p>
+<p>7.6 Several instances (from Mail-Tool 0.45): The Program must not be run more than once at the same time with the same data folder. The instance check is turned on by default for this purpose. If you turn it off to run several programs in parallel, you do so at your own risk. The Program prevents a second program with the same data folder from starting as far as possible, but cannot detect every situation (e.g. a shared data folder on a network drive used from several computers). Section 7.3 applies to any resulting loss of data; section 7.1 remains unaffected.</p>
 <h2>8. ENCRYPTION AND SECURITY</h2>
 <p>Functions such as TLS connections, password protection and OpenPGP encryption (via GnuPG) increase security but do not guarantee it. You are responsible for keeping your primary password, your passwords and your secret OpenPGP keys safe. The Publisher cannot recover a forgotten primary password.</p>
 <h2>9. THIRD-PARTY COMPONENTS</h2>
@@ -116,7 +126,7 @@
     <div class="wrap footer-grid">
         <section aria-labelledby="footer-spenden">
             <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
-            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
             <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
                 <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
                 <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
@@ -127,10 +137,11 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.46 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
-                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
                 <li><a href="/kontakt/">Kontakt</a></li>
             </ul>
         </section>

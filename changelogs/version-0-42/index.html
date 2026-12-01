@@ -45,14 +45,20 @@
 <article class="post">
 <p class="crumbs"><a href="/changelogs/">Changelog</a></p>
 <h1>Version 0.42</h1>
+<h2>Kurz gesagt</h2>
 <ul>
-<li><strong>Fehler:</strong> Die Anmeldung im Browser bei Google hatte mit „Zugriff blockiert“ bzw. „Fehler 403: access_denied“ geendet, während Mail-Tool bis zu 10 Minuten weiter auf die Anmeldung gewartet und nach Abbrechen nichts erklärt hatte. <strong>Behoben:</strong> Anmeldung macht jetzt: Schon die Meldung vor dem Öffnen des Browsers und das Wartefenster erklären den Fehler (Anwendung bei Google im Testmodus, Konto nicht als Testnutzer eingetragen) und dass Abbrechen weiterhilft; nach Abbrechen, Ablehnung oder Zeitüberschreitung bietet Mail-Tool an, stattdessen ein App-Passwort zu verwenden, und öffnet dafür die Seite von Google.</li>
+<li>Neu: Gmail einfach mit App-Passwort einrichten</li>
+<li>Verständliche Hilfe, wenn Google die Anmeldung im Browser blockiert</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Fehler:</strong> Die Anmeldung im Browser bei Google hatte mit „Zugriff blockiert“ bzw. „Fehler 403: access_denied“ geendet, während Mail-Tool bis zu 10 Minuten weiter auf die Anmeldung gewartet und nach Abbrechen nichts erklärt hatte. <strong>Behoben:</strong> Schon die Meldung vor dem Öffnen des Browsers und das Wartefenster erklären den Fehler (Anwendung bei Google im Testmodus, Konto nicht als Testnutzer eingetragen) und dass Abbrechen weiterhilft; nach Abbrechen, Ablehnung oder Zeitüberschreitung bietet Mail-Tool an, stattdessen ein App-Passwort zu verwenden, und öffnet dafür die Seite von Google.</li>
 <li><strong>Neu:</strong> App-Passwort im Konto-Assistenten: Schaltfläche „App-Passwort im Browser erstellen...“ (Alt+A) öffnet die Einrichtungshilfe mit „Mit App-Passwort“ und gleich die Seite des Anbieters für App-Passwörter im Browser; das erstellte Passwort übernimmt Mail-Tool aus der Zwischenablage oder Sie fügen es mit Strg+V ein.</li>
 <li><strong>Neu:</strong> Konto-Einstellungen: Schaltfläche „App-Passwort...“ neben dem Kennwort stellt ein Konto (auch ein im Browser angemeldetes) auf ein App-Passwort um.</li>
 <li><strong>Neu:</strong> Abgelaufene Anmeldung bei Google (im Testmodus nach 7 Tagen): Die Frage beim Abruf bietet neben „erneut im Browser anmelden“ auch „auf App-Passwort umstellen“ an.</li>
 <li><strong>Neu:</strong> Bei Gmail ist „Kennwort bzw. App-Passwort“ vorgewählt, im Assistenten und in der Einrichtungshilfe; „Im Browser anmelden“ bleibt wählbar. Die Einrichtungshilfe beschreibt das App-Passwort als ersten Weg.</li>
 <li><strong>Neu:</strong> Ein eingetipptes oder eingefügtes App-Passwort von Google oder Yahoo in Vierergruppen („abcd efgh ijkl mnop“) wird ohne Leerzeichen gespeichert.</li>
-<li><strong>Fehler:</strong> Im Konto-Assistenten hatten „E-Mail-Adresse“ und „Einrichtungshilfe für den Anbieter...“ dieselbe Zugriffstaste E gehabt. <strong>Behoben:</strong> Zugriffstaste macht jetzt: Alt+E springt zur Mailadresse, die Einrichtungshilfe liegt auf Alt+H.</li>
+<li><strong>Fehler:</strong> Im Konto-Assistenten hatten „E-Mail-Adresse“ und „Einrichtungshilfe für den Anbieter...“ dieselbe Zugriffstaste E gehabt. <strong>Behoben:</strong> Alt+E springt zur Mailadresse, die Einrichtungshilfe liegt auf Alt+H.</li>
 <li><strong>Neu:</strong> Das Wartefenster (z. B. „Warte auf die Anmeldung im Browser“) hat Platz für längere Hinweise.</li>
 </ul>
 
@@ -69,7 +75,7 @@
     <div class="wrap footer-grid">
         <section aria-labelledby="footer-spenden">
             <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
-            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
             <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
                 <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
                 <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
@@ -83,7 +89,8 @@
                 <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.42 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
-                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
                 <li><a href="/kontakt/">Kontakt</a></li>
             </ul>
         </section>

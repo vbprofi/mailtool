@@ -44,7 +44,7 @@
 <div class="wrap">
 <h1>Nutzungsbedingungen, Lizenz- und Haftungshinweise</h1>
 <p class="note">Dies ist der vollständige Text der Datei <code>LICENSE.txt</code> aus dem Programmpaket. Eine verständliche Zusammenfassung finden Sie unter <a href="/spenden/">Spenden und Lizenz</a>. <span lang="en">English translation: <a href="/terms/">Terms of use</a>.</span></p>
-<p>Stand: November 2026 (gültig ab Mail-Tool 0.17)</p>
+<p>Stand: Dezember 2026, Mail-Tool 0.45 (gültig ab Mail-Tool 0.17)</p>
 <p>Copyright © 2026 by Imam Kahraman. Alle Rechte vorbehalten.</p>
 <p>Herausgeber und Kontakt: Imam Kahraman, E-Mail: <a href="mailto:imam.kahraman@gmail.com">imam.kahraman@gmail.com</a></p>
 <h2>1. GELTUNGSBEREICH</h2>
@@ -55,7 +55,7 @@
 <p>2.1 Das Programm kann zunächst kostenlos als Testversion genutzt werden. Die Testphase beträgt 14 Tage ab dem ersten Start des Programms auf einem Rechner, sofern beim Herunterladen oder in der Ausgabe nichts anderes angegeben ist. Eine Testversion kann zusätzlich ein festes spätestes Enddatum haben. Das Programm zeigt das Ende der Testphase beim ersten Start und unter „? &gt; Lizenzinformationen“ an.</p>
 <p>2.2 Die Testversion dient ausschließlich dazu, das Programm auszuprobieren. Sie darf nur nach vorheriger Zustimmung des Herausgebers an Dritte weitergegeben werden.</p>
 <p>2.3 Nach Ablauf der Testphase werden folgende Funktionen abgeschaltet: Abruf von Postfächern (IMAP und POP3, einschließlich IMAP IDLE), das Übertragen von Änderungen an den IMAP-Server, das Abonnieren von Ordnern und der Import aus Thunderbird. Ihre bereits gespeicherten Nachrichten, Kontakte und Einstellungen bleiben erhalten. Sie können sie weiterhin lesen, durchsuchen, beantworten, senden und exportieren, zum Beispiel nach Thunderbird. Der Herausgeber löscht keine Ihrer Daten.</p>
-<p>2.4 Zur Prüfung der Testphase speichert das Programm Zeitstempel im Datenordner des Programms. Diese Angaben verlassen Ihren Rechner nicht. Jede Umgehung der Testphase ist untersagt. Dazu zählen das Verändern dieser Angaben, das Zurückstellen der Systemzeit und das Verändern des Programms.</p>
+<p>2.4 Zur Prüfung der Testphase speichert das Programm Zeitstempel im Datenordner des Programms und in der Windows-Registry (HKEY_CURRENT_USER\Software\Mail-Tool). Diese Angaben verlassen Ihren Rechner nicht. Jede Umgehung der Testphase ist untersagt. Dazu zählen das Verändern dieser Angaben, das Zurückstellen der Systemzeit und das Verändern des Programms.</p>
 <h2>3. PERSÖNLICHE LIZENZ FÜR DIE WEITERE NUTZUNG</h2>
 <p>3.1 Für die Nutzung über die Testphase hinaus stellt der Herausgeber auf Anfrage eine persönliche Lizenzdatei aus (Dateiendung „.mtlic“). Sie enthält Lizenznummer, Namen, gegebenenfalls die E-Mail-Adresse der lizenzierten Person sowie Ausstellungs- und Ablaufdatum und ist elektronisch signiert.</p>
 <p>3.2 Die Lizenz gilt jeweils für ein Jahr ab Ausstellung, bis einschließlich zu dem in der Lizenzdatei genannten Ablaufdatum. Sie verlängert sich nicht automatisch. Es entsteht kein Abonnement und keine Zahlungspflicht für Folgejahre. Für jedes weitere Jahr kann eine neue Lizenzdatei angefordert werden. Das Programm erinnert ab 14 Tagen vor dem Ablauf daran.</p>
@@ -74,7 +74,16 @@
 <p>4.3 Alle Rechte am Programm, die nicht ausdrücklich eingeräumt werden, bleiben beim Herausgeber.</p>
 <h2>5. DATENSCHUTZ</h2>
 <p>5.1 Das Programm arbeitet lokal auf Ihrem Rechner. Ihre Nachrichten, Kontakte, Kennwörter und Einstellungen werden nicht an den Herausgeber übermittelt. Die Lizenzprüfung erfolgt ohne Internetverbindung.</p>
-<p>5.2 Das Programm stellt Verbindungen nur her zu den von Ihnen eingerichteten Mailservern, zu GitHub und angegeben Server-Adressen bei der Suche nach Programm-Updates, zu gnupg.org, wenn Sie das Herunterladen von GnuPG anstoßen, sowie zum Schlüsselserver keys.openpgp.org und zum Server der jeweiligen Maildomain (Web Key Directory), wenn Sie OpenPGP-Schlüssel online suchen. Dabei übermittelt Ihr Rechner technisch notwendige Daten wie die IP-Adresse an die jeweiligen Betreiber. Für deren Datenverarbeitung gelten deren Datenschutzbestimmungen.</p>
+<p>5.2 Das Programm stellt Verbindungen nur her</p>
+<ul>
+<li>zu den von Ihnen eingerichteten Mailservern,</li>
+<li>zu GitHub und gegebenenfalls zu der von Ihnen angegebenen Update-Adresse bei der Suche nach Programm-Updates,</li>
+<li>zu gnupg.org, wenn Sie das Herunterladen von GnuPG anstoßen oder nach einer neuen GnuPG-Version gesucht wird,</li>
+<li>zum Schlüsselserver keys.openpgp.org und zum Server der jeweiligen Maildomain (Web Key Directory), wenn Sie OpenPGP-Schlüssel online suchen,</li>
+<li>zu addons.mozilla.org, addons.thunderbird.net bzw. GitHub, wenn Sie Wörterbücher für die Rechtschreibprüfung herunterladen,</li>
+<li>zu den Anmeldediensten von Google bzw. Microsoft, wenn Sie ein Konto mit der Anmeldung im Browser (OAuth 2.0) nutzen.</li>
+</ul>
+<p>Dabei übermittelt Ihr Rechner technisch notwendige Daten wie die IP-Adresse an die jeweiligen Betreiber. Für deren Datenverarbeitung gelten deren Datenschutzbestimmungen. Links wie „? &gt; Homepage“, Hilfeseiten der Mailanbieter und die Anmeldung im Browser öffnet Ihr Standardbrowser; dafür gelten dessen Einstellungen.</p>
 <p>5.3 Für die Ausstellung einer Lizenzdatei verarbeitet der Herausgeber Ihren Namen, gegebenenfalls Ihre E-Mail-Adresse sowie Lizenznummer und Gültigkeit. Das dient der Erfüllung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und dem Nachweis ausgestellter Lizenzen. Die Daten werden nicht an Dritte weitergegeben und gelöscht, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Kontakt: siehe oben.</p>
 <h2>6. GEWÄHRLEISTUNG</h2>
 <p>6.1 Das Programm wird mit Sorgfalt entwickelt und geprüft. Fehlerfreiheit kann nach dem Stand der Technik jedoch nicht zugesichert werden. Das gilt insbesondere für das Zusammenspiel mit allen Mailanbietern, Servern, Betriebssystemversionen, Screenreadern und Programmen Dritter.</p>
@@ -84,8 +93,9 @@
 <p>7.1 Der Herausgeber haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz sowie im Umfang einer übernommenen Garantie.</p>
 <p>7.2 Bei leichter Fahrlässigkeit haftet der Herausgeber nur bei Verletzung einer wesentlichen Pflicht, deren Erfüllung die ordnungsgemäße Nutzung erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen (Kardinalpflicht). Die Haftung ist dann auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Für die unentgeltliche Testversion ist die Haftung für leichte Fahrlässigkeit ausgeschlossen (§ 521 BGB entsprechend).</p>
 <p>7.3 Für den Verlust von Daten haftet der Herausgeber nur in dem Umfang, der auch bei regelmäßiger, dem Risiko angemessener Datensicherung durch Sie entstanden wäre. Bitte sichern Sie Ihren Programmordner (insbesondere den Unterordner „data“) regelmäßig. Das gilt besonders vor Updates, Importen, Exporten und dem Löschen von Nachrichten auf dem Server.</p>
-<p>7.4 Der Herausgeber haftet nicht für Inhalte von Nachrichten, für Dienste und Server Dritter (Mailanbieter, GitHub, gnupg.org) und nicht für Schäden durch unsachgemäße Bedienung oder durch Veränderungen am Programm.</p>
+<p>7.4 Der Herausgeber haftet nicht für Inhalte von Nachrichten, für Dienste und Server Dritter (Mailanbieter, Anmeldedienste, GitHub, gnupg.org, Anbieter von Wörterbüchern) und nicht für Schäden durch unsachgemäße Bedienung oder durch Veränderungen am Programm.</p>
 <p>7.5 Soweit die Haftung des Herausgebers ausgeschlossen oder beschränkt ist, gilt das auch für die persönliche Haftung seiner Hilfspersonen.</p>
+<p>7.6 Mehrere Instanzen (ab Mail-Tool 0.45): Das Programm darf nicht mehrmals gleichzeitig mit demselben Datenordner ausgeführt werden. Die Instanzprüfung ist dafür voreingestellt. Schalten Sie sie aus, um mehrere Programme parallel zu betreiben, geschieht das auf Ihr eigenes Risiko und Ihre eigene Gefahr. Das Programm verhindert den Start eines zweiten Programms mit demselben Datenordner nach Möglichkeit, kann aber nicht jede Konstellation erkennen (z. B. einen gemeinsamen Datenordner auf einem Netzlaufwerk, der von mehreren Rechnern aus benutzt wird). Für dadurch entstehende Datenverluste gilt Abschnitt 7.3; Abschnitt 7.1 bleibt unberührt.</p>
 <h2>8. VERSCHLÜSSELUNG UND SICHERHEIT</h2>
 <p>Funktionen wie TLS-Verbindungen, Kennwortschutz und OpenPGP-Verschlüsselung (über GnuPG) erhöhen die Sicherheit, garantieren sie aber nicht. Für die sichere Aufbewahrung Ihres Hauptpassworts, Ihrer Kennwörter und Ihrer geheimen OpenPGP-Schlüssel sind Sie selbst verantwortlich. Ein vergessenes Hauptpasswort kann der Herausgeber nicht wiederherstellen.</p>
 <h2>9. BESTANDTEILE DRITTER</h2>
@@ -93,7 +103,8 @@
 <ul>
 <li>SQLite (gemeinfrei / Public Domain), <a href="https://sqlite.org">https://sqlite.org</a></li>
 <li>einen Auszug aus 7-Zip von Igor Pavlov unter der GNU Lesser General Public License (LGPL), siehe LICENSE-7zip.txt; den Quelltext gibt es unter <a href="https://www.7-zip.org">https://www.7-zip.org</a> und auf Anfrage beim Herausgeber</li>
-<li>Hunspell 1.7.2 (Rechtschreibprüfung) unter der Mozilla Public License 1.1 (wahlweise GPL 2 oder LGPL 2.1), siehe LICENSE-hunspell.txt; den Quelltext gibt es unter <a href="https://github.com/hunspell/hunspell">https://github.com/hunspell/hunspell</a> und auf Anfrage beim Herausgeber</li>
+<li>Hunspell 1.7.6 (Rechtschreibprüfung) unter der Mozilla Public License 1.1 (wahlweise GPL 2 oder LGPL 2.1), siehe LICENSE-hunspell.txt; den Quelltext gibt es unter <a href="https://github.com/hunspell/hunspell">https://github.com/hunspell/hunspell</a> und auf Anfrage beim Herausgeber</li>
+<li>falls im Unterordner nvda mitgeliefert (ab 0.40): den NVDA Controller Client (nvdaControllerClient.dll) von NV Access unter der GNU Lesser General Public License 2.1 (Lizenztext in LICENSE-nvda.txt); den Quelltext gibt es unter <a href="https://github.com/nvaccess/nvda">https://github.com/nvaccess/nvda</a> und auf Anfrage beim Herausgeber</li>
 <li>Wörterbücher für die Rechtschreibprüfung werden nicht mitgeliefert, sondern auf Wunsch von addons.mozilla.org, addons.thunderbird.net oder GitHub (LibreOffice, wooorm/dictionaries) heruntergeladen; für jedes gilt seine eigene Lizenz, die im Ordner des Wörterbuchs mit abgelegt wird</li>
 <li>GnuPG (GNU General Public License); es wird nicht mitgeliefert, sondern auf Wunsch von gnupg.org heruntergeladen und als eigenständiges Programm aufgerufen</li>
 </ul>
@@ -112,7 +123,7 @@
     <div class="wrap footer-grid">
         <section aria-labelledby="footer-spenden">
             <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
-            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 €.</p>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
             <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
                 <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
                 <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
@@ -123,10 +134,11 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.44 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.46 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
-                <li><a href="https://github.com/vbprofi/mailtool">Mail-Tool auf GitHub</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
                 <li><a href="/kontakt/">Kontakt</a></li>
             </ul>
         </section>
