@@ -6,6 +6,28 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.47.1</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</guid>
+<description><![CDATA[<ul>
+<li>Bibliotheken aktualisiert: NVDA Controller Client 2026.3.1 → 2026.3.2.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.47</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-47/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-47/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Ansicht → Sortieren nach: Datum, Eingang (abgeholt), gelesen/ungelesen, Betreff, Von, An, Konto, Anhang sowie auf- und absteigend direkt im Menü. „Eingang“ sortiert nach dem Zeitpunkt des Abholens, so stehen verspätet eintreffende Nachrichten mit älterem Datum oben; „gelesen/ungelesen“ stellt die ungelesenen nach vorn, jeweils neueste zuerst.</li>
+<li><strong>Neu:</strong> Zeilenumbruch beim Schreiben (Einstellungen → Schreiben): einstellbare Zeilenlänge, automatischer Umbruch und eine Schreibmaschinen-Glocke, wenn eine Zeile die Zeilenlänge erreicht.</li>
+<li><strong>Fehler:</strong> Mail-Tool war im Lautstärkemixer von Windows nur während eines Klangs zu sehen, seine Lautstärke ließ sich dort praktisch nicht einstellen. <strong>Behoben:</strong> Mail-Tool hält eine Audiositzung und steht dauerhaft im Mixer; der Regler gilt für alle Klänge (abschaltbar unter Einstellungen → Klänge und Ansagen).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.46</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-46/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-46/</guid>

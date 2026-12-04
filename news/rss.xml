@@ -6,6 +6,25 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.47.1: Bibliotheken aktualisiert</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-47-1/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-47-1/</guid>
+<description><![CDATA[<p>Seit 0.46 ist eine Version und ein Patch-Update erschienen. Das Wichtigste auf einen Blick:</p>
+<h2>0.47.1</h2>
+<ul>
+<li>Bibliotheken aktualisiert: NVDA Controller Client 2026.3.1 → 2026.3.2.</li>
+</ul>
+<h2>0.47</h2>
+<ul>
+<li><strong>Neu:</strong> Ansicht → Sortieren nach: Datum, Eingang (abgeholt), gelesen/ungelesen, Betreff, Von, An, Konto, Anhang sowie auf- und absteigend direkt im Menü. „Eingang“ sortiert nach dem Zeitpunkt des Abholens, so stehen verspätet eintreffende Nachrichten mit älterem Datum oben; „gelesen/ungelesen“ stellt die ungelesenen nach vorn, jeweils neueste zuerst.</li>
+<li><strong>Neu:</strong> Zeilenumbruch beim Schreiben (Einstellungen → Schreiben): einstellbare Zeilenlänge, automatischer Umbruch und eine Schreibmaschinen-Glocke, wenn eine Zeile die Zeilenlänge erreicht.</li>
+<li><strong>Fehler:</strong> Mail-Tool war im Lautstärkemixer von Windows nur während eines Klangs zu sehen, seine Lautstärke ließ sich dort praktisch nicht einstellen. <strong>Behoben:</strong> Mail-Tool hält eine Audiositzung und steht dauerhaft im Mixer; der Regler gilt für alle Klänge (abschaltbar unter Einstellungen → Klänge und Ansagen).</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-47/">0.47</a> · <a href="/changelogs/version-0-47-1/">0.47.1</a></p>
+]]></description>
+<pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.44: Ansagen jetzt auch mit NVDA und Sprachausgabe</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-44/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-44/</guid>
