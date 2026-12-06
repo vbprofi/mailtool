@@ -56,17 +56,22 @@ Spalten der Nachrichtenliste:</p>
     <strong>Absteigend</strong> (neueste bzw. Z bis A zuerst). Die Einträge heißen ab 0.48
     wie im Menü „Sortieren nach“ und stehen in derselben Reihenfolge.</li>
 <li><strong>Standard</strong> stellt alle Spalten in der ursprünglichen Reihenfolge und die
-    Sortierung nach Datum (aufsteigend) wieder her.</li>
+    Sortierung nach Datum (gesendet) wieder her; die Richtung (Absteigend)
+    bleibt ab 0.49 wie eingestellt.</li>
 </ul>
 <p><strong>Ansicht → Sortieren nach</strong> (ab 0.47) stellt die Sortierung direkt im
 Menü ein. Ab 0.48 sind die Einträge zwei Gruppen von Optionsfeldern: In der
 ersten Gruppe (Datum (gesendet) bis Anhang) ist genau eine Sortierung
 ausgewählt, in der zweiten genau eine Richtung (Aufsteigend oder
-Absteigend). Der Screenreader sagt beim ausgewählten Eintrag „aktiviert“ an.</p>
+Absteigend). Der Screenreader sagt beim ausgewählten Eintrag „aktiviert“ an.
+Ab 0.49 ändert ein Wechsel der Sortierung die Richtung nicht mehr: Wer
+„Absteigend“ gewählt hat, bekommt auch nach Betreff oder Von absteigend
+sortiert, bis er selbst „Aufsteigend“ wählt.</p>
 <ul>
-<li><strong>Datum (gesendet)</strong>: nach dem Datum der Nachricht (neueste zuerst).</li>
+<li><strong>Datum (gesendet)</strong>: nach dem Datum der Nachricht (absteigend: neueste
+    zuerst).</li>
 <li><strong>Datum (abgeholt / Eingang)</strong>: nach dem Zeitpunkt, zu dem Mail-Tool die Nachricht
-    abgeholt hat (neueste zuerst). Nachrichten, die mit einem älteren Datum
+    abgeholt hat (absteigend: neueste zuerst). Nachrichten, die mit einem älteren Datum
     verspätet eintreffen, stehen so trotzdem oben. Beim ersten Abgleich eines
     Kontos gleichzeitig abgeholte Nachrichten stehen nach ihrem Datum.</li>
 <li><strong>Gelesen/ungelesen</strong>: ungelesene zuerst, innerhalb beider Gruppen die
@@ -78,7 +83,8 @@ Absteigend). Der Screenreader sagt beim ausgewählten Eintrag „aktiviert“ an
     lässt sich im Tastatur-Manager ein Kürzel geben.</li>
 </ul>
 <p>Mit der Maus genügt ein Klick auf einen Spaltenkopf: Er sortiert nach dieser
-Spalte, ein zweiter Klick kehrt die Richtung um. Der Pfeil im Spaltenkopf
+Spalte (ab 0.49 in der bisherigen Richtung), ein zweiter Klick kehrt die
+Richtung um. Der Pfeil im Spaltenkopf
 zeigt die Sortierung, die Statusleiste nennt sie („Sortiert nach Betreff,
 aufsteigend“). Alles bleibt dauerhaft gespeichert und gilt für alle Ordner.
 Die Richtung ist dieselbe Einstellung wie „Reihenfolge der Nachrichten“ in
@@ -108,7 +114,7 @@ den Einstellungen.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.48 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.49 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
