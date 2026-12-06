@@ -1,5 +1,6 @@
-Mail-Tool 0.48.0
+Mail-Tool 0.49.0
 
-- Neu Ansicht → Sortieren nach: Die Einträge heißen „Datum (gesendet)“, „Datum (abgeholt / Eingang)“, „Gelesen/ungelesen“, „Betreff“, „Von“, „An“, „Konto“, „Anhang“ und sind eine Gruppe von Optionsfeldern (genau eine Sortierung ausgewählt); „Aufsteigend“ und „Absteigend“ bilden die zweite Gruppe. Dieselben Namen stehen unter Ansicht → Spalten und Sortierung → „Sortieren nach“.
-- Neu Datei → Von Mail-Tool importieren...: prüft den Datenordner einer anderen Mail-Tool-Instanz (auch ältere Versionen), listet Konten mit Einstellungen, Ordner und Unterordner mit Nachrichten, lokale Ordner, Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender, Wiedervorlagen, Ansage-Einstellungen, Zertifikatsausnahmen und den Junk-Lernstand zur Auswahl auf und übernimmt die gewählten Inhalte.
-- Neu Die Spalten Von und An der Nachrichtenliste zeigen Namen aus dem Adressbuch statt Mailadressen (Einstellungen → Lesen, Vorgabe an).
+- Bug Ein Wechsel der Sortierung hatte die Richtung mit umgestellt (z. B. von „Absteigend“ auf „Aufsteigend“). Fix Sortierung macht jetzt: Die Richtung bleibt, wie sie gewählt ist – im Menü, beim Klick auf einen Spaltenkopf und im Dialog „Spalten und Sortierung“.
+- Neu Nach Unterhaltungen gruppiert öffnet Öffnen (Eingabe) bei einer reduzierten Unterhaltung alle ihre Nachrichten, jede in einem eigenen Fenster; Kopieren, Verschieben und Löschen wirken auf die ganze Unterhaltung.
+- Bug Die Meldung „Update erfolgreich installiert“ war erst erschienen, als Mail-Tool schon lief. Fix Update macht jetzt: Erst nach OK in der Meldung öffnet sich Mail-Tool.
+- Bug „Über Mail-Tool“ (F1) hatte die Versionen von Hunspell und NVDA nicht genannt. Fix Über Mail-Tool macht jetzt: Beide werden angezeigt.
