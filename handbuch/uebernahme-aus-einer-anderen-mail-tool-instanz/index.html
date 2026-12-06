@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Übernahme aus einer anderen Mail-Tool-Instanz (ab 0.48) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="uebernahme-aus-einer-anderen-mail-tool-instanz">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Übernahme aus einer anderen Mail-Tool-Instanz (ab 0.48)</h1>
+<p>Im Menü <strong>Datei → Von Mail-Tool importieren...</strong> übernimmt Mail-Tool Inhalte
+aus dem Datenordner einer anderen Mail-Tool-Installation, z. B. von einem
+USB-Stick, einem anderen Rechner oder einer zweiten Instanz. Die andere
+Installation bleibt unverändert; ihre Dateien werden nur gelesen.</p>
+<ol>
+<li><strong>Datenordner</strong> angeben: den Ordner <code>data</code> der anderen Installation oder
+      ihren Programmordner (dann wird <code>data</code> darin verwendet). „Durchsuchen...“
+      öffnet die Ordnerauswahl und prüft danach sofort.</li>
+<li><strong>Prüfen</strong>: Mail-Tool liest eine Kopie der Datenbanken und zeigt unter
+      „Ergebnis der Prüfung“, ob die Daten übernommen werden können: mit
+      welcher Mail-Tool-Version sie zuletzt benutzt wurden (ab 0.48 vermerkt;
+      bei älteren Ständen der erkannte Stand, z. B. „Mail-Tool 0.41 oder
+      neuer“), wie viele Konten, Ordner und Nachrichten es gibt, ob die
+      Zugangsdaten mit einem Hauptpasswort geschützt sind, ob ein Adressbuch
+      und ein OpenPGP-Schlüsselbund da sind. Daten aller früheren Versionen
+      werden für den Import auf den heutigen Stand gebracht (nur in der Kopie).
+      Daten einer neueren Mail-Tool-Version und fremde Dateien werden
+      abgelehnt, ebenso der eigene Datenordner. Läuft die andere Instanz
+      gerade, wird der jetzige Stand übernommen.</li>
+<li>
+<p><strong>Inhalte zum Übernehmen</strong>: eine Liste mit Kästchen (Leertaste wählt aus
+      oder ab), <strong>Alle auswählen</strong> und <strong>Keine auswählen</strong>:</p>
+<ul>
+<li>jedes <strong>Konto</strong> mit allen Einstellungen (Server, Sicherheit, Abruf,
+      Signatur, POP3- und IMAP-Optionen, Anmeldung im Browser),</li>
+<li>jeder <strong>Ordner und Unterordner</strong> des Kontos mit der Zahl der Nachrichten
+      (auch Ordner im Papierkorb),</li>
+<li>die <strong>lokalen Ordner</strong> (keinem Konto zugeordnet) mit Unterordnern,</li>
+<li>die <strong>Zugangsdaten</strong> der gewählten Konten (Kennwörter und Anmeldungen
+      im Browser),</li>
+<li>jedes <strong>Adressbuch</strong> mit Kontakten und Verteilerlisten,</li>
+<li><strong>OpenPGP-Schlüssel</strong> (öffentliche und geheime) mit Akzeptanz und
+      Zuordnungen,</li>
+<li><strong>Nachrichtenfilter</strong>, <strong>Textbausteine</strong>, <strong>Kalender</strong>,
+      <strong>Wiedervorlagen</strong>, <strong>Einstellungen des Ansage-Managers</strong>,
+      <strong>Zertifikatsausnahmen</strong> und der <strong>Lernstand des Junk-Filters</strong>.</li>
+</ul>
+<p>Ein Ordner braucht sein Konto und seine übergeordneten Ordner: Wer einen
+  Ordner auswählt, wählt diese mit aus; wer ein Konto oder einen Ordner
+  abwählt, wählt die Ordner darunter mit ab. Ein Konto, das es hier schon
+  gibt (gleiche Adresse, gleicher Server und Benutzer), ist anfangs nicht
+  ausgewählt und als „schon vorhanden“ gekennzeichnet.
+4. <strong>Übernehmen</strong>: Sind die Zugangsdaten der anderen Instanz mit einem
+  Hauptpasswort geschützt, fragt Mail-Tool danach (Abbrechen: ohne
+  Zugangsdaten übernehmen). Ein Fortschrittsfenster zeigt den Stand, ein
+  Bericht am Ende das Ergebnis.</p>
+</li>
+</ol>
+<p>Dabei gilt:</p>
+<ul>
+<li>Konten werden neu angelegt; ist der Name schon vergeben, erhält das neue
+    Konto eine Nummer („Name (2)“). Ihre Nachrichten landen in der gewählten
+    Ablage des Kontos (Einzeldateien, eine Datei je Konto oder mbox) – mit
+    allen Angaben: gelesen, beantwortet, Stern, Schlagwörter, Junk, Datum,
+    Eingang, Papierkorb. Der Abgleich mit dem Server (IMAP-Kennungen, schon
+    geladene POP3-Nachrichten) wird mit übernommen, so lädt der nächste Abruf
+    nichts doppelt.</li>
+<li>Zugangsdaten werden entschlüsselt und hier neu geschützt (Windows-Schutz
+    bzw. das eigene Hauptpasswort). Zugangsdaten, die an ein anderes
+    Windows-Benutzerkonto oder einen anderen Rechner gebunden sind, lassen
+    sich nicht übernehmen; der Bericht nennt die betroffenen Konten.</li>
+<li>Lokale Ordner gleichen Namens werden zusammengeführt; Nachrichten, die
+    dort schon liegen (gleiche Message-ID), werden übersprungen. Nachrichten
+    lokaler Ordner, deren Konto nicht übernommen wird, werden im ersten Konto
+    dieses Mail-Tools abgelegt.</li>
+<li>Kontakte mit einer Adresse, die im Ziel-Adressbuch schon steht, werden
+    nicht doppelt angelegt. Gleiche Textbausteine, Filter, Termine und
+    Zertifikatsausnahmen ebenfalls nicht.</li>
+<li>Filter, deren Konto oder Zielordner nicht übernommen wird, werden
+    übersprungen (der Bericht nennt die Zahl).</li>
+<li>Wiedervorlagen werden nur zu übernommenen Nachrichten übernommen.</li>
+<li>S/MIME-Zertifikate liegen im Zertifikatsspeicher von Windows und stehen
+    beiden Instanzen schon zur Verfügung. Programmeinstellungen
+    (<code>mailtool.ini</code>, z. B. Klänge und Tastenkürzel) werden nicht übernommen.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/s-mime/">Vorheriges Kapitel: S/MIME (Zertifikate, ab 0.24)</a>
+<a rel="next" href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Nächstes Kapitel: Übernahme aus und nach Thunderbird</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.48 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

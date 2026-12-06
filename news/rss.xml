@@ -7,6 +7,21 @@
 <language>de-de</language>
 <item>
 <title>Mail-Tool 0.47.1: Bibliotheken aktualisiert</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-48/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-48/</guid>
+<description><![CDATA[<p>In v0.48 ist einiges geändert worden und neu dazugekommen. Das Wichtigste auf einen Blick:</p>
+<h2>0.48</h2>
+<ul>
+<li>Neu Ansicht → Sortieren nach: Die Einträge heißen „Datum (gesendet)“, „Datum (abgeholt / Eingang)“, „Gelesen/ungelesen“, „Betreff“, „Von“, „An“, „Konto“, „Anhang“ und sind eine Gruppe von Optionsfeldern (genau eine Sortierung ausgewählt); „Aufsteigend“ und „Absteigend“ bilden die zweite Gruppe. Dieselben Namen stehen unter Ansicht → Spalten und Sortierung → „Sortieren nach“.</li>
+<li>Neu Datei → Von Mail-Tool importieren...: prüft den Datenordner einer anderen Mail-Tool-Instanz (auch ältere Versionen), listet Konten mit Einstellungen, Ordner und Unterordner mit Nachrichten, lokale Ordner, Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender, Wiedervorlagen, Ansage-Einstellungen, Zertifikatsausnahmen und den Junk-Lernstand zur Auswahl auf und übernimmt die gewählten Inhalte.</li>
+<li>Neu Die Spalten Von und An der Nachrichtenliste zeigen Namen aus dem Adressbuch statt Mailadressen (Einstellungen → Lesen, Vorgabe an).</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-48/">0.48</a></p>
+]]></description>
+<pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Mail-Tool 0.47.1: Bibliotheken aktualisiert</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-47-1/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-47-1/</guid>
 <description><![CDATA[<p>Seit 0.46 ist eine Version und ein Patch-Update erschienen. Das Wichtigste auf einen Blick:</p>

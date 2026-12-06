@@ -6,6 +6,18 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.48</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-48/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-48/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Ansicht → Sortieren nach: Die Einträge heißen „Datum (gesendet)“, „Datum (abgeholt / Eingang)“, „Gelesen/ungelesen“, „Betreff“, „Von“, „An“, „Konto“, „Anhang“ und sind eine Gruppe von Optionsfeldern (genau eine Sortierung ausgewählt); „Aufsteigend“ und „Absteigend“ bilden die zweite Gruppe. Dieselben Namen in derselben Reihenfolge stehen unter Ansicht → Spalten und Sortierung → „Sortieren nach“, in der Statuszeile und in der Ansage.</li>
+<li><strong>Neu:</strong> Datei → Von Mail-Tool importieren...: Assistent, der den Datenordner einer anderen Mail-Tool-Instanz prüft (auch ältere Versionen), Konten mit Einstellungen, Ordner und Unterordner mit Nachrichten, lokale Ordner, Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender, Wiedervorlagen, Ansage-Einstellungen, Zertifikatsausnahmen und den Junk-Lernstand zur Auswahl auflistet und die gewählten Inhalte übernimmt.</li>
+<li><strong>Neu:</strong> Die Spalten Von und An der Nachrichtenliste zeigen Namen aus dem Adressbuch statt Mailadressen (Einstellungen → Lesen, Vorgabe an).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.47.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</guid>
