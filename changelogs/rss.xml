@@ -6,6 +6,16 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.50</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Die Meldung „Update erfolgreich installiert“ hatte nicht immer den Fokus, und nach OK hatte das Fenster von Mail-Tool keinen Fokus. <strong>Behoben:</strong> Die Meldung erscheint aus dem Fenster des Updaters heraus und bekommt den Fokus; nach OK gibt der Updater den Vordergrund an Mail-Tool weiter und schließt erst, wenn Mail-Tool vorn ist. Mail-Tool holt sein Fenster nach vorn und setzt den Fokus in Baum bzw. Liste.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.49</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-49/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-49/</guid>

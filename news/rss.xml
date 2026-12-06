@@ -6,6 +6,19 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.50: Fokus der Update-Meldung und des Hauptfensters nach dem Update</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-50/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-50/</guid>
+<description><![CDATA[<p>In v0.48 und v0.49 gab es einige Fehler bzw. als Fehler aufgefallen sind, die in dieser Version korrigiert wurden. Das Wichtigste auf einen Blick:</p>
+<h2>0.50</h2>
+<ul>
+<li>Bug Die Meldung „Update erfolgreich installiert“ hatte nicht immer den Fokus, und nach OK hatte das Fenster von Mail-Tool keinen Fokus. Fix Update macht jetzt: Die Meldung bekommt den Fokus, und nach OK kommt Mail-Tool mit Fokus nach vorn.</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-50/">0.50</a></p>
+]]></description>
+<pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.48: Sortiermenue als Optionsfelder, Import aus Mail-Tool, Namen aus dem Adressbuch</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-48/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-48/</guid>
