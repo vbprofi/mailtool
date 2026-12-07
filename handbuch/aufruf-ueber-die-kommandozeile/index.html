@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aufruf über die Kommandozeile (ab 0.52) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="aufruf-ueber-die-kommandozeile">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Aufruf über die Kommandozeile (ab 0.52)</h1>
+<p><code>mailtool.exe nachricht.eml</code> zeigt eine Nachrichten-Datei wie bisher im
+Viewer (auch mehrere Dateien). Mit den folgenden Angaben öffnet Mail-Tool
+stattdessen bzw. zusätzlich ein <strong>Senden-Fenster</strong> mit diesen Inhalten:</p>
+<table>
+<thead>
+<tr>
+<th>Angabe</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--an adresse</code></td>
+<td>Empfänger; mehrfach möglich oder mehrere durch Komma getrennt</td>
+</tr>
+<tr>
+<td><code>--cc adresse</code></td>
+<td>Kopie (mehrfach möglich)</td>
+</tr>
+<tr>
+<td><code>--bcc adresse</code></td>
+<td>Blindkopie (mehrfach möglich)</td>
+</tr>
+<tr>
+<td><code>--von adresse</code></td>
+<td>Absender: Adresse, Name des Kontos oder Name des Absenders; ohne Angabe das erste Konto</td>
+</tr>
+<tr>
+<td><code>--betreff text</code></td>
+<td>Betreff</td>
+</tr>
+<tr>
+<td><code>--text text</code></td>
+<td>Mailtext; jedes weitere <code>--text</code> beginnt eine neue Zeile, <code>--text ""</code> ist eine Leerzeile</td>
+</tr>
+<tr>
+<td><code>--textdatei datei</code></td>
+<td>Mailtext aus einer Textdatei (UTF-8, UTF-16 oder ANSI, höchstens 4 MB); steht nach dem Text von <code>--text</code></td>
+</tr>
+<tr>
+<td><code>--anhang datei</code></td>
+<td>Anhang (mehrfach möglich; zusammen höchstens 25 MB wie beim Anhängen von Hand)</td>
+</tr>
+<tr>
+<td><code>--verfassen</code></td>
+<td>leeres Senden-Fenster</td>
+</tr>
+<tr>
+<td><code>/?</code> oder <code>--hilfe</code></td>
+<td>zeigt diese Übersicht in einer Meldung</td>
+</tr>
+</tbody>
+</table>
+<p>Beispiel:</p>
+<pre><code>    mailtool.exe --an anna@example.org --cc bob@example.com --betreff "Bericht März"
+                              --text "Hallo Anna," --text "" --text "anbei der Bericht." --anhang "C:\Berichte\März.pdf"
+</code></pre>
+<ul>
+<li>Werte mit Leerzeichen gehören in Anführungszeichen. Statt <code>--</code> geht auch
+    <code>-</code> oder <code>/</code>, der Wert darf auch nach <code>=</code> oder <code>:</code> folgen
+    (<code>/betreff:Hallo</code>, <code>--an=anna@example.org</code>). Englische Namen gehen ebenso:
+    <code>--to</code>, <code>--from</code>, <code>--subject</code>, <code>--body</code>, <code>--bodyfile</code>, <code>--attach</code>,
+    <code>--compose</code>, <code>--help</code>.</li>
+<li>Dateien ohne Laufwerk beziehen sich auf den Ordner, aus dem der Aufruf
+    kommt.</li>
+<li>Eine <strong>mailto:-Adresse</strong> öffnet ebenfalls ein Senden-Fenster, z. B.
+    <code>mailtool.exe "mailto:anna@example.org?subject=Hallo&amp;body=Text"</code>
+    (An, Kopie, Blindkopie, Betreff und Text; Anhänge aus <code>mailto:</code> übernimmt
+    Mail-Tool aus Sicherheitsgründen nicht).</li>
+<li>Die Signatur des Kontos steht wie gewohnt unter dem Text. Der Fokus steht
+    im ersten noch leeren Feld (An, sonst Betreff), sind beide ausgefüllt, im
+    Nachrichtentext.</li>
+<li>Mail-Tool <strong>sendet nichts von selbst</strong>: Verschickt wird erst mit „Senden“.
+    Beim Schließen fragt Mail-Tool wie gewohnt, ob ein Entwurf gespeichert
+    werden soll.</li>
+<li>Läuft Mail-Tool schon, öffnet das laufende Programm das Senden-Fenster
+    (bzw. die Nachrichten-Datei); der zweite Aufruf endet sofort.</li>
+<li>Meldungen gibt es, wenn eine Angabe nicht verstanden wurde (unbekannt oder
+    ohne Wert), ein Absender zu keinem Konto passt, die Textdatei nicht lesbar
+    ist oder ein Anhang fehlt bzw. zu groß ist; das Senden-Fenster öffnet sich
+    trotzdem mit allem Übrigen.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/schreiben/">Vorheriges Kapitel: Schreiben</a>
+<a rel="next" href="/handbuch/rechtschreibung-und-woerterbuecher/">Nächstes Kapitel: Rechtschreibung und Wörterbücher (ab 0.20)</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.52 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

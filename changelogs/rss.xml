@@ -6,10 +6,35 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.52</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-52/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-52/</guid>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Neu: Senden-Fenster über die Kommandozeile öffnen – mit Empfängern, Betreff, Text und Anhängen</li>
+<li>Neu: mailto:-Adressen öffnen ein Senden-Fenster</li>
+<li>Unbekannte Angaben auf der Kommandozeile werden gemeldet</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Senden-Fenster über die Kommandozeile: <code>mailtool.exe --an … --cc … --bcc … --von … --betreff … --text … --textdatei … --anhang …</code> öffnet ein Senden-Fenster mit diesen Inhalten; ebenso eine <code>mailto:</code>-Adresse. <code>mailtool.exe nachricht.eml</code> zeigt die Datei wie bisher im Viewer. Läuft Mail-Tool schon, übernimmt das laufende Programm. <code>mailtool.exe /?</code> zeigt die Übersicht (siehe „Aufruf über die Kommandozeile“).</li>
+<li><strong>Neu:</strong> Unbekannte Angaben auf der Kommandozeile meldet Mail-Tool jetzt, statt sie stillschweigend zu übergehen.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.51</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-51/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-51/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Microsoft (Outlook.com, Hotmail): Anmeldung im Browser und Abruf zuverlässiger</li>
+<li>Neu: Zeitlimit für Server und eigenes Abrufintervall je Konto</li>
+<li>Microsoft-Postausgang: Umstellung auf Port 587 wird angeboten</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Fehler:</strong> Die Anmeldung im Browser bei Microsoft (Outlook.com, Hotmail, Live) hatte auf der Anmeldeseite „Ihre Anforderung kann nicht abgeschlossen werden – invalid_request“ verursacht, weil die Rückleitungsadresse mit „/“ endete und so nicht zur Registrierung „http://localhost“ passte. <strong>Behoben:</strong> Mail-Tool schickt Microsoft die Rückleitung „http://localhost:<Port>“ ohne „/“; für Registrierungen mit „/“ gibt es die Einstellung <code>MicrosoftRedirectSlash=1</code> in <code>mailtool.ini</code>.</li>
 <li><strong>Fehler:</strong> Microsoft (Outlook.com, Hotmail) antwortet beim Abruf über IMAP zeitweise „User is authenticated but not connected“, obwohl die Anmeldung gültig ist; das hatte fehlgeschlagene Abrufe, Fehlermeldungen und ständig neue Anmelde-Token verursacht. <strong>Behoben:</strong> Mail-Tool versucht es nach kurzer Pause mit einer neuen Verbindung erneut und behält das Token.</li>
 <li><strong>Fehler:</strong> Ein Postausgang bei Microsoft auf Port 465 hatte den Versand und die Zugangsprüfung erst nach über fünf Minuten abbrechen lassen (der Server antwortet dort nicht). <strong>Behoben:</strong> Kontoeinstellungen machen jetzt: Bei Servern von Microsoft fragt Mail-Tool beim Speichern, ob auf Port 587 mit STARTTLS umgestellt werden soll.</li>
@@ -25,7 +50,12 @@
 <title>Version 0.50</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Nach einem Update haben die Erfolgsmeldung und danach Mail-Tool zuverlässig den Fokus</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Fehler:</strong> Die Meldung „Update erfolgreich installiert“ hatte nicht immer den Fokus, und nach OK hatte das Fenster von Mail-Tool keinen Fokus. <strong>Behoben:</strong> Die Meldung erscheint aus dem Fenster des Updaters heraus und bekommt den Fokus; nach OK gibt der Updater den Vordergrund an Mail-Tool weiter und schließt erst, wenn Mail-Tool vorn ist. Mail-Tool holt sein Fenster nach vorn und setzt den Fokus in Baum bzw. Liste.</li>
 </ul>
 ]]></description>
@@ -35,7 +65,14 @@
 <title>Version 0.49</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-49/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-49/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Ein Wechsel der Sortierung lässt die Richtung (auf- oder absteigend) unverändert</li>
+<li>Eingabe auf einer reduzierten Unterhaltung öffnet alle ihre Nachrichten</li>
+<li>„Über Mail-Tool“ nennt auch Hunspell und NVDA Controller Client</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Fehler:</strong> Ein Wechsel der Sortierung (Ansicht → Sortieren nach, Klick auf einen Spaltenkopf) hatte die Richtung mit umgestellt, z. B. von „Absteigend“ auf „Aufsteigend“. <strong>Behoben:</strong> Die Richtung bleibt, wie sie gewählt ist; auch „Standard“ im Dialog „Spalten und Sortierung“ lässt sie unverändert.</li>
 <li><strong>Neu:</strong> Nach Unterhaltungen gruppiert öffnet Öffnen (Eingabe) bei einer reduzierten Unterhaltung alle ihre Nachrichten, jede in einem eigenen Fenster (ebenso bei mehreren gewählten Zeilen); Kopieren, Verschieben und Löschen wirken wie bisher auf die ganze Unterhaltung.</li>
 <li><strong>Fehler:</strong> Die Meldung „Update erfolgreich installiert“ war erst erschienen, als Mail-Tool schon wieder lief. <strong>Behoben:</strong> Der Updater startet die neue Version zur Prüfung, zeigt die Meldung, und erst nach OK öffnet sich das Fenster von Mail-Tool (wirkt ab dem Update auf 0.49).</li>
@@ -48,7 +85,14 @@
 <title>Version 0.48</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-48/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-48/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Neu: Von Mail-Tool importieren – Konten, Nachrichten und mehr aus einer anderen Mail-Tool-Installation übernehmen</li>
+<li>Neu: Namen aus dem Adressbuch in den Spalten Von und An</li>
+<li>Menü „Sortieren nach“ mit Optionsfeldern</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Neu:</strong> Ansicht → Sortieren nach: Die Einträge heißen „Datum (gesendet)“, „Datum (abgeholt / Eingang)“, „Gelesen/ungelesen“, „Betreff“, „Von“, „An“, „Konto“, „Anhang“ und sind eine Gruppe von Optionsfeldern (genau eine Sortierung ausgewählt); „Aufsteigend“ und „Absteigend“ bilden die zweite Gruppe. Dieselben Namen in derselben Reihenfolge stehen unter Ansicht → Spalten und Sortierung → „Sortieren nach“, in der Statuszeile und in der Ansage.</li>
 <li><strong>Neu:</strong> Datei → Von Mail-Tool importieren...: Assistent, der den Datenordner einer anderen Mail-Tool-Instanz prüft (auch ältere Versionen), Konten mit Einstellungen, Ordner und Unterordner mit Nachrichten, lokale Ordner, Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender, Wiedervorlagen, Ansage-Einstellungen, Zertifikatsausnahmen und den Junk-Lernstand zur Auswahl auflistet und die gewählten Inhalte übernimmt.</li>
 <li><strong>Neu:</strong> Die Spalten Von und An der Nachrichtenliste zeigen Namen aus dem Adressbuch statt Mailadressen (Einstellungen → Lesen, Vorgabe an).</li>
@@ -60,7 +104,12 @@
 <title>Version 0.47.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>NVDA Controller Client aktualisiert</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li>Bibliotheken aktualisiert: NVDA Controller Client 2026.3.1 → 2026.3.2.</li>
 </ul>
 ]]></description>
@@ -70,7 +119,14 @@
 <title>Version 0.47</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-47/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-47/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Neu: Menü Ansicht → Sortieren nach, auch nach Eingang und gelesen/ungelesen</li>
+<li>Neu: Zeilenumbruch und Schreibmaschinen-Glocke beim Schreiben</li>
+<li>Mail-Tool steht dauerhaft im Lautstärkemixer von Windows</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Neu:</strong> Ansicht → Sortieren nach: Datum, Eingang (abgeholt), gelesen/ungelesen, Betreff, Von, An, Konto, Anhang sowie auf- und absteigend direkt im Menü. „Eingang“ sortiert nach dem Zeitpunkt des Abholens, so stehen verspätet eintreffende Nachrichten mit älterem Datum oben; „gelesen/ungelesen“ stellt die ungelesenen nach vorn, jeweils neueste zuerst.</li>
 <li><strong>Neu:</strong> Zeilenumbruch beim Schreiben (Einstellungen → Schreiben): einstellbare Zeilenlänge, automatischer Umbruch und eine Schreibmaschinen-Glocke, wenn eine Zeile die Zeilenlänge erreicht.</li>
 <li><strong>Fehler:</strong> Mail-Tool war im Lautstärkemixer von Windows nur während eines Klangs zu sehen, seine Lautstärke ließ sich dort praktisch nicht einstellen. <strong>Behoben:</strong> Mail-Tool hält eine Audiositzung und steht dauerhaft im Mixer; der Regler gilt für alle Klänge (abschaltbar unter Einstellungen → Klänge und Ansagen).</li>

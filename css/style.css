@@ -187,6 +187,9 @@ pre {
     line-height: 1.45;
 }
 pre code { background: none; padding: 0; }
+/* Befehlszeilen nicht umbrechen (sonst falsch abgeschrieben), dafür volle Breite */
+.post > pre { max-width: none; }
+td code, th code { white-space: nowrap; }
 
 table {
     border-collapse: collapse;

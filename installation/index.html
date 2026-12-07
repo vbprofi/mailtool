@@ -50,7 +50,7 @@
 <li><a href="#herunterladen">Herunterladen</a></li>
 <li><a href="#entpacken">Entpacken</a></li>
 <li><a href="#starten">Das richtige Programm starten</a></li>
-<li><a href="#thunderbird">Aus Thunderbird übernehmen (wenn vorhanden)</a></li>
+<li><a href="#thunderbird">Aus Thunderbird oder einem anderen Mail-Tool übernehmen</a></li>
 <li><a href="#konto">Das erste Mailkonto einrichten</a></li>
 <li><a href="#openpgp">OpenPGP einrichten (freiwillig)</a></li>
 <li><a href="#bedienen">Die ersten Handgriffe</a></li>
@@ -60,7 +60,7 @@
 </nav>
 
 <h2 id="herunterladen">1. Herunterladen</h2>
-<p>Laden Sie <a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip (Version 0.51)</a> herunter. Ihr Browser legt die Datei normalerweise im Ordner „Downloads“ ab.</p>
+<p>Laden Sie <a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip (Version 0.52)</a> herunter. Ihr Browser legt die Datei normalerweise im Ordner „Downloads“ ab.</p>
 
 <h2 id="entpacken">2. Entpacken</h2>
 <ol>
@@ -85,7 +85,7 @@
 <p><strong>Immer nur ein Mail-Tool zur Zeit:</strong> Starten Sie Mail-Tool versehentlich ein zweites Mal, holt es einfach das schon laufende nach vorn. Diese Instanzprüfung schützt Ihre Daten, denn zwei Programme dürfen nie gleichzeitig mit demselben Datenordner arbeiten. Wer bewusst mehrere Mail-Tools aus verschiedenen Ordnern parallel nutzen will, liest das Kapitel <a href="/handbuch/instanzpruefung-und-mehrere-mail-tools/">Instanzprüfung und mehrere Mail-Tools</a>.</p>
 <p>Beim allerersten Start nennt Mail-Tool das Ende Ihrer 14-tägigen Testphase. Danach fragt es, ob ein Mailkonto eingerichtet werden soll.</p>
 
-<h2 id="thunderbird">4. Aus Thunderbird übernehmen (wenn vorhanden)</h2>
+<h2 id="thunderbird">4. Aus Thunderbird oder einem anderen Mail-Tool übernehmen</h2>
 <p>Findet Mail-Tool auf Ihrem Rechner ein Thunderbird-Profil (auch Thunderbird Portable), bietet es an, alles daraus zu übernehmen. Wählen Sie mit den Kontrollkästchen aus, was mitkommen soll:</p>
 <ul>
 <li>Konten und Einstellungen</li>
@@ -96,6 +96,8 @@
 </ul>
 <p>Eine Rückfrage zeigt, was gefunden wurde. Danach läuft die Übernahme mit Fortschrittsanzeige. Zum Schluss steht das Ergebnis Zeile für Zeile in einem Textfeld, das Ihr Screenreader vorlesen kann. Thunderbird darf dabei geöffnet bleiben.</p>
 <p>Haben Sie alles übernommen, können Sie direkt bei <a href="#bedienen">„Die ersten Handgriffe“</a> weiterlesen. Mehr dazu im Handbuch unter <a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a>.</p>
+
+<p><strong>Sie hatten schon Mail-Tool</strong>, etwa auf einem anderen PC oder einem USB-Stick? Dann richten Sie kein Konto neu ein, sondern holen alles über <strong>Datei → Von Mail-Tool importieren…</strong>: Konten mit Nachrichten und Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender und mehr. Die alte Installation bleibt dabei unverändert. Mehr dazu im Kapitel <a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Übernahme aus einer anderen Mail-Tool-Instanz</a>.</p>
 
 <h2 id="konto">5. Das erste Mailkonto einrichten</h2>
 <p>Der Assistent „Neues Mailkonto“ (später jederzeit über <strong>Konten → Konto hinzufügen</strong> oder <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>A</kbd>) hat vier Schritte:</p>
@@ -111,7 +113,7 @@
 <p>Viele Anbieter lassen Mail-Programme nicht mehr mit dem normalen Kennwort zu. Für diese Anbieter öffnet sich automatisch die <strong>Einrichtungshilfe</strong>. Der Fokus steht auf dem Text mit den Schritten für Ihren Anbieter, und Ihr Screenreader liest ihn vor.</p>
 <ul>
 <li><strong>Gmail:</strong> Am zuverlässigsten ist ein <strong>App-Passwort</strong>. Es läuft nicht ab, setzt aber voraus, dass in Ihrem Google-Konto die Bestätigung in zwei Schritten eingeschaltet ist. Die Schaltfläche <strong>„App-Passwort im Browser erstellen…“</strong> (<kbd>Alt</kbd>+<kbd>A</kbd>) öffnet direkt die Seite von Google. Dort einen Namen eintragen (z. B. Mail-Tool), „Erstellen“ wählen und das Passwort mit <kbd>Strg</kbd>+<kbd>C</kbd> kopieren. Mail-Tool erkennt es, trägt es ein, leert die Zwischenablage und gibt einen Ton aus. Schritt für Schritt: <a href="/handbuch/gmail-mit-app-passwort/">Gmail mit App-Passwort</a>.</li>
-<li><strong>Microsoft</strong> (Outlook.com, Hotmail, Live): nur mit „Im Browser anmelden“. Mail-Tool öffnet die Anmeldeseite in Ihrem gewohnten Browser. Melden Sie sich dort an, erlauben Sie den Zugriff und kehren Sie mit <kbd>Alt</kbd>+<kbd>Tab</kbd> zurück. Mail-Tool speichert kein Kennwort, sondern nur eine verschlüsselte Anmeldung.</li>
+<li><strong>Microsoft</strong> (Outlook.com, Hotmail, Live): nur mit „Im Browser anmelden“. Der Postausgang läuft immer über Port 587 mit STARTTLS; steht dort 465, bietet Mail-Tool beim Speichern die Umstellung an. Mail-Tool öffnet die Anmeldeseite in Ihrem gewohnten Browser. Melden Sie sich dort an, erlauben Sie den Zugriff und kehren Sie mit <kbd>Alt</kbd>+<kbd>Tab</kbd> zurück. Mail-Tool speichert kein Kennwort, sondern nur eine verschlüsselte Anmeldung.</li>
 <li><strong>Yahoo, iCloud, GMX/WEB.DE mit Zwei-Faktor-Anmeldung:</strong> ebenfalls mit App-Passwort. Die Schaltflächen <kbd>Alt</kbd>+<kbd>1</kbd> bis <kbd>Alt</kbd>+<kbd>3</kbd> in der Einrichtungshilfe öffnen die richtigen Seiten des Anbieters; das kopierte Passwort übernimmt Mail-Tool wie oben.</li>
 <li><strong>GMX und WEB.DE:</strong> Erst im Postfach im Browser „POP3 und IMAP Zugriff erlauben“ einschalten. Achtung: Die Sicherheitsabfrage des Anbieters dabei ist mit Screenreader möglicherweise nicht bedienbar – holen Sie sich hierfür gegebenenfalls einmal sehende Hilfe.</li>
 </ul>
@@ -175,7 +177,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.51 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.52 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

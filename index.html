@@ -47,7 +47,7 @@
 <h1 id="hero-title">E-Mail, die mit Ihrem Screenreader spricht – statt gegen ihn zu arbeiten.</h1>
 <p class="lead">Mail-Tool ist ein E-Mail-Programm für Windows, das von Anfang an für die Bedienung mit NVDA, JAWS und der Windows-Sprachausgabe gebaut wurde. Jede Funktion ist mit der Tastatur erreichbar, jedes Feld hat eine Beschriftung und jede Meldung wird angesagt.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.51 herunterladen</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.52 herunterladen</a>
 <a class="button secondary" href="/installation/">So gelingt der erste Start</a>
 </div>
 <p class="small">Für Windows 10 und 11 (64 Bit, 32 Bit und ARM) · 14 Tage kostenlos mit allen Funktionen testen · portabel, ohne Installation</p>
@@ -89,6 +89,10 @@
 <p>Einladungen zusagen oder absagen, Termine als Liste statt Raster, und Mails, die Sie später wieder vorgelegt bekommen.</p>
 </li>
 <li>
+<h3>Mail aus jedem Programm</h3>
+<p>Ein Aufruf wie <code>mailtool.exe --an … --betreff … --anhang …</code> oder ein mailto:-Link öffnet ein fertig ausgefülltes Senden-Fenster. <a href="/features/kommandozeile/">So geht es</a></p>
+</li>
+<li>
 <h3>Passt auf jeden USB-Stick</h3>
 <p>Mail-Tool ist portabel: Programm, Einstellungen und Nachrichten liegen in einem Ordner. Ein Hauptpasswort schützt die Kennwörter unterwegs.</p>
 </li>
@@ -103,16 +107,12 @@
 <li><strong>Updates ohne Aufwand.</strong> Mail-Tool meldet sich, wenn es eine neue Version gibt, und installiert sie auf Wunsch selbst – Ihre Daten bleiben dabei unberührt.</li>
 </ul>
 
-<h2>Neu in Version 0.51</h2>
+<h2>Neu in Version 0.52</h2>
 <div class="card">
 <ul>
-<li><strong>Fehler:</strong> Die Anmeldung im Browser bei Microsoft (Outlook.com, Hotmail, Live) hatte auf der Anmeldeseite „Ihre Anforderung kann nicht abgeschlossen werden – invalid_request“ verursacht, weil die Rückleitungsadresse mit „/“ endete und so nicht zur Registrierung „http://localhost“ passte. <strong>Behoben:</strong> Mail-Tool schickt Microsoft die Rückleitung „http://localhost:<Port>“ ohne „/“; für Registrierungen mit „/“ gibt es die Einstellung <code>MicrosoftRedirectSlash=1</code> in <code>mailtool.ini</code>.</li>
-<li><strong>Fehler:</strong> Microsoft (Outlook.com, Hotmail) antwortet beim Abruf über IMAP zeitweise „User is authenticated but not connected“, obwohl die Anmeldung gültig ist; das hatte fehlgeschlagene Abrufe, Fehlermeldungen und ständig neue Anmelde-Token verursacht. <strong>Behoben:</strong> Mail-Tool versucht es nach kurzer Pause mit einer neuen Verbindung erneut und behält das Token.</li>
-<li><strong>Fehler:</strong> Ein Postausgang bei Microsoft auf Port 465 hatte den Versand und die Zugangsprüfung erst nach über fünf Minuten abbrechen lassen (der Server antwortet dort nicht). <strong>Behoben:</strong> Kontoeinstellungen machen jetzt: Bei Servern von Microsoft fragt Mail-Tool beim Speichern, ob auf Port 587 mit STARTTLS umgestellt werden soll.</li>
-<li><strong>Fehler:</strong> Antwortete ein Server nicht, hatte Mail-Tool jede seiner Adressen bis zu 20 Sekunden lang versucht (bei 16 Adressen über fünf Minuten). <strong>Behoben:</strong> IPv6- und IPv4-Adressen abwechselnd, insgesamt höchstens so lange wie das neue Zeitlimit.</li>
-<li><strong>Neu:</strong> Zeitlimit für Server in Extras → Einstellungen → Allgemein (10 bis 300 Sekunden, Vorgabe 30): höchstens so lange für den Verbindungsaufbau, doppelt so lange beim Warten auf Antworten.</li>
-<li><strong>Neu:</strong> Eigenes Abrufintervall je Konto (Konto-Einstellungen, in Minuten, 0 = wie in den Einstellungen); Microsoft-Konten erhalten 10 Minuten.</li>
-<li><strong>Fehler:</strong> Bei Microsoft hatten gleichzeitige Anmeldungen (Push, Abruf, Übertragen) die Meldung „not connected“ gehäuft und die Zugangsprüfung „Benutzername und Kennwort prüfen“ gemeldet. <strong>Behoben:</strong> Anmeldungen am selben Postfach nacheinander, bis zu sechs Versuche, und eine eigene Meldung für diese vorübergehende Störung bei Microsoft.</li>
+<li>Neu: Senden-Fenster über die Kommandozeile öffnen – mit Empfängern, Betreff, Text und Anhängen</li>
+<li>Neu: mailto:-Adressen öffnen ein Senden-Fenster</li>
+<li>Unbekannte Angaben auf der Kommandozeile werden gemeldet</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Änderungen aller Versionen</a></p>
@@ -121,19 +121,19 @@
 <h2>Neuigkeiten</h2>
 <div class="list">
 <article class="item">
-<h3><a href="/news/version-0-50/">Mail-Tool 0.50: Fokus der Update-Meldung und des Hauptfensters nach dem Update</a></h3>
+<h3><a href="/news/version-0-52/">Mail-Tool 0.52: Senden-Fenster über die Kommandozeile</a></h3>
 <p class="meta"><time datetime="2026-12-07">07.12.2026</time></p>
-<p class="summary">In v0.48 und v0.49 gab es einige Fehler bzw. als Fehler aufgefallen sind, die in dieser Version korrigiert wurden. Das Wichtigste auf einen Blick: 0.50 …</p>
+<p class="summary">Seit 0.46 sind sechs Versionen erschienen. Das Wichtigste auf einen Blick: 0.52 Neu: Senden-Fenster über die Kommandozeile öffnen, z. B. mailtool.exe --an anna@example.org --betreff "Bericht" …</p>
 </article>
 <article class="item">
-<h3><a href="/news/version-0-51/">Mail-Tool 0.51: Microsoft-OAuth2/IMAP/SMTP, Zeitlimit, Abrufintervall je Konto</a></h3>
-<p class="meta"><time datetime="2026-12-07">07.12.2026</time></p>
-<p class="summary">In vorherigen Versionen gab es einige Fehler und fehlende Client ID für Microsoft Konten, die in dieser Version korrigiert wurden. Das Wichtigste auf einen Blick: …</p>
+<h3><a href="/news/version-0-44/">Mail-Tool 0.44: Ansagen jetzt auch mit NVDA und Sprachausgabe</a></h3>
+<p class="meta"><time datetime="2026-12-01">01.12.2026</time></p>
+<p class="summary">Version 0.44 behebt einen ärgerlichen Fehler: Mit NVDA ohne Controller Client und mit der Windows-Sprachausgabe kamen die eigenen Ansagen von Mail-Tool nicht an – zum …</p>
 </article>
 <article class="item">
-<h3><a href="/news/version-0-48/">Mail-Tool 0.48: Sortiermenue als Optionsfelder, Import aus Mail-Tool, Namen aus dem Adressbuch</a></h3>
-<p class="meta"><time datetime="2026-12-06">06.12.2026</time></p>
-<p class="summary">In v0.48 ist einiges geändert worden und neu dazugekommen. Das Wichtigste auf einen Blick: 0.48 Neu Ansicht → Sortieren nach: Die Einträge heißen „Datum (gesendet)“, …</p>
+<h3><a href="/news/version-0-46/">Mail-Tool 0.46: Als neue Mail bearbeiten</a></h3>
+<p class="meta"><time datetime="2026-12-01">01.12.2026</time></p>
+<p class="summary">Seit 0.44 sind drei Versionen erschienen. Das Wichtigste auf einen Blick: 0.46 Neu: „Als neue Mail bearbeiten“ – eine Nachricht samt Empfängern, Text und Anhängen …</p>
 </article>
 
 </div>
@@ -164,7 +164,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.51 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.52 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

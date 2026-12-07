@@ -42,7 +42,7 @@
 
 <main id="inhalt" tabindex="-1">
 <div class="wrap">
-<h1>Readme – Mail-Tool 0.51</h1>
+<h1>Readme – Mail-Tool 0.52</h1>
 <p class="lead">Das Wichtigste auf einer Seite. Die ausführliche Anleitung steht im <a href="/handbuch/">Handbuch</a>.</p>
 
 <h2>Was ist Mail-Tool?</h2>
@@ -57,6 +57,8 @@
 <li>Für verschlüsselte Mails: <strong>Extras → Einstellungen</strong>, Registerkarte <strong>Sicherheit</strong> → <strong>GnuPG herunterladen und einrichten…</strong></li>
 <li>Updates kommen von selbst: Bei jedem Start sieht Mail-Tool nach einer neuen Version.</li>
 <li>Diese Website öffnet Mail-Tool über <strong>? → Homepage</strong>.</li>
+<li>Umzug von einem anderen Mail-Tool: <strong>Datei → Von Mail-Tool importieren…</strong></li>
+<li>Ein Senden-Fenster lässt sich auch über die <a href="/features/kommandozeile/">Kommandozeile</a> öffnen, z. B. <code>mailtool.exe --an anna@example.org --betreff "Hallo"</code>; <code>mailtool.exe /?</code> zeigt alle Angaben.</li>
 <li>Testversion: 14 Tage mit allen Funktionen; danach eine persönliche Lizenz jährlich gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</li>
 </ol>
 <p>Ausführlich: <a href="/installation/">Installation und erster Start</a>.</p>
@@ -90,6 +92,7 @@ data\              Konten, Nachrichten, Adressbuch, Wörterbücher, Lizenz
 <h2>Hilfe bei Problemen</h2>
 <ul>
 <li><strong>Anmeldung klappt nicht:</strong> Bei Gmail, Microsoft, GMX, WEB.DE, Yahoo und iCloud die <a href="/handbuch/einrichtungshilfe-fuer-gmail-microsoft-gmx-und-andere/">Einrichtungshilfe</a> nutzen (im Konto-Assistenten <kbd>Alt</kbd>+<kbd>H</kbd>). Bei Gmail hilft fast immer ein <a href="/handbuch/gmail-mit-app-passwort/">App-Passwort</a> (<kbd>Alt</kbd>+<kbd>A</kbd>).</li>
+<li><strong>Microsoft (Outlook.com, Hotmail):</strong> Anmeldung nur im Browser, Postausgang über Port 587 mit STARTTLS. Meldungen wie „invalid_request“ oder „User is authenticated but not connected“ sind ab 0.51 behoben bzw. werden selbst wiederholt – bitte auf die aktuelle Version aktualisieren.</li>
 <li><strong>NVDA oder die Sprachausgabe sagen nichts an:</strong> Ab 0.44 behoben. Unter <strong>Extras → Ansagen → Einstellungen</strong>, Registerkarte „Allgemein“, steht, welcher Screenreader erkannt wurde und ob der NVDA Controller Client geladen ist.</li>
 <li><strong>Zertifikatswarnung:</strong> Der Dialog nennt Grund und Fingerabdruck. Im Zweifel „Ablehnen“ und beim Anbieter nachfragen.</li>
 <li><strong>Fehler melden:</strong> Unter <strong>Extras → Einstellungen</strong>, Registerkarte <strong>Wartung</strong>, das Debug-Protokoll einschalten, den Fehler wiederholen und die Datei aus <code>data\protocols</code> bzw. <code>data\&lt;Konto&gt;\logs</code> mitschicken. Kennwörter stehen nie darin – bitte trotzdem vorher ansehen. Mehr im Kapitel <a href="/handbuch/debug-protokoll/">Debug-Protokoll</a>.</li>
@@ -139,7 +142,7 @@ data\              Konten, Nachrichten, Adressbuch, Wörterbücher, Lizenz
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.51 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.52 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
