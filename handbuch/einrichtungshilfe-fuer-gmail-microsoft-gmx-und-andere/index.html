@@ -144,6 +144,21 @@ Abtippen ab.</p>
     Mail-Tool die Anwendungskennung eingetragen ist (siehe „Anmeldung im
     Browser (OAuth2)“); sonst steht „(in dieser Ausgabe nicht eingerichtet)“
     dabei. Ein Microsoft-Konto lässt sich dann nicht einrichten.</li>
+<li><strong>Postausgang bei Microsoft:</strong> immer Port <strong>587</strong> mit <strong>STARTTLS</strong>
+    (<code>smtp-mail.outlook.com</code>, bei Microsoft 365 <code>smtp.office365.com</code>). Auf
+    Port 465 antwortet Microsoft nicht; Mail-Tool bietet beim Speichern die
+    Umstellung an (ab 0.51).</li>
+<li><strong>„User is authenticated but not connected“</strong> im Protokoll: eine
+    vorübergehende Antwort von Microsoft (die Anmeldung gilt, das Postfach ist
+    gerade nicht erreichbar). Ab 0.51 versucht Mail-Tool es selbst erneut. Tritt
+    sie dauerhaft auf, in Outlook.com unter Einstellungen → E-Mail →
+    Weiterleitung und IMAP prüfen, ob IMAP erlaubt ist.</li>
+<li><strong>Microsoft meldet „invalid_request“</strong> auf der Anmeldeseite: Bis 0.50
+    passte die Rückleitung nicht zu persönlichen Microsoft-Konten (Outlook.com,
+    Hotmail); ab 0.51 behoben. Erscheint die Meldung weiter, liegt es an der
+    Registrierung der Anwendung bei Microsoft (Hinweise in
+    OAUTH-ANLEITUNG.md, Abschnitt „Wenn die Anmeldeseite von Microsoft einen
+    Fehler zeigt“).</li>
 <li><strong>Eigene Domain:</strong> Mail-Tool fragt die MX-Einträge der Domain beim
     DNS-Server Ihres Netzes ab (wie beim Versand jeder Mail üblich). Bei
     Microsoft 365 und Google Workspace kann der Administrator Ihrer
@@ -177,7 +192,7 @@ Abtippen ab.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.50 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.51 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

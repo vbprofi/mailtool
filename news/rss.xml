@@ -19,6 +19,23 @@
 <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
 </item>
 <item>
+<title>Mail-Tool 0.51: Microsoft-OAuth2/IMAP/SMTP, Zeitlimit, Abrufintervall je Konto</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-51/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-51/</guid>
+<description><![CDATA[<p>In vorherigen Versionen gab es einige Fehler und fehlende Client ID für Microsoft Konten, die in dieser Version korrigiert wurden. Das Wichtigste auf einen Blick:</p>
+<h2>0.51</h2>
+<ul>
+<li>Bug Die Anmeldung im Browser bei Microsoft (Outlook.com, Hotmail, Live) hatte auf der Anmeldeseite „invalid_request“ verursacht. Fix Anmeldung im Browser macht jetzt: Die Rückleitungsadresse passt zur Registrierung „http://localhost“.</li>
+<li>Bug Microsoft antwortet beim Abruf über IMAP zeitweise „User is authenticated but not connected“; das hatte fehlgeschlagene Abrufe verursacht. Fix IMAP-Anmeldung macht jetzt: Anmeldungen am selben Postfach nacheinander, bis zu sechs Versuche mit neuer Verbindung, das Token bleibt gültig, und eine verständliche Meldung.</li>
+<li>Bug Ein Postausgang bei Microsoft auf Port 465 hatte den Versand erst nach über fünf Minuten abbrechen lassen. Fix Kontoeinstellungen machen jetzt: Mail-Tool bietet die Umstellung auf Port 587 mit STARTTLS an.</li>
+<li>Neu Zeitlimit für Server in den Einstellungen (Vorgabe 30 Sekunden) für Verbindungen, die nicht zustande kommen oder nicht antworten.</li>
+<li>Neu Eigenes Abrufintervall je Konto; Microsoft-Konten erhalten 10 Minuten.</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-51/">0.51</a></p>
+]]></description>
+<pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.48: Sortiermenue als Optionsfelder, Import aus Mail-Tool, Namen aus dem Adressbuch</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-48/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-48/</guid>

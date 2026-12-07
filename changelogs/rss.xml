@@ -6,6 +6,22 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.51</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-51/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-51/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Die Anmeldung im Browser bei Microsoft (Outlook.com, Hotmail, Live) hatte auf der Anmeldeseite „Ihre Anforderung kann nicht abgeschlossen werden – invalid_request“ verursacht, weil die Rückleitungsadresse mit „/“ endete und so nicht zur Registrierung „http://localhost“ passte. <strong>Behoben:</strong> Mail-Tool schickt Microsoft die Rückleitung „http://localhost:<Port>“ ohne „/“; für Registrierungen mit „/“ gibt es die Einstellung <code>MicrosoftRedirectSlash=1</code> in <code>mailtool.ini</code>.</li>
+<li><strong>Fehler:</strong> Microsoft (Outlook.com, Hotmail) antwortet beim Abruf über IMAP zeitweise „User is authenticated but not connected“, obwohl die Anmeldung gültig ist; das hatte fehlgeschlagene Abrufe, Fehlermeldungen und ständig neue Anmelde-Token verursacht. <strong>Behoben:</strong> Mail-Tool versucht es nach kurzer Pause mit einer neuen Verbindung erneut und behält das Token.</li>
+<li><strong>Fehler:</strong> Ein Postausgang bei Microsoft auf Port 465 hatte den Versand und die Zugangsprüfung erst nach über fünf Minuten abbrechen lassen (der Server antwortet dort nicht). <strong>Behoben:</strong> Kontoeinstellungen machen jetzt: Bei Servern von Microsoft fragt Mail-Tool beim Speichern, ob auf Port 587 mit STARTTLS umgestellt werden soll.</li>
+<li><strong>Fehler:</strong> Antwortete ein Server nicht, hatte Mail-Tool jede seiner Adressen bis zu 20 Sekunden lang versucht (bei 16 Adressen über fünf Minuten). <strong>Behoben:</strong> IPv6- und IPv4-Adressen abwechselnd, insgesamt höchstens so lange wie das neue Zeitlimit.</li>
+<li><strong>Neu:</strong> Zeitlimit für Server in Extras → Einstellungen → Allgemein (10 bis 300 Sekunden, Vorgabe 30): höchstens so lange für den Verbindungsaufbau, doppelt so lange beim Warten auf Antworten.</li>
+<li><strong>Neu:</strong> Eigenes Abrufintervall je Konto (Konto-Einstellungen, in Minuten, 0 = wie in den Einstellungen); Microsoft-Konten erhalten 10 Minuten.</li>
+<li><strong>Fehler:</strong> Bei Microsoft hatten gleichzeitige Anmeldungen (Push, Abruf, Übertragen) die Meldung „not connected“ gehäuft und die Zugangsprüfung „Benutzername und Kennwort prüfen“ gemeldet. <strong>Behoben:</strong> Anmeldungen am selben Postfach nacheinander, bis zu sechs Versuche, und eine eigene Meldung für diese vorübergehende Störung bei Microsoft.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.50</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</guid>
