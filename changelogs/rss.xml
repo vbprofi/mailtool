@@ -6,6 +6,22 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.53</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-53/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-53/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Google-Anmeldearten abschaltbar: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser (läuft im Testmodus von Google nach 7 Tagen ab) oder das App-Passwort abgeschaltet hat, ist die Auswahl in der Einrichtungshilfe ausgegraut und im Feld „Anmeldeverfahren“ nicht vorhanden. Microsoft ist nicht betroffen.</li>
+<li><strong>Fehler:</strong> Präparierte Kalendereinladungen mit riesigen Zahlen (Intervall, Jahr, Dauer) hatten Rechenüberläufe verursacht. <strong>Behoben:</strong> Zahlen werden begrenzt, Serien enden nach dem Jahr 9999.</li>
+<li><strong>Fehler:</strong> Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. <strong>Behoben:</strong> Anführungszeichen, Backslash und Steuerzeichen werden ersetzt.</li>
+<li><strong>Fehler:</strong> Anhänge wie .py, .theme, .search-ms, .svg, .mht oder .rdp hatten sich direkt öffnen lassen. <strong>Behoben:</strong> Diese Endungen sind wie bei Outlook gesperrt (Speichern geht weiterhin).</li>
+<li><strong>Fehler:</strong> Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. <strong>Behoben:</strong> Eine Antwort darf höchstens 1 GB groß sein (32-Bit-Programm 384 MB).</li>
+<li><strong>Fehler:</strong> Eine <code>mailto:</code>-Adresse mit Steuerzeichen (z. B. %00 oder %0D%0A) hatte diese in Betreff und Adressen übernommen und die Übergabe an ein laufendes Mail-Tool scheitern lassen. <strong>Behoben:</strong> Kommandozeile und <code>mailto:</code> machen jetzt: Steuerzeichen werden in einzeiligen Feldern zu Leerzeichen.</li>
+<li><strong>Neu:</strong> Gerätepfade (<code>\\.\…</code>, <code>\\?\…</code>) werden auf der Kommandozeile und bei der Übergabe an ein laufendes Mail-Tool abgelehnt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.52.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-52-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-52-1/</guid>

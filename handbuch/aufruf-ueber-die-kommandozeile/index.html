@@ -103,6 +103,8 @@ stattdessen bzw. zusätzlich ein <strong>Senden-Fenster</strong> mit diesen Inha
                               --text "Hallo Anna," --text "" --text "anbei der Bericht." --anhang "C:\Berichte\März.pdf"
 </code></pre>
 <ul>
+<li>Gerätepfade (<code>\\.\…</code>, <code>\\?\…</code>) nimmt Mail-Tool ab 0.53 nicht als Anhang
+    oder Textdatei an; Netzwerkpfade (<code>\\server\freigabe\…</code>) gehen.</li>
 <li>Werte mit Leerzeichen gehören in Anführungszeichen. Statt <code>--</code> geht auch
     <code>-</code> oder <code>/</code>, der Wert darf auch nach <code>=</code> oder <code>:</code> folgen
     (<code>/betreff:Hallo</code>, <code>--an=anna@example.org</code>). Englische Namen gehen ebenso:
@@ -152,7 +154,7 @@ stattdessen bzw. zusätzlich ein <strong>Senden-Fenster</strong> mit diesen Inha
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.52.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.53 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

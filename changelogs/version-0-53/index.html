@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Version 0.53 – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="version-0-53">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/" aria-current="page">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/changelogs/">Changelog</a></p>
+<h1>Version 0.53</h1>
+<ul>
+<li><strong>Neu:</strong> Google-Anmeldearten abschaltbar: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser (läuft im Testmodus von Google nach 7 Tagen ab) oder das App-Passwort abgeschaltet hat, ist die Auswahl in der Einrichtungshilfe ausgegraut und im Feld „Anmeldeverfahren“ nicht vorhanden. Microsoft ist nicht betroffen.</li>
+<li><strong>Fehler:</strong> Präparierte Kalendereinladungen mit riesigen Zahlen (Intervall, Jahr, Dauer) hatten Rechenüberläufe verursacht. <strong>Behoben:</strong> Zahlen werden begrenzt, Serien enden nach dem Jahr 9999.</li>
+<li><strong>Fehler:</strong> Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. <strong>Behoben:</strong> Anführungszeichen, Backslash und Steuerzeichen werden ersetzt.</li>
+<li><strong>Fehler:</strong> Anhänge wie .py, .theme, .search-ms, .svg, .mht oder .rdp hatten sich direkt öffnen lassen. <strong>Behoben:</strong> Diese Endungen sind wie bei Outlook gesperrt (Speichern geht weiterhin).</li>
+<li><strong>Fehler:</strong> Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. <strong>Behoben:</strong> Eine Antwort darf höchstens 1 GB groß sein (32-Bit-Programm 384 MB).</li>
+<li><strong>Fehler:</strong> Eine <code>mailto:</code>-Adresse mit Steuerzeichen (z. B. %00 oder %0D%0A) hatte diese in Betreff und Adressen übernommen und die Übergabe an ein laufendes Mail-Tool scheitern lassen. <strong>Behoben:</strong> Kommandozeile und <code>mailto:</code> machen jetzt: Steuerzeichen werden in einzeiligen Feldern zu Leerzeichen.</li>
+<li><strong>Neu:</strong> Gerätepfade (<code>\\.\…</code>, <code>\\?\…</code>) werden auf der Kommandozeile und bei der Übergabe an ein laufendes Mail-Tool abgelehnt.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="next" href="/changelogs/version-0-52-1/">Ältere Version: Version 0.52.1</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.53 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

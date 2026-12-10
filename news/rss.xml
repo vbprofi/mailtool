@@ -6,6 +6,28 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.53: Sicherheitsfixes</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-53/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-53/</guid>
+<description><![CDATA[<p>Seit 0.52 sind zwei Versionen erschienen. Das Wichtigste auf einen Blick:</p>
+<h2>0.53</h2>
+<ul>
+<li><strong>Neu</strong> Google-Anmeldearten: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser oder das App-Passwort abgeschaltet hat, ist die Auswahl ausgegraut.</li>
+<li><strong>Bug</strong> Präparierte Kalendereinladungen hatten Rechenüberläufe verursacht. Fix Einladungen lesen macht jetzt: Zahlen werden begrenzt.</li>
+<li><strong>Bug</strong> Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. Fix Braille-Ausgabe über JAWS macht jetzt: kritische Zeichen werden ersetzt.</li>
+<li><strong>Bug</strong> Anhänge wie .py, .theme, .search-ms, .svg, .mht oder .rdp hatten sich direkt öffnen lassen. Fix Anhänge öffnen macht jetzt: Diese Endungen sind wie bei Outlook gesperrt.</li>
+<li><strong>Bug</strong> Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. Fix IMAP-Abruf macht jetzt: Antworten sind begrenzt.</li>
+<li><strong>Bug</strong> mailto:-Adressen mit Steuerzeichen hatten diese in Betreff und Adressen übernommen. Fix Kommandozeile und mailto: machen jetzt: Steuerzeichen werden zu Leerzeichen.</li>
+</ul>
+<h2>0.52.1</h2>
+<ul>
+<li><strong>Bibliotheken aktualisiert</strong>: SQLite 3.54.1 → 3.55.0.</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten im <a href="/changelogs/">Changelog</a>.</p>
+]]></description>
+<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.52: Senden-Fenster über die Kommandozeile</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-52/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-52/</guid>

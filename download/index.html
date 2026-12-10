@@ -45,10 +45,10 @@
 <h1>Mail-Tool herunterladen</h1>
 
 <section class="download-box" aria-labelledby="dl-title">
-<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.52.1</h2>
+<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.53</h2>
 <p>Ein ZIP-Paket für alle Windows-Rechner – darin die Programme für 64-Bit-, 32-Bit- und ARM-Windows, die Anleitung und die Nutzungsbedingungen.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.52.1)</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.53)</a>
 </div>
 <p class="small">Der Link führt immer zur neuesten Version auf GitHub. Ältere Versionen und die SHA-256-Prüfsummen finden Sie auf der <a href="https://github.com/vbprofi/mailtool/releases">Release-Seite bei GitHub</a>.</p>
 </section>
@@ -77,7 +77,7 @@
 </ul>
 <p>Wie es nach dem Herunterladen weitergeht, steht Schritt für Schritt unter <a href="/installation/">Installation und erster Start</a>.</p>
 
-<h2>Alle Funktionen von Mail-Tool 0.52.1</h2>
+<h2>Alle Funktionen von Mail-Tool 0.53</h2>
 
 <h3>Bedienung und Barrierefreiheit</h3>
 <ul>
@@ -163,9 +163,15 @@
 <li>automatische <a href="/handbuch/programm-updates/">Programm-Updates</a> mit Prüfsumme und Sicherung der alten Version</li>
 </ul>
 
-<h2>Neu in Version 0.52.1</h2>
+<h2>Neu in Version 0.53</h2>
 <ul>
-<li>Bibliotheken aktualisiert: SQLite 3.54.1 → 3.55.0.</li>
+<li><strong>Neu:</strong> Google-Anmeldearten abschaltbar: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser (läuft im Testmodus von Google nach 7 Tagen ab) oder das App-Passwort abgeschaltet hat, ist die Auswahl in der Einrichtungshilfe ausgegraut und im Feld „Anmeldeverfahren“ nicht vorhanden. Microsoft ist nicht betroffen.</li>
+<li><strong>Fehler:</strong> Präparierte Kalendereinladungen mit riesigen Zahlen (Intervall, Jahr, Dauer) hatten Rechenüberläufe verursacht. <strong>Behoben:</strong> Zahlen werden begrenzt, Serien enden nach dem Jahr 9999.</li>
+<li><strong>Fehler:</strong> Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. <strong>Behoben:</strong> Anführungszeichen, Backslash und Steuerzeichen werden ersetzt.</li>
+<li><strong>Fehler:</strong> Anhänge wie .py, .theme, .search-ms, .svg, .mht oder .rdp hatten sich direkt öffnen lassen. <strong>Behoben:</strong> Diese Endungen sind wie bei Outlook gesperrt (Speichern geht weiterhin).</li>
+<li><strong>Fehler:</strong> Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. <strong>Behoben:</strong> Eine Antwort darf höchstens 1 GB groß sein (32-Bit-Programm 384 MB).</li>
+<li><strong>Fehler:</strong> Eine <code>mailto:</code>-Adresse mit Steuerzeichen (z. B. %00 oder %0D%0A) hatte diese in Betreff und Adressen übernommen und die Übergabe an ein laufendes Mail-Tool scheitern lassen. <strong>Behoben:</strong> Kommandozeile und <code>mailto:</code> machen jetzt: Steuerzeichen werden in einzeiligen Feldern zu Leerzeichen.</li>
+<li><strong>Neu:</strong> Gerätepfade (<code>\\.\…</code>, <code>\\?\…</code>) werden auf der Kommandozeile und bei der Übergabe an ein laufendes Mail-Tool abgelehnt.</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Versionen im Changelog</a></p>
@@ -188,7 +194,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.52.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.53 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
