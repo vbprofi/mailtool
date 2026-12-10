@@ -29,6 +29,7 @@
 <li><a href="/features/">Funktionen</a></li>
 <li><a href="/download/">Download</a></li>
 <li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
 <li><a href="/handbuch/">Handbuch</a></li>
 <li><a href="/news/">Neuigkeiten</a></li>
 <li><a href="/changelogs/">Changelog</a></li>
@@ -47,7 +48,7 @@
 <h1 id="hero-title">E-Mail, die mit Ihrem Screenreader spricht – statt gegen ihn zu arbeiten.</h1>
 <p class="lead">Mail-Tool ist ein E-Mail-Programm für Windows, das von Anfang an für die Bedienung mit NVDA, JAWS und der Windows-Sprachausgabe gebaut wurde. Jede Funktion ist mit der Tastatur erreichbar, jedes Feld hat eine Beschriftung und jede Meldung wird angesagt.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.53 herunterladen</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a>
 <a class="button secondary" href="/installation/">So gelingt der erste Start</a>
 </div>
 <p class="small">Für Windows 10 und 11 (64 Bit, 32 Bit und ARM) · 14 Tage kostenlos mit allen Funktionen testen · portabel, ohne Installation</p>
@@ -107,16 +108,13 @@
 <li><strong>Updates ohne Aufwand.</strong> Mail-Tool meldet sich, wenn es eine neue Version gibt, und installiert sie auf Wunsch selbst – Ihre Daten bleiben dabei unberührt.</li>
 </ul>
 
-<h2>Neu in Version 0.53</h2>
+<h2>Neu in Version 0.54</h2>
 <div class="card">
 <ul>
-<li><strong>Neu:</strong> Google-Anmeldearten abschaltbar: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser (läuft im Testmodus von Google nach 7 Tagen ab) oder das App-Passwort abgeschaltet hat, ist die Auswahl in der Einrichtungshilfe ausgegraut und im Feld „Anmeldeverfahren“ nicht vorhanden. Microsoft ist nicht betroffen.</li>
-<li><strong>Fehler:</strong> Präparierte Kalendereinladungen mit riesigen Zahlen (Intervall, Jahr, Dauer) hatten Rechenüberläufe verursacht. <strong>Behoben:</strong> Zahlen werden begrenzt, Serien enden nach dem Jahr 9999.</li>
-<li><strong>Fehler:</strong> Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. <strong>Behoben:</strong> Anführungszeichen, Backslash und Steuerzeichen werden ersetzt.</li>
-<li><strong>Fehler:</strong> Anhänge wie .py, .theme, .search-ms, .svg, .mht oder .rdp hatten sich direkt öffnen lassen. <strong>Behoben:</strong> Diese Endungen sind wie bei Outlook gesperrt (Speichern geht weiterhin).</li>
-<li><strong>Fehler:</strong> Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. <strong>Behoben:</strong> Eine Antwort darf höchstens 1 GB groß sein (32-Bit-Programm 384 MB).</li>
-<li><strong>Fehler:</strong> Eine <code>mailto:</code>-Adresse mit Steuerzeichen (z. B. %00 oder %0D%0A) hatte diese in Betreff und Adressen übernommen und die Übergabe an ein laufendes Mail-Tool scheitern lassen. <strong>Behoben:</strong> Kommandozeile und <code>mailto:</code> machen jetzt: Steuerzeichen werden in einzeiligen Feldern zu Leerzeichen.</li>
-<li><strong>Neu:</strong> Gerätepfade (<code>\\.\…</code>, <code>\\?\…</code>) werden auf der Kommandozeile und bei der Übergabe an ein laufendes Mail-Tool abgelehnt.</li>
+<li>Neu: eigene Ablage für lokale Ordner – Einzeldateien, SQLite oder mbox in data\Lokale Ordner</li>
+<li>Neu: „Neuer Ordner“ legt Ordner wie in Thunderbird unter „Lokale Ordner“ an</li>
+<li>Neu: „Datenbanken bereinigen“ verdichtet alle Datenbanken und mbox-Dateien</li>
+<li>Konto-Einstellungen übersichtlich auf vier Registerkarten</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Änderungen aller Versionen</a></p>
@@ -124,6 +122,11 @@
 
 <h2>Neuigkeiten</h2>
 <div class="list">
+<article class="item">
+<h3><a href="/news/version-0-54/">Mail-Tool 0.54: Lokale Ordner und Datenbanken bereinigen</a></h3>
+<p class="meta"><time datetime="2026-12-11">11.12.2026</time></p>
+<p class="summary">Mail-Tool 0.54 ist erschienen. Das Wichtigste auf einen Blick: Neu: eigene Ablage für lokale Ordner. Nachrichten in „Lokale Ordner“ können jetzt in einer eigenen Ablage …</p>
+</article>
 <article class="item">
 <h3><a href="/news/version-0-53/">Mail-Tool 0.53: Sicherheitsfixes</a></h3>
 <p class="meta"><time datetime="2026-12-10">10.12.2026</time></p>
@@ -134,11 +137,6 @@
 <p class="meta"><time datetime="2026-12-07">07.12.2026</time></p>
 <p class="summary">Seit 0.46 sind sechs Versionen erschienen. Das Wichtigste auf einen Blick: 0.52 Neu: Senden-Fenster über die Kommandozeile öffnen, z. B. mailtool.exe --an anna@example.org --betreff "Bericht" …</p>
 </article>
-<article class="item">
-<h3><a href="/news/version-0-44/">Mail-Tool 0.44: Ansagen jetzt auch mit NVDA und Sprachausgabe</a></h3>
-<p class="meta"><time datetime="2026-12-01">01.12.2026</time></p>
-<p class="summary">Version 0.44 behebt einen ärgerlichen Fehler: Mit NVDA ohne Controller Client und mit der Windows-Sprachausgabe kamen die eigenen Ansagen von Mail-Tool nicht an – zum …</p>
-</article>
 
 </div>
 <p><a href="/news/">Alle Neuigkeiten</a> · <a href="/news/rss.xml">als RSS-Feed abonnieren</a></p>
@@ -147,6 +145,7 @@
 <p>Laden Sie Mail-Tool herunter, entpacken Sie es in einen eigenen Ordner und starten Sie <code>mailtool.exe</code>. Der Assistent führt Sie in vier Schritten zu Ihrem ersten Postfach – oder übernimmt gleich alles aus Thunderbird.</p>
 <div class="actions">
 <a class="button" href="/download/">Zur Download-Seite</a>
+<a class="button secondary" href="/anleitungen/gmail-app-passwort/">Anleitung: Gmail einrichten</a>
 <a class="button secondary" href="/handbuch/">Im Handbuch stöbern</a>
 </div>
 
@@ -168,7 +167,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.53 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

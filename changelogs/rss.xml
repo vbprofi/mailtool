@@ -6,10 +6,40 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.54</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-54/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-54/</guid>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Neu: eigene Ablage für lokale Ordner – Einzeldateien, SQLite oder mbox in data\Lokale Ordner</li>
+<li>Neu: „Neuer Ordner“ legt Ordner wie in Thunderbird unter „Lokale Ordner“ an</li>
+<li>Neu: „Datenbanken bereinigen“ verdichtet alle Datenbanken und mbox-Dateien</li>
+<li>Konto-Einstellungen übersichtlich auf vier Registerkarten</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Eigene Ablage für lokale Ordner und ihre Unterordner: Einzeldateien, SQLite-Mailbox oder mbox in <code>data\Lokale Ordner</code> (Extras → Einstellungen → Wartung). Bisher lag der Inhalt in der Ablage des Kontos der Nachricht (bei SQLite-Konten in deren <code>mailbox.sqlite3</code>); das bleibt Voreinstellung. Vorhandene Nachrichten ziehen nach Rückfrage um, Verschieben und Kopieren in lokale Ordner und zurück ziehen mit.</li>
+<li><strong>Neu:</strong> „Neuer Ordner“ (Strg+Umschalt+O) legt den Ordner wie in Thunderbird in „Lokale Ordner“ an statt auf der obersten Ebene; neue lokale Ordner und Unterordner erscheinen bei Einzeldateien und mbox sofort in <code>data\Lokale Ordner</code>.</li>
+<li><strong>Neu:</strong> „Datenbanken bereinigen...“ in den Einstellungen (Wartung) statt „Datenbank aufräumen“: prüft und verdichtet alle SQLite-Dateien (Index, Adressbuch, Schlüsselverwaltung, Mailboxen der Konten und lokalen Ordner) samt WAL-Dateien und komprimiert auf Wunsch die mbox-Dateien; mit Übersicht vorher und Bericht danach.</li>
+<li><strong>Neu:</strong> Konto-Einstellungen (F2) in Registerkarten: Allgemein, Posteingang, Postausgang, Abruf und Ablage; Wechsel mit Strg+Tab bzw. Strg+Bild ab/auf, Fokus beim Öffnen auf den Registerkarten. Bei einer fehlenden Angabe zeigt das Programm die passende Karte vor der Meldung.</li>
+<li><strong>Fehler:</strong> Eine von Hand in mailtool.ini eingetragene Ablage der lokalen Ordner mit dem Ordnernamen eines Kontos hatte Umzug und Löschen in den Dateien dieses Kontos arbeiten lassen können. <strong>Behoben:</strong> Ein solcher Name wird verworfen; beim Löschen eines Kontos wird die Ablage der lokalen Ordner nie mitgelöscht.</li>
+<li><strong>Fehler:</strong> Beim Bereinigen der Datenbanken und beim Lesen der Schlüsseldatei key4.db eines Thunderbird-Profils hatte das Programm dem Aufbau der fremden Datei vertraut. <strong>Behoben:</strong> Diese Datenbankzugriffe machen jetzt: Sie laufen wie alle übrigen im geschützten Modus von SQLite.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.53</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-53/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-53/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>Sicherheit: gefährliche Anhänge wie bei Outlook gesperrt, präparierte Einladungen, Betreffs und Server abgefangen</li>
+<li>mailto:-Adressen mit Steuerzeichen werden bereinigt</li>
+<li>Google-Anmeldearten können je Ausgabe abgeschaltet sein</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Neu:</strong> Google-Anmeldearten abschaltbar: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser (läuft im Testmodus von Google nach 7 Tagen ab) oder das App-Passwort abgeschaltet hat, ist die Auswahl in der Einrichtungshilfe ausgegraut und im Feld „Anmeldeverfahren“ nicht vorhanden. Microsoft ist nicht betroffen.</li>
 <li><strong>Fehler:</strong> Präparierte Kalendereinladungen mit riesigen Zahlen (Intervall, Jahr, Dauer) hatten Rechenüberläufe verursacht. <strong>Behoben:</strong> Zahlen werden begrenzt, Serien enden nach dem Jahr 9999.</li>
 <li><strong>Fehler:</strong> Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. <strong>Behoben:</strong> Anführungszeichen, Backslash und Steuerzeichen werden ersetzt.</li>
@@ -25,7 +55,12 @@
 <title>Version 0.52.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-52-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-52-1/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2>Kurz gesagt</h2>
+<ul>
+<li>SQLite aktualisiert</li>
+</ul>
+<h2>Alle Änderungen im Detail</h2>
+<ul>
 <li>Bibliotheken aktualisiert: SQLite 3.54.1 → 3.55.0.</li>
 </ul>
 ]]></description>

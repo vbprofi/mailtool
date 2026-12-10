@@ -98,10 +98,11 @@ a:hover { text-decoration-thickness: .18em; }
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .5rem 2rem;
+    gap: .5rem 1.5rem;
     padding-top: .9rem;
     padding-bottom: .9rem;
 }
+.site-header .wrap { max-width: 72rem; }
 .brand {
     display: grid;
     grid-template-columns: auto auto;
@@ -137,12 +138,12 @@ a:hover { text-decoration-thickness: .18em; }
 }
 .nav a {
     display: block;
-    padding: .35rem .5rem;
+    padding: .35rem .42rem;
     color: var(--header-text);
     text-decoration: none;
     border-radius: 6px;
     font-weight: 600;
-    font-size: .9rem;
+    font-size: .88rem;
 }
 .nav a:visited { color: var(--header-text); }
 .nav a:hover { background: rgba(255,255,255,.12); text-decoration: underline; }
@@ -262,6 +263,16 @@ th { background: var(--code-bg); }
 }
 .cards h3 { margin-top: 0; font-size: 1.1rem; }
 .cards p { margin: 0; }
+
+ blockquote {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--brand);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
 
 .note {
     background: var(--accent-bg);

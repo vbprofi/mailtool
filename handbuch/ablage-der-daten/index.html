@@ -29,6 +29,7 @@
 <li><a href="/features/">Funktionen</a></li>
 <li><a href="/download/">Download</a></li>
 <li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
 <li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
 <li><a href="/news/">Neuigkeiten</a></li>
 <li><a href="/changelogs/">Changelog</a></li>
@@ -178,9 +179,91 @@ den Papierkorb und zurück, Umbenennen und Verschieben von Ordnern verschieben
 auch die Dateien. Ordner, die dabei leer werden und zu keinem Mailordner mehr
 gehören, werden entfernt. Eigene Ordner, die keinem Konto zugeordnet sind
 (z. B. „Ablage privat“), erscheinen im Ordner jedes Kontos, aus dem eine
-Nachricht dorthin verschoben wurde.</p>
+Nachricht dorthin verschoben wurde – es sei denn, die lokalen Ordner haben
+eine eigene Ablage (siehe unten).</p>
 <p><code>mailtool.db</code> enthält den Index (dazu Reihenfolge und Zustand des Baums); die
 Inhalte der Nachrichten liegen im Ordner des Kontos.</p>
+<h2>Ablage der lokalen Ordner (ab 0.54)</h2>
+<p>Lokale Ordner sind Ordner, die keinem Konto gehören (im Baum unter „Lokale
+Ordner“), samt ihren Unterordnern. Bis 0.53 lag der Inhalt einer Nachricht
+dort weiter in der Ablage ihres Kontos – bei einem Konto mit SQLite-Mailbox
+also in dessen <code>mailbox.sqlite3</code>. Ab 0.54 lässt sich das unter <strong>Extras →
+Einstellungen → Wartung → „Ablage der lokalen Ordner“</strong> wählen:</p>
+<table>
+<thead>
+<tr>
+<th>Auswahl</th>
+<th>Inhalt der Nachrichten in lokalen Ordnern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>beim Konto der Nachricht (wie bisher, Voreinstellung)</td>
+<td>in der Ablage des Kontos, aus dem die Nachricht stammt</td>
+</tr>
+<tr>
+<td>Einzeldateien</td>
+<td><code>data\Lokale Ordner\</code> mit einem Unterordner je lokalem Ordner (<code>.eml</code>, <code>.txt</code>, Anlagen); neue Ordner gleich als leere Dateiordner</td>
+</tr>
+<tr>
+<td>SQLite-Mailbox</td>
+<td><code>data\Lokale Ordner\mailbox.sqlite3</code> (eine Datei; die Ordner stehen nur im Index)</td>
+</tr>
+<tr>
+<td>mbox (wie Thunderbird)</td>
+<td><code>data\Lokale Ordner\mbox\</code>, je Ordner eine Datei, Unterordner in <code>&lt;Ordner&gt;.sbd</code>; neue Ordner gleich als leere Datei</td>
+</tr>
+</tbody>
+</table>
+<p>Der Ordner „Lokale Ordner“ selbst ist dabei die Wurzel der Ablage: Sein
+Unterordner „Archiv“ liegt in <code>data\Lokale Ordner\Archiv</code> (bzw.
+<code>mbox\Archiv</code>), nicht in <code>data\Lokale Ordner\Lokale Ordner\Archiv</code>.
+Nachrichten direkt in „Lokale Ordner“ liegen im Unterordner bzw. in der
+mbox-Datei „Lokale Ordner“. Eigene Ordner auf der obersten Ebene (neben
+„Lokale Ordner“) liegen ebenfalls direkt unter <code>data\Lokale Ordner</code>.</p>
+<ul>
+<li>Nach dem Ändern fragt Mail-Tool, ob die vorhandenen Nachrichten jetzt
+    umziehen sollen (mit Anzahl), und zieht sie mit Fortschrittsanzeige um.
+    Ein abgebrochener Umzug wird beim nächsten Start fortgesetzt; bis dahin
+    bleiben die Nachrichten an ihrem bisherigen Ort lesbar.</li>
+<li>Ist eine eigene Ablage gewählt, ziehen Nachrichten beim <strong>Verschieben oder
+    Kopieren</strong> in einen lokalen Ordner gleich dorthin um – und beim
+    Verschieben zurück in einen Ordner eines Kontos wieder in dessen Ablage.
+    Das gilt auch, wenn ein ganzer Ordner zwischen „Lokale Ordner“ und einem
+    Konto verschoben wird.</li>
+<li>Das Konto der Nachricht (Absender beim Antworten, Kontoanzeige) bleibt
+    unverändert. Wird ein Konto gelöscht, verschwinden wie bisher auch seine
+    Nachrichten in lokalen Ordnern; mit „Ja“ (Daten entfernen) auch deren
+    Inhalt in der Ablage der lokalen Ordner.</li>
+<li>Wieder auf „beim Konto der Nachricht“ gestellt, ziehen die Nachrichten in
+    die Ablagen ihrer Konten zurück; der leere Ordner <code>data\Lokale Ordner</code>
+    wird entfernt.</li>
+<li>Der Ordnername ist beim ersten Gebrauch fest (<code>LocalStoreDir</code> in
+    <code>mailtool.ini</code>); heißt schon ein Konto so, nimmt Mail-Tool „Lokale Ordner
+    (2)“.</li>
+<li><strong>? → Statistik...</strong> zeigt die Ablage der lokalen Ordner mit Anzahl und
+    Pfad.</li>
+</ul>
+<h2>Datenbanken bereinigen (ab 0.54)</h2>
+<p><strong>Extras → Einstellungen → Wartung → „Datenbanken bereinigen...“</strong> (Alt+B)
+zeigt zuerst jede Datenbank mit Größe und dem Platz, der sich etwa frei
+machen lässt, und bietet an (jeweils abwählbar):</p>
+<ul>
+<li><strong>Index-Datenbank prüfen und verdichten</strong> (<code>mailtool.db</code>),</li>
+<li><strong>Adressbuch und Schlüsselverwaltung verdichten</strong> (<code>addressbook.db</code>,
+    <code>pgp\pgp.db</code>),</li>
+<li><strong>SQLite-Mailboxen der Konten und lokalen Ordner verdichten</strong> (jede
+    <code>mailbox.sqlite3</code>),</li>
+<li><strong>mbox-Dateien komprimieren</strong> (Platz gelöschter Nachrichten, wie
+    „Ordner komprimieren“).</li>
+</ul>
+<p>Jede Datei wird vorher geprüft; eine Datei mit Fehlern bleibt unverändert und
+wird im Bericht genannt. Danach zeigt ein Bericht je Datei die Größe vorher
+und jetzt und den insgesamt frei gewordenen Platz. Nachrichten und
+Papierkorb bleiben unverändert. Läuft gerade ein Abruf, bittet Mail-Tool, zu
+warten; während des Bereinigens starten keine automatischen Abrufe. Bis 0.53
+hieß die Schaltfläche „Datenbank aufräumen“ und verdichtete nur
+<code>mailtool.db</code>.</p>
 
 <nav class="pager" aria-label="Weitere Einträge">
 <a rel="prev" href="/handbuch/testversion-und-lizenz/">Vorheriges Kapitel: Testversion und Lizenz</a>
@@ -206,7 +289,7 @@ Inhalte der Nachrichten liegen im Ordner des Kontos.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.53 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

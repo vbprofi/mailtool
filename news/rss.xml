@@ -6,6 +6,23 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.54: Lokale Ordner und Datenbanken bereinigen</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-54/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-54/</guid>
+<description><![CDATA[<p>Mail-Tool 0.54 ist erschienen. Das Wichtigste auf einen Blick:</p>
+<ul>
+<li><strong>Neu: eigene Ablage für lokale Ordner.</strong> Nachrichten in „Lokale Ordner“ können jetzt in einer eigenen Ablage liegen – als Einzeldateien, SQLite-Mailbox oder mbox in <code>data\Lokale Ordner</code> (Extras → Einstellungen → Wartung). Vorhandene Nachrichten ziehen nach Rückfrage um. Wer nichts ändert, behält das bisherige Verhalten.</li>
+<li><strong>Neu: Ordner wie in Thunderbird.</strong> „Neuer Ordner“ (Strg+Umschalt+O) legt den Ordner unter „Lokale Ordner“ an, „Neuer Unterordner“ im gewählten Ordner.</li>
+<li><strong>Neu: Datenbanken bereinigen.</strong> Statt „Datenbank aufräumen“ prüft und verdichtet Mail-Tool jetzt alle Datenbanken und auf Wunsch die mbox-Dateien – mit Übersicht vorher und Bericht danach.</li>
+<li><strong>Konto-Einstellungen auf Registerkarten:</strong> Allgemein, Posteingang, Postausgang sowie Abruf und Ablage, Wechsel mit Strg+Tab. Fehlt eine Angabe, springt Mail-Tool zur passenden Karte.</li>
+<li>Zwei Datenbankzugriffe laufen jetzt ebenfalls im geschützten Modus von SQLite.</li>
+</ul>
+<p><strong>Neu auf der Website:</strong> die Rubrik <a href="/anleitungen/">Anleitungen</a>, los geht es mit <a href="/anleitungen/gmail-app-passwort/">Gmail-Konto einrichten mit App-Passwort</a>.</p>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-54/">Version 0.54</a> · <a href="/changelogs/">alle Versionen</a></p>
+]]></description>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.53: Sicherheitsfixes</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-53/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-53/</guid>

@@ -29,6 +29,7 @@
 <li><a href="/features/">Funktionen</a></li>
 <li><a href="/download/" aria-current="page">Download</a></li>
 <li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
 <li><a href="/handbuch/">Handbuch</a></li>
 <li><a href="/news/">Neuigkeiten</a></li>
 <li><a href="/changelogs/">Changelog</a></li>
@@ -45,10 +46,10 @@
 <h1>Mail-Tool herunterladen</h1>
 
 <section class="download-box" aria-labelledby="dl-title">
-<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.53</h2>
+<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.54</h2>
 <p>Ein ZIP-Paket für alle Windows-Rechner – darin die Programme für 64-Bit-, 32-Bit- und ARM-Windows, die Anleitung und die Nutzungsbedingungen.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.53)</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.54)</a>
 </div>
 <p class="small">Der Link führt immer zur neuesten Version auf GitHub. Ältere Versionen und die SHA-256-Prüfsummen finden Sie auf der <a href="https://github.com/vbprofi/mailtool/releases">Release-Seite bei GitHub</a>.</p>
 </section>
@@ -77,7 +78,7 @@
 </ul>
 <p>Wie es nach dem Herunterladen weitergeht, steht Schritt für Schritt unter <a href="/installation/">Installation und erster Start</a>.</p>
 
-<h2>Alle Funktionen von Mail-Tool 0.53</h2>
+<h2>Alle Funktionen von Mail-Tool 0.54</h2>
 
 <h3>Bedienung und Barrierefreiheit</h3>
 <ul>
@@ -100,9 +101,9 @@
 <h3>Konten und Abruf</h3>
 <ul>
 <li>POP3, IMAP (IMAP4rev1 und IMAP4rev2) und SMTP, verschlüsselt mit SSL/TLS oder STARTTLS (TLS ab 1.2)</li>
-<li>Konto-Assistent in vier Schritten mit Vorschlägen für Server und Ports und „Zugangsdaten prüfen“</li>
+<li>Konto-Assistent in vier Schritten mit Vorschlägen für Server und Ports und „Zugangsdaten prüfen“; Konto-Einstellungen übersichtlich auf vier Registerkarten (Allgemein, Posteingang, Postausgang, Abruf und Ablage)</li>
 <li><a href="/handbuch/einrichtungshilfe-fuer-gmail-microsoft-gmx-und-andere/">Einrichtungshilfe</a> für Gmail, Microsoft (Outlook.com, Hotmail, Live), GMX, WEB.DE, Yahoo und iCloud – mit App-Passwort aus der Zwischenablage</li>
-<li><a href="/handbuch/gmail-mit-app-passwort/">Gmail mit App-Passwort</a>: eine Schaltfläche öffnet die Seite von Google, das Passwort übernimmt Mail-Tool selbst</li>
+<li><a href="/anleitungen/gmail-app-passwort/">Gmail mit App-Passwort</a>: eine Schaltfläche öffnet die Seite von Google, das Passwort übernimmt Mail-Tool selbst</li>
 <li><a href="/handbuch/anmeldung-im-browser/">Anmeldung im Browser (OAuth2)</a> für Microsoft und Google, auch für eigene Mailserver</li>
 <li>IMAP-Abgleich in beide Richtungen, IMAP IDLE (neue Mails sofort) für den Posteingang und bis zu vier weitere Ordner, Ordner abonnieren</li>
 <li>POP3 mit „Nachrichten auf dem Server belassen“ und Abgleich von Löschungen</li>
@@ -134,7 +135,7 @@
 
 <h3>Ordnung</h3>
 <ul>
-<li>eigene Ordner und Unterordner, eigene Reihenfolge per Tastatur</li>
+<li>eigene Ordner und Unterordner unter „Lokale Ordner“ wie in Thunderbird, eigene Reihenfolge per Tastatur</li>
 <li>Papierkörbe mit Wiederherstellen und automatischem Leeren nach Tagen</li>
 <li><a href="/handbuch/stern-und-schlagwoerter/">Stern und Schlagwörter</a> wie in Thunderbird, mit IMAP-Abgleich in beide Richtungen</li>
 <li><a href="/handbuch/kalender-und-einladungen/">Kalender</a> mit Wiederholungen und Erinnerungen, Einladungen aus Outlook, Thunderbird, Google, Teams oder Zoom zusagen und absagen, Import und Export als .ics</li>
@@ -151,27 +152,26 @@
 <li>Kennwörter geschützt durch Windows oder ein Hauptpasswort (AES-256)</li>
 <li>Schutz des Datenordners über Windows-Zugriffsrechte, wahlweise Verschlüsselung mit EFS</li>
 <li>HTML-Nachrichten werden bereinigt: keine Skripte, keine nachgeladenen Bilder, keine Zählpixel</li>
+<li>gefährliche Anhänge (Programme, Skripte, Verknüpfungen und ähnliche Dateien) werden wie bei Outlook nie geöffnet, nur gespeichert</li>
 </ul>
 
 <h3>Daten und Umzug</h3>
 <ul>
 <li>portabel: alles im Programmordner, passt auf einen USB-Stick</li>
 <li><a href="/handbuch/instanzpruefung-und-mehrere-mail-tools/">Instanzprüfung</a>: zwei Mail-Tools mit demselben Datenordner sind ausgeschlossen; auf Wunsch laufen mehrere Mail-Tools aus verschiedenen Ordnern parallel</li>
-<li>drei Arten der Ablage: Einzeldateien, SQLite oder mbox wie Thunderbird – jederzeit umstellbar</li>
+<li>drei Arten der Ablage: Einzeldateien, SQLite oder mbox wie Thunderbird – jederzeit umstellbar, auch für die lokalen Ordner</li>
+<li>„Datenbanken bereinigen“: prüft und verdichtet alle Datenbanken und mbox-Dateien und zeigt, wie viel Platz frei wurde</li>
 <li><a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Von Mail-Tool importieren</a>: Konten, Nachrichten, Zugangsdaten, Adressbücher, Schlüssel, Filter, Kalender und mehr aus einer anderen Mail-Tool-Installation übernehmen, z. B. vom USB-Stick oder alten PC</li>
 <li><a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a>: Konten, Ordner, Nachrichten, Kennwörter, OpenPGP-Schlüssel und Adressbücher</li>
 <li>automatische <a href="/handbuch/programm-updates/">Programm-Updates</a> mit Prüfsumme und Sicherung der alten Version</li>
 </ul>
 
-<h2>Neu in Version 0.53</h2>
+<h2>Neu in Version 0.54</h2>
 <ul>
-<li><strong>Neu:</strong> Google-Anmeldearten abschaltbar: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser (läuft im Testmodus von Google nach 7 Tagen ab) oder das App-Passwort abgeschaltet hat, ist die Auswahl in der Einrichtungshilfe ausgegraut und im Feld „Anmeldeverfahren“ nicht vorhanden. Microsoft ist nicht betroffen.</li>
-<li><strong>Fehler:</strong> Präparierte Kalendereinladungen mit riesigen Zahlen (Intervall, Jahr, Dauer) hatten Rechenüberläufe verursacht. <strong>Behoben:</strong> Zahlen werden begrenzt, Serien enden nach dem Jahr 9999.</li>
-<li><strong>Fehler:</strong> Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. <strong>Behoben:</strong> Anführungszeichen, Backslash und Steuerzeichen werden ersetzt.</li>
-<li><strong>Fehler:</strong> Anhänge wie .py, .theme, .search-ms, .svg, .mht oder .rdp hatten sich direkt öffnen lassen. <strong>Behoben:</strong> Diese Endungen sind wie bei Outlook gesperrt (Speichern geht weiterhin).</li>
-<li><strong>Fehler:</strong> Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. <strong>Behoben:</strong> Eine Antwort darf höchstens 1 GB groß sein (32-Bit-Programm 384 MB).</li>
-<li><strong>Fehler:</strong> Eine <code>mailto:</code>-Adresse mit Steuerzeichen (z. B. %00 oder %0D%0A) hatte diese in Betreff und Adressen übernommen und die Übergabe an ein laufendes Mail-Tool scheitern lassen. <strong>Behoben:</strong> Kommandozeile und <code>mailto:</code> machen jetzt: Steuerzeichen werden in einzeiligen Feldern zu Leerzeichen.</li>
-<li><strong>Neu:</strong> Gerätepfade (<code>\\.\…</code>, <code>\\?\…</code>) werden auf der Kommandozeile und bei der Übergabe an ein laufendes Mail-Tool abgelehnt.</li>
+<li>Neu: eigene Ablage für lokale Ordner – Einzeldateien, SQLite oder mbox in data\Lokale Ordner</li>
+<li>Neu: „Neuer Ordner“ legt Ordner wie in Thunderbird unter „Lokale Ordner“ an</li>
+<li>Neu: „Datenbanken bereinigen“ verdichtet alle Datenbanken und mbox-Dateien</li>
+<li>Konto-Einstellungen übersichtlich auf vier Registerkarten</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Versionen im Changelog</a></p>
@@ -194,7 +194,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.53 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
