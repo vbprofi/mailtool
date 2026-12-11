@@ -46,6 +46,12 @@
 <article class="post">
 <p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
 <h1>Ablage der Daten</h1>
+<nav class="chapter-toc" aria-labelledby="kapitel-inhalt"><h2 id="kapitel-inhalt">Inhalt dieses Kapitels</h2><ul>
+<li><a href="#ablage-der-lokalen-ordner-ab-054">Ablage der lokalen Ordner (ab 0.54)</a></li>
+<li><a href="#datenbanken-bereinigen-ab-054">Datenbanken bereinigen (ab 0.54)</a></li>
+<li><a href="#datensicherung-ab-060">Datensicherung (ab 0.60)</a></li>
+<li><a href="#geloschte-inhalte-uberschreiben-ab-060">Gelöschte Inhalte überschreiben (ab 0.60)</a></li>
+</ul></nav>
 <p>Alles liegt neben der Anwendung – das Programm ist portabel (USB-Stick):</p>
 <pre><code>mailtool.exe                  Programm für 64-Bit-Windows (x64)
 mailtool_x86.exe              für 32-Bit-Windows
@@ -183,7 +189,7 @@ Nachricht dorthin verschoben wurde – es sei denn, die lokalen Ordner haben
 eine eigene Ablage (siehe unten).</p>
 <p><code>mailtool.db</code> enthält den Index (dazu Reihenfolge und Zustand des Baums); die
 Inhalte der Nachrichten liegen im Ordner des Kontos.</p>
-<h2>Ablage der lokalen Ordner (ab 0.54)</h2>
+<h2 id="ablage-der-lokalen-ordner-ab-054">Ablage der lokalen Ordner (ab 0.54)</h2>
 <p>Lokale Ordner sind Ordner, die keinem Konto gehören (im Baum unter „Lokale
 Ordner“), samt ihren Unterordnern. Bis 0.53 lag der Inhalt einer Nachricht
 dort weiter in der Ablage ihres Kontos – bei einem Konto mit SQLite-Mailbox
@@ -244,7 +250,7 @@ mbox-Datei „Lokale Ordner“. Eigene Ordner auf der obersten Ebene (neben
 <li><strong>? → Statistik...</strong> zeigt die Ablage der lokalen Ordner mit Anzahl und
     Pfad.</li>
 </ul>
-<h2>Datenbanken bereinigen (ab 0.54)</h2>
+<h2 id="datenbanken-bereinigen-ab-054">Datenbanken bereinigen (ab 0.54)</h2>
 <p><strong>Extras → Einstellungen → Wartung → „Datenbanken bereinigen...“</strong> (Alt+B)
 zeigt zuerst jede Datenbank mit Größe und dem Platz, der sich etwa frei
 machen lässt, und bietet an (jeweils abwählbar):</p>
@@ -264,6 +270,31 @@ Papierkorb bleiben unverändert. Läuft gerade ein Abruf, bittet Mail-Tool, zu
 warten; während des Bereinigens starten keine automatischen Abrufe. Bis 0.53
 hieß die Schaltfläche „Datenbank aufräumen“ und verdichtete nur
 <code>mailtool.db</code>.</p>
+<h2 id="datensicherung-ab-060">Datensicherung (ab 0.60)</h2>
+<p><strong>Extras → Datensicherung...</strong> (auch auf der Seite Wartung der
+Einstellungen) fragt nach einem Ordner, z. B. auf einem USB-Stick, und legt
+darin den Ordner <code>Mail-Tool-Sicherung-&lt;Datum&gt;-&lt;Uhrzeit&gt;</code> an. Er hat
+denselben Aufbau wie ein Mail-Tool-Ordner: <code>mailtool.ini</code> und <code>data</code> mit
+allen Konten, Nachrichten, lokalen Ordnern, Adressbuch und Schlüsseln. Die
+Datenbanken werden als stimmige Momentaufnahme gesichert, auch während
+Mail-Tool sie benutzt; währenddessen starten keine Abrufe. Eine Datei
+<code>LIESMICH-Sicherung.txt</code> beschreibt das Zurückholen:</p>
+<ul>
+<li><strong>Datei → Von Mail-Tool importieren</strong> und den Sicherungsordner wählen
+    (übernimmt Konten, Ordner und Nachrichten, Vorhandenes bleibt), oder</li>
+<li>Mail-Tool beenden, den Inhalt in einen leeren Ordner kopieren und
+    <code>mailtool.exe</code> dazulegen.</li>
+</ul>
+<p>Kennwörter sind mit dem Windows-Benutzer verschlüsselt und lassen sich nur
+unter demselben Windows-Benutzer verwenden.</p>
+<h2 id="geloschte-inhalte-uberschreiben-ab-060">Gelöschte Inhalte überschreiben (ab 0.60)</h2>
+<p>Seite <strong>Wartung</strong> der Einstellungen: „Gelöschte Inhalte in den Datenbanken
+überschreiben“ (voreingestellt an, wie bisher). Aus: SQLite überschreibt
+gelöschte Nachrichten nur, wenn es nichts kostet – Löschen und Verschieben
+vieler Nachrichten in SQLite-Mailboxen werden deutlich schneller, Reste
+gelöschter Nachrichten können aber in der Datei bleiben, bis sie unter
+„Datenbanken bereinigen“ verdichtet wird. Gilt sofort für <code>mailtool.db</code>,
+für Mailboxen ab dem nächsten Öffnen.</p>
 
 <nav class="pager" aria-label="Weitere Einträge">
 <a rel="prev" href="/handbuch/testversion-und-lizenz/">Vorheriges Kapitel: Testversion und Lizenz</a>
@@ -289,7 +320,7 @@ hieß die Schaltfläche „Datenbank aufräumen“ und verdichtete nur
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

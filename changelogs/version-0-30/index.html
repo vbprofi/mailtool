@@ -46,13 +46,13 @@
 <article class="post">
 <p class="crumbs"><a href="/changelogs/">Changelog</a></p>
 <h1>Version 0.30</h1>
-<h2>Kurz gesagt</h2>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Sicherheitsprüfung des ganzen Programms; Fehler bei PGP- und S/MIME-Unterschriften behoben</li>
 <li>Zurückgezogene Serverzertifikate werden erkannt</li>
 <li>Neu: eigene Klänge für neue Nachrichten, Papierkorb und Tippfehler</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> PGP-Unterschriften konnten unter Umständen als gültig angezeigt werden, obwohl sie es nicht waren: Text in den Meldungen von GnuPG (z. B. ein manipulierter Dateiname oder Name im Schlüssel) wurde wie eine Statusmeldung gelesen. <strong>Behoben:</strong> Mail-Tool liest Statusmeldungen nur noch aus dem eigenen Kanal von GnuPG; die übrigen Meldungen landen getrennt davon im Fehlertext.</li>
 <li><strong>Fehler:</strong> Bei Nachrichten mit mehreren PGP-Unterschriften hatte eine gültige Unterschrift ausgereicht, damit die ganze Nachricht als gültig unterschrieben galt. <strong>Behoben:</strong> Jede Unterschrift wird einzeln geprüft. Gültig ist die Nachricht nur, wenn alle gültig sind; sonst nennt die Anzeige die erste fehlerhafte.</li>

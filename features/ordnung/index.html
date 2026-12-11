@@ -46,26 +46,34 @@
 <article class="post">
 <p class="crumbs"><a href="/features/">Funktionen</a></p>
 <h1>Ordnung im Postfach</h1>
-<h2>Unterhaltungen</h2>
+<h2 id="unterhaltungen">Unterhaltungen</h2>
 <p><strong>Ansicht → Nach Unterhaltungen gruppieren</strong> fasst wie Thunderbird zusammen, was aufeinander antwortet. Jede Unterhaltung ist zunächst eine Zeile; <kbd>Pfeil rechts</kbd> erweitert sie, <kbd>Pfeil links</kbd> springt zur Nachricht, auf die geantwortet wurde. Der Screenreader nennt Anzahl, ungelesene Nachrichten und Ebene.</p>
-<h2>Stern und Schlagwörter</h2>
+<h2 id="stern-und-schlagworter">Stern und Schlagwörter</h2>
 <p><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>F</kbd> setzt einen Stern, <kbd>Strg</kbd>+<kbd>1</kbd> bis <kbd>Strg</kbd>+<kbd>5</kbd> die Schlagwörter Wichtig, Arbeit, Persönlich, To-Do und Später – wie in Thunderbird und bei IMAP-Konten mit dem Server abgeglichen, also auch auf dem Handy sichtbar.</p>
-<h2>Rückgängig, Ausschneiden, Einfügen</h2>
+<h2 id="ruckgangig-ausschneiden-einfugen">Rückgängig, Ausschneiden, Einfügen</h2>
 <p>Das Menü <strong>Bearbeiten</strong> macht Löschen, Verschieben, Markieren und mehr mit <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig – bei IMAP auch auf dem Server. Nachrichten verschieben Sie wie Dateien: <kbd>Strg</kbd>+<kbd>X</kbd>, Zielordner wählen, <kbd>Strg</kbd>+<kbd>V</kbd>.</p>
-<h2>Filter und Junk</h2>
+<h2 id="filter-und-junk">Filter und Junk</h2>
 <ul>
 <li><strong>Nachrichtenfilter</strong> mit Bedingungen (Betreff, Absender, Text, beliebige Kopfzeilen, Datum, Größe, Anhänge, Adressbuch …) und Aktionen (verschieben, kopieren, markieren, Stern, Schlagwort, weiterleiten, mit Textbaustein antworten, löschen).</li>
 <li><strong>Lernender Junk-Filter:</strong> Markieren Sie Werbung mit <kbd>Strg</kbd>+<kbd>J</kbd>, und Mail-Tool lernt mit. Absender aus Ihrem Adressbuch landen auf Wunsch nie im Junk.</li>
 </ul>
-<h2>Sortieren, wie Sie es brauchen</h2>
+<h2 id="sortieren-wie-sie-es-brauchen">Sortieren, wie Sie es brauchen</h2>
 <p><strong>Ansicht → Sortieren nach</strong> stellt die Sortierung direkt im Menü ein – als Optionsfelder, bei denen der Screenreader „aktiviert“ ansagt. Neben Datum, Betreff, Von, An, Konto und Anhang gibt es <strong>Datum (abgeholt / Eingang)</strong>: So stehen auch Nachrichten oben, die mit einem älteren Datum verspätet eintreffen. <strong>Gelesen/ungelesen</strong> stellt alle ungelesenen nach vorn. Die Richtung (auf- oder absteigend) bleibt erhalten, wenn Sie die Sortierung wechseln.</p>
 <p>Steht ein Absender in Ihrem Adressbuch, zeigt die Liste seinen Namen statt der nackten Mailadresse.</p>
-<h2>Ordner, Spalten, Suche</h2>
+<h2 id="ordner-spalten-suche">Ordner, Spalten, Suche</h2>
 <ul>
 <li><strong>Neuer Ordner</strong> (<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>O</kbd>) landet wie in Thunderbird unter „Lokale Ordner“; <strong>Neuer Unterordner</strong> legt ihn im gewählten Ordner an.</li>
 <li>Eigene Ordner und Unterordner, eigene Reihenfolge mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Pfeil hoch/runter</kbd>.</li>
 <li>Spalten der Nachrichtenliste ein- und ausblenden, umsortieren und nach jeder Spalte sortieren.</li>
 <li>Suche (<kbd>Strg</kbd>+<kbd>F</kbd>) in Betreff, Absender, Empfänger und Text – Papierkörbe nur, wenn Sie es wollen.</li>
+</ul>
+<h2 id="suchen-wie-ein-profi">Suchen wie ein Profi</h2>
+<p>Ab Version 0.60 versteht die Suche <strong>Angaben im Suchbegriff</strong>: <code>von:anna</code>, <code>an:bernd</code>, <code>betreff:rechnung</code>, <code>hat:anhang</code>, <code>ist:ungelesen</code>, <code>ist:markiert</code>, <code>nach:1.12.2026</code> oder <code>vor:31.12.2026</code> – auch auf Englisch (<code>from:</code>, <code>has:attachment</code> …). Mehrere Angaben lassen sich verbinden, etwa <code>von:anna hat:anhang ist:ungelesen rechnung</code>.</p>
+<ul>
+<li>Die Suche läuft im Hintergrund mit Fortschritt und „Abbrechen“.</li>
+<li>Ein <strong>Suchindex</strong> erfasst den Text aller Nachrichten nach und nach. Damit findet „Auch im Text suchen“ auch in großen Postfächern in Sekunden.</li>
+<li><strong>Gespeicherte Suchen:</strong> Häufige Suchen mit „Suche merken“ ablegen und später per Eingabetaste wieder ausführen.</li>
+<li><strong>„Alle Konten“</strong> zeigt alle Nachrichten aller Konten in einer Liste, „Lokale Ordner“ alle Nachrichten seiner Unterordner.</li>
 <li>Papierkörbe leeren sich auf Wunsch automatisch nach einer Anzahl von Tagen.</li>
 </ul>
 <p>Mehr dazu: <a href="/handbuch/bearbeiten-und-suchen/">Bearbeiten und Suchen</a> · <a href="/handbuch/stern-und-schlagwoerter/">Stern und Schlagwörter</a> · <a href="/handbuch/nach-unterhaltungen-gruppieren/">Nach Unterhaltungen gruppieren</a> · <a href="/handbuch/nachrichtenfilter-und-junk-filter/">Filter und Junk-Filter</a> · <a href="/handbuch/ordner-und-papierkorb/">Ordner und Papierkorb</a></p>
@@ -94,7 +102,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

@@ -48,7 +48,7 @@
 <h1>Mail-Tool über die Kommandozeile</h1>
 <p>Ab Mail-Tool 0.52 kann man über die Kommandozeile ein <strong>Senden-Fenster mit allen Inhalten</strong> öffnen: Empfänger, Betreff, Text und Anhänge sind dann schon eingetragen. Das hilft zum Beispiel bei Batch-Dateien, Skripten, Verknüpfungen auf dem Desktop oder wenn ein anderes Programm eine Mail vorbereiten soll.</p>
 <p><code>mailtool.exe test.eml</code> zeigt eine Nachrichten-Datei weiterhin im Viewer, auch wenn Mail-Tool schon läuft. Mehrere Dateien gehen ebenfalls.</p>
-<h2>Angaben für das Senden-Fenster</h2>
+<h2 id="angaben-fur-das-senden-fenster">Angaben für das Senden-Fenster</h2>
 <table>
 <thead>
 <tr>
@@ -110,7 +110,7 @@
 </tr>
 </tbody>
 </table>
-<h2>Beispiele</h2>
+<h2 id="beispiele">Beispiele</h2>
 <p>Eine kurze Mail mit Anhang:</p>
 <pre><code>mailtool.exe --an anna@example.org --betreff &quot;Bericht&quot; --text &quot;Hallo Anna,&quot; --anhang &quot;C:\Berichte\März.pdf&quot;
 </code></pre>
@@ -133,7 +133,7 @@
   --text &quot;Hallo Anna,&quot; --text &quot;&quot; --text &quot;hier der Bericht dieser Woche.&quot; ^
   --anhang &quot;%USERPROFILE%\Documents\Wochenbericht.pdf&quot;
 </code></pre>
-<h2>Was zusätzlich dazukommt</h2>
+<h2 id="was-zusatzlich-dazukommt">Was zusätzlich dazukommt</h2>
 <ul>
 <li><strong>Andere Schreibweisen:</strong> Statt <code>--</code> gehen auch <code>-</code> oder <code>/</code>, und der Wert darf nach <code>=</code> oder <code>:</code> stehen, z. B. <code>/betreff:Hallo</code> oder <code>--an=anna@example.org</code>. Die englischen Namen (<code>--to</code>, <code>--subject</code>, <code>--attach</code> usw.) funktionieren ebenfalls.</li>
 <li><strong>Werte mit Leerzeichen</strong> gehören in Anführungszeichen, z. B. <code>--betreff "Bericht März"</code>.</li>
@@ -172,7 +172,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

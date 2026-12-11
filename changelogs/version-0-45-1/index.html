@@ -46,12 +46,12 @@
 <article class="post">
 <p class="crumbs"><a href="/changelogs/">Changelog</a></p>
 <h1>Version 0.45.1</h1>
-<h2>Kurz gesagt</h2>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Updates zuverlässiger: Mail-Tool startet nach dem Update immer neu</li>
 <li>Während eines Updates startet kein zweites Mail-Tool mehr dazwischen</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Wurde während eines Updates ein anderes Mail-Tool gestartet (z. B. aus einem zweiten Ordner), hatte die Instanzprüfung den Neustart des aktualisierten Mail-Tools verhindern können; es blieb dann beendet. <strong>Behoben:</strong> Der Neustart durch den Updater gilt als Fortsetzung des bisherigen Mail-Tools und wird von der Instanzprüfung nie blockiert; ist der Datenordner gerade noch belegt, wartet Mail-Tool bis zu 15 Sekunden.</li>
 <li><strong>Fehler:</strong> Ein Doppelklick auf Mail-Tool während eines Updates hatte ein Programm starten können, während der Updater dessen Dateien ersetzte. <strong>Behoben:</strong> Solange der Updater arbeitet, startet Mail-Tool aus diesem Ordner nicht und meldet „Mail-Tool wird gerade aktualisiert“.</li>

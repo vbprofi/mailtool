@@ -46,13 +46,18 @@
 <article class="post">
 <p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
 <h1>S/MIME (Zertifikate, ab 0.24)</h1>
+<nav class="chapter-toc" aria-labelledby="kapitel-inhalt"><h2 id="kapitel-inhalt">Inhalt dieses Kapitels</h2><ul>
+<li><a href="#zertifikate-verwalten">Zertifikate verwalten</a></li>
+<li><a href="#verschlusseln-und-unterschreiben">Verschlüsseln und unterschreiben</a></li>
+<li><a href="#entschlusseln-und-prufen">Entschlüsseln und prüfen</a></li>
+</ul></nav>
 <p>S/MIME ist das zweite verbreitete Verfahren für verschlüsselte und
 unterschriebene E-Mails, vor allem in Firmen und Behörden. Statt Schlüsseln
 wie bei OpenPGP gibt es <strong>Zertifikate</strong>, ausgestellt von einer
 Zertifizierungsstelle. Mail-Tool nutzt dafür die Kryptografie und die
 Zertifikatspeicher von Windows (wie Outlook); ein Zusatzprogramm ist nicht
 nötig.</p>
-<h2>Zertifikate verwalten</h2>
+<h2 id="zertifikate-verwalten">Zertifikate verwalten</h2>
 <p><strong>Extras → S/MIME-Zertifikate verwalten</strong> zeigt eigene Zertifikate (mit
 privatem Schlüssel) und die anderer Personen mit Adresse, Art, Name,
 Gültigkeit und Aussteller.</p>
@@ -72,7 +77,7 @@ Gültigkeit und Aussteller.</p>
 <li>Ihr Zertifikat liegt im Zertifikatspeicher von Windows, nicht im
     Programmordner. Bewahren Sie die .p12-Datei als Sicherung auf.</li>
 </ul>
-<h2>Verschlüsseln und unterschreiben</h2>
+<h2 id="verschlusseln-und-unterschreiben">Verschlüsseln und unterschreiben</h2>
 <p>Im Schreibfenster unter <strong>Sicherheitsmethode</strong> (Alt+M) <strong>S/MIME</strong> wählen und
 <strong>Verschlüsseln</strong> und/oder <strong>Unterschreiben</strong> ankreuzen. Mail-Tool merkt
 sich die zuletzt genutzte Methode; Antworten auf S/MIME-Nachrichten nutzen
@@ -89,7 +94,7 @@ und unterschrieben.</p>
 <li>Entwürfe einer verschlüsselten Nachricht werden an das eigene Zertifikat
     verschlüsselt gespeichert.</li>
 </ul>
-<h2>Entschlüsseln und prüfen</h2>
+<h2 id="entschlusseln-und-prufen">Entschlüsseln und prüfen</h2>
 <p>Beim Öffnen entschlüsselt der Viewer S/MIME-Nachrichten nur im Speicher und
 prüft die Unterschrift. Die Zeile <strong>S/MIME:</strong> in den Kopfdaten nennt das
 Ergebnis: gültig mit Name und Aussteller, ungültig (Nachricht verändert),
@@ -122,7 +127,7 @@ Entschlüsseln, bietet Mail-Tool den Import an.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

@@ -6,6 +6,37 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.60: schneller, sicherer, besser suchen</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-60/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-60/</guid>
+<description><![CDATA[<p>Mail-Tool 0.60 ist erschienen – die bisher größte Version. Das Wichtigste auf einen Blick:</p>
+<h2 id="schneller">Schneller</h2>
+<ul>
+<li>Abruf, Nachrichtenliste und Sortieren sind auch bei großen Postfächern deutlich schneller; die Liste stockt beim Abruf nicht mehr.</li>
+<li>Zwei Abruf-Threads holen mehrere Konten gleichzeitig ab, der Versand wartet nicht mehr auf laufende Abrufe.</li>
+<li>IMAP IDLE ruft nicht mehr bei jedem Lesen oder Markieren alles neu ab; auf USB-Sticks schreibt die mbox-Ablage gebündelt.</li>
+</ul>
+<h2 id="sicherer">Sicherer</h2>
+<ul>
+<li><strong>Neu: Absenderprüfung</strong> im Viewer – „vom Anbieter bestätigt“ oder eine Warnung bei gefälschten Absendern und täuschend ähnlichen Domains. Mehr unter <a href="/features/absender-pruefen/">Gefälschte Absender erkennen</a>.</li>
+<li><strong>Neu: Newsletter abbestellen</strong> mit Rückfrage.</li>
+<li>Der Postausgang übersteht einen Absturz: wartende Nachrichten landen beim nächsten Start in den Entwürfen.</li>
+</ul>
+<h2 id="besser-suchen-und-ordnen">Besser suchen und ordnen</h2>
+<ul>
+<li><strong>Neu:</strong> Suche mit Angaben wie <code>von:anna</code>, <code>hat:anhang</code> oder <code>ist:ungelesen</code>, im Hintergrund mit Suchindex und gespeicherten Suchen.</li>
+<li><strong>Neu:</strong> „Alle Konten“ zeigt alle Nachrichten aller Konten.</li>
+<li>Filter auch für neue Nachrichten in anderen Ordnern, weiterleiten auch im Text.</li>
+</ul>
+<h2 id="daten-sichern">Daten sichern</h2>
+<ul>
+<li><strong>Neu: Datensicherung</strong> über Extras → Datensicherung, auch während Mail-Tool läuft. Schritt für Schritt: <a href="/anleitungen/datensicherung/">Daten sichern und zurückholen</a>.</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-60/">Version 0.60</a> · <a href="/changelogs/">alle Versionen</a></p>
+]]></description>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.54: Lokale Ordner und Datenbanken bereinigen</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-54/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-54/</guid>
@@ -27,7 +58,7 @@
 <link>https://mailtool-7gg.pages.dev/news/version-0-53/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-53/</guid>
 <description><![CDATA[<p>Seit 0.52 sind zwei Versionen erschienen. Das Wichtigste auf einen Blick:</p>
-<h2>0.53</h2>
+<h2 id="053">0.53</h2>
 <ul>
 <li><strong>Neu</strong> Google-Anmeldearten: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser oder das App-Passwort abgeschaltet hat, ist die Auswahl ausgegraut.</li>
 <li><strong>Bug</strong> Präparierte Kalendereinladungen hatten Rechenüberläufe verursacht. Fix Einladungen lesen macht jetzt: Zahlen werden begrenzt.</li>
@@ -36,7 +67,7 @@
 <li><strong>Bug</strong> Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. Fix IMAP-Abruf macht jetzt: Antworten sind begrenzt.</li>
 <li><strong>Bug</strong> mailto:-Adressen mit Steuerzeichen hatten diese in Betreff und Adressen übernommen. Fix Kommandozeile und mailto: machen jetzt: Steuerzeichen werden zu Leerzeichen.</li>
 </ul>
-<h2>0.52.1</h2>
+<h2 id="0521">0.52.1</h2>
 <ul>
 <li><strong>Bibliotheken aktualisiert</strong>: SQLite 3.54.1 → 3.55.0.</li>
 </ul>
@@ -49,27 +80,27 @@
 <link>https://mailtool-7gg.pages.dev/news/version-0-52/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-52/</guid>
 <description><![CDATA[<p>Seit 0.46 sind sechs Versionen erschienen. Das Wichtigste auf einen Blick:</p>
-<h2>0.52</h2>
+<h2 id="052">0.52</h2>
 <ul>
 <li><strong>Neu:</strong> Senden-Fenster über die Kommandozeile öffnen, z. B. <code>mailtool.exe --an anna@example.org --betreff "Bericht" --anhang "C:\Berichte\März.pdf"</code>. Auch <code>mailto:</code>-Adressen öffnen ein Senden-Fenster. Mail-Tool sendet nichts von selbst. Alle Angaben und Beispiele: <a href="/features/kommandozeile/">Mail-Tool über die Kommandozeile</a>.</li>
 </ul>
-<h2>0.51</h2>
+<h2 id="051">0.51</h2>
 <ul>
 <li>Microsoft (Outlook.com, Hotmail): Anmeldung im Browser und Abruf deutlich zuverlässiger; Postausgang über Port 587 wird angeboten.</li>
 <li><strong>Neu:</strong> Zeitlimit für Server und eigenes Abrufintervall je Konto.</li>
 </ul>
-<h2>0.49 und 0.50</h2>
+<h2 id="049-und-050">0.49 und 0.50</h2>
 <ul>
 <li>Die Sortierrichtung bleibt beim Wechsel der Sortierung erhalten.</li>
 <li>Eine reduzierte Unterhaltung öffnet mit Eingabe alle ihre Nachrichten.</li>
 <li>Nach einem Update haben Erfolgsmeldung und Mail-Tool zuverlässig den Fokus.</li>
 </ul>
-<h2>0.48</h2>
+<h2 id="048">0.48</h2>
 <ul>
 <li><strong>Neu:</strong> Von Mail-Tool importieren – alles aus einer anderen Mail-Tool-Installation übernehmen.</li>
 <li><strong>Neu:</strong> Namen aus dem Adressbuch in den Spalten Von und An.</li>
 </ul>
-<h2>0.47</h2>
+<h2 id="047">0.47</h2>
 <ul>
 <li><strong>Neu:</strong> Ansicht → Sortieren nach, auch nach Eingang und gelesen/ungelesen.</li>
 <li><strong>Neu:</strong> Zeilenumbruch und Schreibmaschinen-Glocke beim Schreiben; Mail-Tool steht dauerhaft im Lautstärkemixer.</li>
@@ -83,7 +114,7 @@
 <link>https://mailtool-7gg.pages.dev/news/version-0-44/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-44/</guid>
 <description><![CDATA[<p>Version 0.44 behebt einen ärgerlichen Fehler: Mit NVDA ohne Controller Client und mit der Windows-Sprachausgabe kamen die eigenen Ansagen von Mail-Tool nicht an – zum Beispiel keine Rechtschreibfehler beim Schreiben, nur der Klang. Jetzt kommen die Ansagen über ein eigenes Element, das beide Screenreader annehmen. Unter <strong>Extras → Ansagen → Einstellungen</strong> sehen Sie außerdem, welcher Screenreader erkannt wurde und ob NVDA direkt angesprochen wird.</p>
-<h2>Was seit 0.29 dazugekommen ist</h2>
+<h2 id="was-seit-029-dazugekommen-ist">Was seit 0.29 dazugekommen ist</h2>
 <p>Wer länger nicht reingeschaut hat – die wichtigsten Neuerungen der letzten Versionen:</p>
 <ul>
 <li><strong>0.40 – Ansage-Manager:</strong> Mail-Tool sagt über 40 Ereignisse selbst an, mit Verlauf, Wiederholen und Ansage der markierten Nachricht. Dazu: Senden verzögern mit „Senden rückgängig“, später senden, Postausgang, Anlagen-Erinnerung, Textbausteine, Zitate überspringen, Stern und Schlagwörter.</li>
@@ -101,17 +132,17 @@
 <link>https://mailtool-7gg.pages.dev/news/version-0-46/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-46/</guid>
 <description><![CDATA[<p>Seit 0.44 sind drei Versionen erschienen. Das Wichtigste auf einen Blick:</p>
-<h2>0.46</h2>
+<h2 id="046">0.46</h2>
 <ul>
 <li><strong>Neu:</strong> „Als neue Mail bearbeiten“ – eine Nachricht samt Empfängern, Text und Anhängen als Vorlage für eine neue nehmen.</li>
 <li><strong>Neu:</strong> Nach dem Senden einer Antwort schließt der Viewer der beantworteten Nachricht von selbst (abschaltbar unter Extras → Einstellungen → Schreiben).</li>
 <li>Klänge und Ansagen aufgeräumt.</li>
 </ul>
-<h2>0.45.1</h2>
+<h2 id="0451">0.45.1</h2>
 <ul>
 <li>Updates zuverlässiger: Mail-Tool startet danach immer neu, und während des Updates startet kein zweites dazwischen.</li>
 </ul>
-<h2>0.45</h2>
+<h2 id="045">0.45</h2>
 <ul>
 <li><strong>Neu:</strong> Instanzprüfung – zwei Mail-Tools mit demselben Datenordner sind ausgeschlossen. Ihre Daten sind damit vor gegenseitigem Überschreiben geschützt.</li>
 <li><strong>Neu:</strong> Menü <strong>? → Homepage</strong> öffnet diese Website.</li>

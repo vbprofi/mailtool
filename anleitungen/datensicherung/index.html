@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daten sichern und zurückholen – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="datensicherung">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/" aria-current="page">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/anleitungen/">Anleitungen</a></p>
+<h1>Daten sichern und zurückholen</h1>
+<p>Ab Mail-Tool 0.60 sichern Sie alle Konten, Nachrichten, lokalen Ordner, das Adressbuch und Ihre Schlüssel mit einem Befehl – auch während Mail-Tool läuft. Diese Anleitung zeigt, wie Sie eine Sicherung anlegen und wie Sie sie im Notfall zurückholen.</p>
+<h2 id="wann-sichern">Wann sichern?</h2>
+<ul>
+<li>regelmäßig, zum Beispiel einmal in der Woche,</li>
+<li><strong>vor</strong> einem Umzug auf einen neuen PC,</li>
+<li><strong>vor</strong> größeren Aufräumaktionen, etwa dem Löschen vieler Nachrichten auf dem Server.</li>
+</ul>
+<p>Am besten liegt die Sicherung nicht auf derselben Festplatte wie Mail-Tool, sondern zum Beispiel auf einem USB-Stick oder einer externen Festplatte.</p>
+<h2 id="sicherung-anlegen">Sicherung anlegen</h2>
+<ol>
+<li>Wählen Sie in Mail-Tool <strong>Extras → Datensicherung…</strong>. Denselben Befehl finden Sie auch unter <strong>Extras → Einstellungen</strong>, Registerkarte <strong>Wartung</strong>.</li>
+<li>Wählen Sie den Ordner, in den die Sicherung soll, zum Beispiel Ihren USB-Stick.</li>
+<li>Mail-Tool legt darin einen Ordner <code>Mail-Tool-Sicherung-&lt;Datum&gt;-&lt;Uhrzeit&gt;</code> an. Solange die Sicherung läuft, startet Mail-Tool keine Abrufe.</li>
+</ol>
+<p>Der Sicherungsordner ist aufgebaut wie ein Mail-Tool-Ordner: Darin liegen <code>mailtool.ini</code> und der Ordner <code>data</code> mit allen Konten, Nachrichten, lokalen Ordnern, Adressbuch und Schlüsseln. Die Datenbanken werden als stimmige Momentaufnahme gesichert, auch wenn Mail-Tool sie gerade benutzt. Eine Datei <code>LIESMICH-Sicherung.txt</code> im Sicherungsordner beschreibt das Zurückholen noch einmal.</p>
+<p>Nicht in der Sicherung ist der Suchindex (<code>data\search.db</code>). Das ist Absicht: Mail-Tool baut ihn nach dem Zurückholen im Hintergrund selbst neu auf.</p>
+<h2 id="zuruckholen-weg-1-in-ein-laufendes-mail-tool-ubernehmen">Zurückholen – Weg 1: in ein laufendes Mail-Tool übernehmen</h2>
+<p>Dieser Weg ist richtig, wenn Mail-Tool schon läuft und Sie Konten, Ordner und Nachrichten aus der Sicherung dazuholen wollen. Vorhandenes bleibt dabei erhalten.</p>
+<ol>
+<li>Wählen Sie <strong>Datei → Von Mail-Tool importieren…</strong>.</li>
+<li>Geben Sie als Datenordner den Sicherungsordner an (oder wählen Sie ihn mit „Durchsuchen…“). Mail-Tool prüft ihn und zeigt, was es gefunden hat.</li>
+<li>Wählen Sie in der Liste mit der Leertaste aus, was übernommen werden soll, und dann <strong>Übernehmen</strong>.</li>
+</ol>
+<p>Was dabei im Einzelnen passiert, steht im Handbuch unter <a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Übernahme aus einer anderen Mail-Tool-Instanz</a>.</p>
+<h2 id="zuruckholen-weg-2-alles-wiederherstellen">Zurückholen – Weg 2: alles wiederherstellen</h2>
+<p>Dieser Weg stellt den kompletten Stand der Sicherung wieder her, zum Beispiel auf einem neuen PC.</p>
+<ol>
+<li>Beenden Sie Mail-Tool.</li>
+<li>Kopieren Sie den <strong>Inhalt</strong> des Sicherungsordners (<code>mailtool.ini</code> und <code>data</code>) in einen leeren Ordner.</li>
+<li>Legen Sie die Programmdateien dazu: am einfachsten den Inhalt von <a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip</a> in denselben Ordner entpacken.</li>
+<li>Starten Sie <code>mailtool.exe</code>.</li>
+</ol>
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul>
+<li><strong>Kennwörter</strong> sind mit Ihrem Windows-Benutzer verschlüsselt. Sie lassen sich nur unter demselben Windows-Benutzer verwenden. Auf einem anderen PC oder unter einem anderen Benutzer geben Sie die Kennwörter der Konten deshalb neu ein.</li>
+<li><strong>S/MIME-Zertifikate</strong> liegen im Zertifikatspeicher von Windows, nicht in der Sicherung. Bewahren Sie Ihre <code>.p12</code>-Datei gesondert auf.</li>
+<li>Die Sicherung enthält Ihre Nachrichten <strong>unverschlüsselt</strong>. Bewahren Sie den USB-Stick sicher auf oder verschlüsseln Sie ihn, etwa mit BitLocker To Go oder VeraCrypt.</li>
+</ul>
+<p>Mehr dazu im Handbuch: <a href="/handbuch/ablage-der-daten/#datensicherung-ab-060">Datensicherung</a> im Kapitel „Ablage der Daten“</p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/anleitungen/gmail-app-passwort/">Vorherige Anleitung: Gmail-Konto einrichten mit App-Passwort</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

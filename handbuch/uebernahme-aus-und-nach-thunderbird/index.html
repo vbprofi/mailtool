@@ -46,6 +46,12 @@
 <article class="post">
 <p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
 <h1>Übernahme aus und nach Thunderbird</h1>
+<nav class="chapter-toc" aria-labelledby="kapitel-inhalt"><h2 id="kapitel-inhalt">Inhalt dieses Kapitels</h2><ul>
+<li><a href="#quelle-bzw-ziel">Quelle bzw. Ziel</a></li>
+<li><a href="#was-ubernommen-wird">Was übernommen wird</a></li>
+<li><a href="#thunderbird-versionen">Thunderbird-Versionen</a></li>
+<li><a href="#hinweise">Hinweise</a></li>
+</ul></nav>
 <p>Im Menü <strong>Datei</strong>:</p>
 <ul>
 <li><strong>Aus Thunderbird importieren...</strong> übernimmt Konten, Ordner, Nachrichten,
@@ -55,7 +61,7 @@
 </ul>
 <p>Gibt es beim ersten Start noch kein Konto, findet Mail-Tool aber ein
 Thunderbird-Profil, bietet es die Übernahme gleich an.</p>
-<h2>Quelle bzw. Ziel</h2>
+<h2 id="quelle-bzw-ziel">Quelle bzw. Ziel</h2>
 <ul>
 <li><strong>Gefundenes Thunderbird-Profil</strong>: Mail-Tool sucht das installierte
     Thunderbird (alle Profile des Windows-Benutzers, das Standardprofil zuerst)
@@ -76,7 +82,7 @@ Thunderbird-Profil, bietet es die Übernahme gleich an.</p>
 Start zeigt eine Rückfrage, was gefunden wurde; danach läuft die Übernahme
 mit Fortschrittsanzeige und „Abbrechen“. Zum Schluss steht das Ergebnis Zeile
 für Zeile in einem Textfeld (mit dem Screenreader lesbar).</p>
-<h2>Was übernommen wird</h2>
+<h2 id="was-ubernommen-wird">Was übernommen wird</h2>
 <ul>
 <li><strong>Konten</strong> (POP3 und IMAP): Name, Absender, Adresse, Signatur, Server für
     Posteingang und Postausgang mit Port, Verschlüsselung und Benutzername,
@@ -131,7 +137,7 @@ werden nicht doppelt angelegt, schon vorhandene Nachrichten (gleiche
 Message-ID im selben Ordner) nicht doppelt gespeichert. Beim Export in ein
 vorhandenes Profil sichert Mail-Tool die bisherigen Einstellungen als
 <code>prefs-vor-mailtool-&lt;Datum&gt;.js</code> im Profilordner.</p>
-<h2>Thunderbird-Versionen</h2>
+<h2 id="thunderbird-versionen">Thunderbird-Versionen</h2>
 <ul>
 <li><strong>bis 57</strong>: Kennwörter in <code>key3.db</code> mit <code>signons.sqlite</code> bzw.
     <code>logins.json</code> (nur Import); OpenPGP über Enigmail mit GnuPG.</li>
@@ -161,7 +167,7 @@ vorhandenes Profil sichert Mail-Tool die bisherigen Einstellungen als
     entpackt die Sicherung in einen leeren Profilordner). Thunderbird liest
     Sicherungen nur bis 2 GB ein; Mail-Tool weist darauf hin.</li>
 </ul>
-<h2>Hinweise</h2>
+<h2 id="hinweise">Hinweise</h2>
 <ul>
 <li>Beim <strong>Export in ein Profil</strong> muss Thunderbird geschlossen sein; Mail-Tool
     prüft das. Beim Import darf Thunderbird laufen.</li>
@@ -201,7 +207,7 @@ vorhandenes Profil sichert Mail-Tool die bisherigen Einstellungen als
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

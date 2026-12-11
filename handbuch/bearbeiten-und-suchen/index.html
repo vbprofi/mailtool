@@ -68,7 +68,32 @@
 </ul>
 <p><strong>Menü Suche:</strong></p>
 <ul>
-<li><strong>Suchen...</strong> (Strg+F): Suchfenster über alle Nachrichten.</li>
+<li><strong>Suchen...</strong> (Strg+F): Suchfenster über alle Nachrichten. Ab 0.60:<ul>
+<li><strong>Angaben im Suchbegriff:</strong> <code>von:anna</code>, <code>an:bernd</code>, <code>betreff:rechnung</code>,
+    <code>hat:anhang</code>, <code>ist:ungelesen</code>, <code>ist:gelesen</code>, <code>ist:markiert</code> (Stern),
+    <code>ist:beantwortet</code>, <code>nach:1.12.2026</code>, <code>vor:31.12.2026</code> (auch
+    <code>2026-12-31</code>). Englisch geht ebenso (<code>from:</code>, <code>to:</code>, <code>subject:</code>,
+    <code>has:attachment</code>, <code>is:unread</code>, <code>after:</code>, <code>before:</code>). Mehrere Wörter
+    müssen alle vorkommen; in Anführungszeichen gelten sie als ein Begriff.
+    Beispiel: <code>von:anna hat:anhang ist:ungelesen rechnung</code>.</li>
+<li>Die Suche läuft im Hintergrund mit Fortschrittsanzeige und
+    „Abbrechen“; der Text der Nachrichten wird nur gelesen, wenn ein Wort
+    nicht schon in Betreff, Absender, Empfängern oder Anhangnamen steht.</li>
+<li><strong>Suchindex:</strong> Mail-Tool erfasst den Text aller Nachrichten nach und
+    nach im Hintergrund in <code>data\search.db</code> (niedrige Priorität, neue
+    Nachrichten nach jedem Abruf). Erfasste Nachrichten durchsucht „Auch im
+    Text suchen“ ohne sie zu öffnen – auch bei großen Postfächern in
+    Sekunden. Im Index zählen Wortanfänge („rech“ findet „Rechnung“, nicht
+    aber „chnung“), Groß-/Kleinschreibung und Akzente spielen keine Rolle;
+    noch nicht erfasste Nachrichten werden wie bisher gelesen. Die Datei
+    enthält nur das Wortverzeichnis, nicht den Text; sie lässt sich
+    jederzeit löschen (wird neu aufgebaut) und ist nicht Teil der
+    Datensicherung. Ausschalten: in <code>mailtool.ini</code> <code>SearchIndex=0</code>.</li>
+<li><strong>Gespeicherte Suchen:</strong> „Suche merken“ legt den Begriff (mit den
+    beiden Häkchen) in die Liste „Gespeicherte Suchen“; Eingabetaste in der
+    Liste führt die Suche aus, „Entfernen“ löscht sie.</li>
+</ul>
+</li>
 <li><strong>In dieser Nachricht suchen...</strong> (Strg+Umschalt+G): fragt nach dem
     Suchbegriff, öffnet die markierte Nachricht und markiert den ersten Fund
     (der Screenreader liest die Markierung). Im Viewer: Strg+F.</li>
@@ -104,7 +129,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

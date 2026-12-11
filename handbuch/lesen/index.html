@@ -97,6 +97,44 @@
     der Dialog beginnt dann im Ordner für Anlagen. Bleibt das Feld leer, fragt
     Mail-Tool wie bisher jedes Mal. Beim bloßen Öffnen einer Nachricht wird
     nichts gespeichert.</li>
+<li><strong>Absenderprüfung</strong> (ab 0.60): In den Kopfdaten des Viewers steht unter
+    „Von“ die Zeile <strong>Absender</strong>:<ul>
+<li>„vom Anbieter bestätigt (DMARC)“ bzw. „(DKIM)“ oder „(SPF)“, wenn Ihr
+    Mailanbieter beim Empfang geprüft hat, dass die Nachricht wirklich von
+    der Domain im Feld „Von“ stammt;</li>
+<li>„vom Anbieter NICHT bestätigt“, wenn diese Prüfung fehlgeschlagen ist
+    (dann zusätzlich als Warnung ganz oben);</li>
+<li>„vom Anbieter geprüft, aber nicht bestätigt“, wenn die Domain des
+    Absenders keine Prüfangaben veröffentlicht;</li>
+<li>„keine Prüfung durch den Anbieter erkennbar“, wenn es keine
+    verlässliche Angabe gibt. Mail-Tool wertet nur die oberste Kopfzeile
+    „Authentication-Results“ aus und nur, wenn sie von Ihrem eigenen
+    Anbieter stammt (passend zum Server des Kontos oder zum empfangenden
+    Server, den Ihr Anbieter oben in der Nachricht einträgt; Gmail,
+    Microsoft, GMX/WEB.DE, iCloud, Yahoo, Proton, Fastmail werden
+    ebenfalls erkannt) – sonst könnte ein Betrüger sie selbst mitschicken.
+    Bei eigenen Nachrichten (Gesendet, Entwürfe) fehlt die Zeile.</li>
+<li><strong>Warnung</strong> ganz oben in den Kopfdaten (und als Ansage „Absender
+    zweifelhaft“, abschaltbar im Dialog „Ansagen“), wenn die Domain des
+    Absenders internationale Zeichen enthält, die wie eine bekannte Domain
+    aussehen (z. B. kyrillisches „а“ in „аpple.com“), oder wenn der
+    Anzeigename eine andere Mailadresse nennt als die, von der gesendet
+    wurde („service@paypal.com“ <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#120;&#64;&#98;&#101;&#116;&#114;&#117;&#103;&#46;&#101;&#120;&#97;&#109;&#112;&#108;&#101;">&#120;&#64;&#98;&#101;&#116;&#114;&#117;&#103;&#46;&#101;&#120;&#97;&#109;&#112;&#108;&#101;</a>). Echte internationale
+    Domains wie „bücher.de“ werden nur in Unicode-Form genannt.</li>
+</ul>
+</li>
+<li><strong>Newsletter abbestellen</strong> (ab 0.60, Nachricht → Newsletter abbestellen...,
+    im Hauptfenster und im Viewer): nutzt die Kopfzeile „List-Unsubscribe“.
+    Mit Rückfrage, die das Ziel nennt:<ul>
+<li>bietet der Absender „Abbestellen mit einem Klick“ (RFC 8058), schickt
+    Mail-Tool die Abmeldung direkt an dessen https-Adresse (ohne Browser);</li>
+<li>sonst öffnet sich ein ausgefülltes Senden-Fenster an die Abmeldeadresse
+    (gesendet wird erst mit „Senden“);</li>
+<li>sonst die Abmeldeseite im Browser.
+Bei unerwünschter Werbung besser nicht abbestellen, sondern als Junk
+markieren – eine Abmeldung bestätigt nur, dass die Adresse gelesen wird.</li>
+</ul>
+</li>
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
@@ -123,7 +161,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

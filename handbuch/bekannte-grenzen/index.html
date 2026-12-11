@@ -62,8 +62,7 @@
     die Sperrliste bzw. den OCSP-Dienst innerhalb von 5 Sekunden erreicht;
     sonst läuft die Verbindung ohne diese Prüfung weiter. Der Download von
     Programm-Updates prüft keine Sperrliste (dafür die SHA-256-Prüfsumme)</li>
-<li>Ansagen (ab 0.40): der Postausgang lebt nur, solange Mail-Tool läuft
-    (beim Beenden: senden oder als Entwurf speichern); die eigene
+<li>Ansagen (ab 0.40): die eigene
     Zeilenansage der Nachrichtenliste ist ein Versuch und wird nicht von
     jedem Screenreader benutzt; Braille-Meldungen nur über JAWS bzw. NVDA</li>
 <li>Versand nur als Text; in der HTML-Ansicht keine Bilder</li>
@@ -95,8 +94,8 @@
     Google als Testnutzer eingetragen hat, solange die Anwendung dort im
     Testmodus ist; dann läuft die Anmeldung nach 7 Tagen ab (App-Passwort
     verwenden)</li>
-<li>Filter: automatisch nur für den Posteingang; Filter laufen im Programm,
-    nicht auf dem Server (Sieve); weitergeleitet wird nur als Anlage</li>
+<li>Filter laufen im Programm, nicht auf dem Server (Sieve, keine
+    Abwesenheitsnotiz auf dem Server); im Text weitergeleitet wird ohne Anhänge</li>
 <li>Kalender (ab 0.41): nur auf diesem PC, kein Abgleich mit einem
     Kalenderserver (CalDAV, Exchange, Google); eigene Termine lassen sich nicht
     als Einladung an andere senden; geänderte Einzeltermine einer Serie
@@ -168,7 +167,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

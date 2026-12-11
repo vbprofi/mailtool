@@ -52,6 +52,15 @@
     Mail-Tool sagt „Senden in 10 Sekunden, Strg+Z bricht ab“. Strg+Z im
     Hauptfenster oder Viewer holt die Nachricht unverändert ins
     Schreibfenster zurück (Nachricht → Senden rückgängig).</li>
+<li><strong>Postausgang übersteht einen Absturz</strong> (ab 0.60): Jede wartende
+    Nachricht wird zusätzlich als Entwurf in <code>mailtool.db</code> gesichert. Endet
+    Mail-Tool unerwartet (Absturz, Stromausfall), legt der nächste Start
+    diese Nachrichten in den Ordner Entwürfe ihres Kontos und sagt das in
+    einer Meldung; von dort lassen sie sich senden.</li>
+<li>Der Versand hat ab 0.60 einen eigenen Hintergrund-Thread: Eine Nachricht
+    geht sofort hinaus, auch wenn gerade ein langer Abruf läuft. Abgerufen
+    wird mit zwei Threads: Bei mehreren Konten laufen zwei Abrufe
+    gleichzeitig (die Konten werden abwechselnd verteilt).</li>
 <li><strong>Später senden</strong> (Strg+Umschalt+Eingabe bzw. „Später senden...“):
     Vorschläge wie „morgen um 8:00“ oder eigener Zeitpunkt („30.11.2026
     08:00“, „18:00“). Wartende Nachrichten stehen unter Nachricht →
@@ -94,7 +103,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

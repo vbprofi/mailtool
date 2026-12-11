@@ -46,9 +46,15 @@
 <article class="post">
 <p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
 <h1>OpenPGP (verschlüsselte und unterschriebene Nachrichten)</h1>
+<nav class="chapter-toc" aria-labelledby="kapitel-inhalt"><h2 id="kapitel-inhalt">Inhalt dieses Kapitels</h2><ul>
+<li><a href="#gnupg-einrichten">GnuPG einrichten</a></li>
+<li><a href="#schlussel-verwalten">Schlüssel verwalten</a></li>
+<li><a href="#verschlusseln-und-unterschreiben">Verschlüsseln und unterschreiben</a></li>
+<li><a href="#entschlusseln-und-prufen">Entschlüsseln und prüfen</a></li>
+</ul></nav>
 <p>Mail-Tool steuert dafür <strong>GnuPG</strong> an; das Kennwort fragt GnuPG in einem
 eigenen Fenster (Pinentry) ab – Mail-Tool sieht es nie.</p>
-<h2>GnuPG einrichten</h2>
+<h2 id="gnupg-einrichten">GnuPG einrichten</h2>
 <ul>
 <li><strong>Extras → Einstellungen → Sicherheit → GnuPG herunterladen und
     einrichten...</strong> (Alt+C): lädt „GnuPG für Windows“ von gnupg.org, prüft die
@@ -60,7 +66,7 @@ eigenen Fenster (Pinentry) ab – Mail-Tool sieht es nie.</p>
     anderer Ort lässt sich unter <strong>GnuPG-Ordner</strong> eintragen.</li>
 <li><strong>? → Über Mail-Tool</strong> (F1) zeigt die verwendete GnuPG-Version.</li>
 </ul>
-<h2>Schlüssel verwalten</h2>
+<h2 id="schlussel-verwalten">Schlüssel verwalten</h2>
 <p><strong>Extras → OpenPGP-Schlüssel verwalten...</strong> (Strg+Umschalt+K):</p>
 <table>
 <thead>
@@ -115,7 +121,7 @@ eigenen Fenster (Pinentry) ab – Mail-Tool sieht es nie.</p>
 <li>Ein Anhang, der ein öffentlicher Schlüssel ist, trägt im Viewer den Zusatz
     „OpenPGP-Schlüssel“ und lässt sich über sein Kontextmenü importieren.</li>
 </ul>
-<h2>Verschlüsseln und unterschreiben</h2>
+<h2 id="verschlusseln-und-unterschreiben">Verschlüsseln und unterschreiben</h2>
 <ul>
 <li>Im Fenster <strong>Nachricht verfassen</strong>: <strong>Verschlüsseln</strong> (Alt+L),
     <strong>Unterschreiben</strong> (Alt+U), <strong>Eigenen öffentlichen Schlüssel anfügen</strong>
@@ -132,7 +138,7 @@ eigenen Fenster (Pinentry) ab – Mail-Tool sieht es nie.</p>
 <li>Entwürfe werden verschlüsselt gespeichert; Antworten auf verschlüsselte
     Nachrichten werden automatisch wieder verschlüsselt.</li>
 </ul>
-<h2>Entschlüsseln und prüfen</h2>
+<h2 id="entschlusseln-und-prufen">Entschlüsseln und prüfen</h2>
 <ul>
 <li>Der Viewer entschlüsselt beim Öffnen; liegt das Kennwort noch im
     Zwischenspeicher (Dauer in den Einstellungen), ohne Abfrage.</li>
@@ -169,7 +175,7 @@ eigenen Fenster (Pinentry) ab – Mail-Tool sieht es nie.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

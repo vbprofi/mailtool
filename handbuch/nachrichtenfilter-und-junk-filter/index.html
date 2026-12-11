@@ -62,6 +62,8 @@
     löschen, als Junk/kein Junk markieren, weitere Filter überspringen. Ab 0.41
     außerdem: <strong>Stern setzen</strong>, <strong>Schlagwort setzen</strong>, <strong>weiterleiten</strong> (als
     Anlage, an eine oder mehrere Adressen) und <strong>mit Textbaustein antworten</strong>.
+    Ab 0.60 auch <strong>weiterleiten (im Text)</strong>: Kopfdaten und Text des Originals
+    stehen im Text der Weiterleitung, Anhänge werden nur genannt.
     Die automatische Antwort geht höchstens einmal am Tag an denselben
     Absender und nie an Mailinglisten, automatisch erzeugte Nachrichten
     (Auto-Submitted, Precedence), Absender wie „noreply“ oder „mailer-daemon“
@@ -77,6 +79,12 @@
 <li>Neue Nachrichten im Posteingang laufen nach dem Abruf durch die Filter,
     danach durch den Junk-Filter (nicht beim allerersten Abgleich eines
     Ordners).</li>
+<li>Ab 0.60 im Filter: <strong>„Auch neue Nachrichten in anderen Ordnern“</strong> – der
+    Filter gilt dann beim Abruf auch für neue Nachrichten in eigenen und
+    weiteren IMAP-Ordnern (z. B. vom Server einsortiert), nie aber im
+    Zielordner seiner eigenen Verschieben-/Kopieren-Aktion. Gesendet,
+    Entwürfe, Papierkorb und Junk bleiben außen vor; der Junk-Filter prüft
+    weiterhin nur den Posteingang.</li>
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
@@ -103,7 +111,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

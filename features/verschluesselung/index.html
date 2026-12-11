@@ -47,7 +47,7 @@
 <p class="crumbs"><a href="/features/">Funktionen</a></p>
 <h1>Verschlüsselt mit OpenPGP und S/MIME</h1>
 <p>Vertrauliches gehört nicht auf eine Postkarte. Mail-Tool beherrscht beide verbreiteten Verfahren für verschlüsselte und unterschriebene E-Mails.</p>
-<h2>OpenPGP</h2>
+<h2 id="openpgp">OpenPGP</h2>
 <ul>
 <li><strong>Einrichtung auf Knopfdruck:</strong> Mail-Tool lädt „GnuPG für Windows“ von gnupg.org, prüft die digitale Signatur und richtet es im Programmordner ein – ohne Installation und Administratorrechte.</li>
 <li><strong>Schlüssel verwalten</strong> (<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>K</kbd>): erzeugen, importieren (auch aus der Zwischenablage oder aus Anhängen), online suchen, exportieren, sichern.</li>
@@ -55,15 +55,15 @@
 <li>Verschlüsselt werden Text, Betreff und alle Anhänge. Antworten auf verschlüsselte Nachrichten werden automatisch wieder verschlüsselt.</li>
 <li>Ihr Kennwort fragt GnuPG in einem eigenen Fenster ab – Mail-Tool sieht es nie.</li>
 </ul>
-<h2>S/MIME</h2>
+<h2 id="smime">S/MIME</h2>
 <p>Vor allem Firmen und Behörden nutzen S/MIME mit Zertifikaten. Mail-Tool verwendet dafür die Kryptografie und die Zertifikatspeicher von Windows – ein Zusatzprogramm ist nicht nötig. Unterschrieben wird mit SHA-256, verschlüsselt mit AES-256. Zertifikate von Absendern gültig unterschriebener Nachrichten übernimmt Mail-Tool selbst.</p>
-<h2>Im Schreibfenster</h2>
+<h2 id="im-schreibfenster">Im Schreibfenster</h2>
 <p>Unter <strong>Sicherheitsmethode</strong> (<kbd>Alt</kbd>+<kbd>M</kbd>) wählen Sie OpenPGP oder S/MIME, dann <strong>Verschlüsseln</strong> (<kbd>Alt</kbd>+<kbd>L</kbd>) und/oder <strong>Unterschreiben</strong> (<kbd>Alt</kbd>+<kbd>U</kbd>). Im Viewer nennt eine eigene Zeile das Ergebnis der Prüfung – gut hörbar für den Screenreader.</p>
 <p>Mehr dazu: <a href="/handbuch/openpgp/">OpenPGP</a> · <a href="/handbuch/s-mime/">S/MIME</a></p>
 
 <nav class="pager" aria-label="Weitere Einträge">
 <a rel="prev" href="/features/thunderbird/">Vorherige Funktion: Umzug von Thunderbird oder einem anderen Mail-Tool</a>
-<a rel="next" href="/features/rechtschreibung/">Nächste Funktion: Rechtschreibprüfung, die sich hören lässt</a>
+<a rel="next" href="/features/absender-pruefen/">Nächste Funktion: Gefälschte Absender erkennen, Newsletter abbestellen</a>
 </nav>
 </article>
 
@@ -85,7 +85,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

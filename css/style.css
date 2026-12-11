@@ -264,6 +264,15 @@ th { background: var(--code-bg); }
 .cards h3 { margin-top: 0; font-size: 1.1rem; }
 .cards p { margin: 0; }
 
+.chapter-toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .8rem 1.2rem .4rem;
+    margin: 0 0 2rem;
+}
+.chapter-toc h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.chapter-toc ul { margin-bottom: .5rem; }
  blockquote {
     margin: 0 0 1.5rem;
     padding: 1rem 1.2rem;

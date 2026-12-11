@@ -46,13 +46,13 @@
 <article class="post">
 <p class="crumbs"><a href="/changelogs/">Changelog</a></p>
 <h1>Version 0.51</h1>
-<h2>Kurz gesagt</h2>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Microsoft (Outlook.com, Hotmail): Anmeldung im Browser und Abruf zuverlässiger</li>
 <li>Neu: Zeitlimit für Server und eigenes Abrufintervall je Konto</li>
 <li>Microsoft-Postausgang: Umstellung auf Port 587 wird angeboten</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Die Anmeldung im Browser bei Microsoft (Outlook.com, Hotmail, Live) hatte auf der Anmeldeseite „Ihre Anforderung kann nicht abgeschlossen werden – invalid_request“ verursacht, weil die Rückleitungsadresse mit „/“ endete und so nicht zur Registrierung „http://localhost“ passte. <strong>Behoben:</strong> Mail-Tool schickt Microsoft die Rückleitung „http://localhost:<Port>“ ohne „/“; für Registrierungen mit „/“ gibt es die Einstellung <code>MicrosoftRedirectSlash=1</code> in <code>mailtool.ini</code>.</li>
 <li><strong>Fehler:</strong> Microsoft (Outlook.com, Hotmail) antwortet beim Abruf über IMAP zeitweise „User is authenticated but not connected“, obwohl die Anmeldung gültig ist; das hatte fehlgeschlagene Abrufe, Fehlermeldungen und ständig neue Anmelde-Token verursacht. <strong>Behoben:</strong> Mail-Tool versucht es nach kurzer Pause mit einer neuen Verbindung erneut und behält das Token.</li>

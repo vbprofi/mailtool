@@ -46,7 +46,13 @@
 <article class="post">
 <p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
 <h1>Sicherheit</h1>
-<h2>Verbindungen</h2>
+<nav class="chapter-toc" aria-labelledby="kapitel-inhalt"><h2 id="kapitel-inhalt">Inhalt dieses Kapitels</h2><ul>
+<li><a href="#verbindungen">Verbindungen</a></li>
+<li><a href="#kennworter">Kennwörter</a></li>
+<li><a href="#datenordner-ab-028">Datenordner (ab 0.28)</a></li>
+<li><a href="#inhalte">Inhalte</a></li>
+</ul></nav>
+<h2 id="verbindungen">Verbindungen</h2>
 <ul>
 <li>Verschlüsselung über Windows (Schannel): <strong>TLS ab Version 1.2</strong>, ältere
     Protokolle sind abgeschaltet.</li>
@@ -75,7 +81,7 @@
     IMAP und SMTP AUTH PLAIN/LOGIN) oder ab 0.18 im Browser (OAuth 2.0 bei
     Google und Microsoft, siehe <a href="/handbuch/anmeldung-im-browser/">„Anmeldung im Browser (OAuth2)“</a>).</li>
 </ul>
-<h2>Kennwörter</h2>
+<h2 id="kennworter">Kennwörter</h2>
 <ul>
 <li>Ohne Hauptpasswort schützt Windows die Kennwörter (DPAPI). Sie sind dann an
     das Windows-Benutzerkonto dieses Rechners gebunden und auf einem anderen
@@ -99,7 +105,7 @@
     lesen. Dafür ist eine Laufwerksverschlüsselung (BitLocker To Go, VeraCrypt)
     das richtige Mittel.</li>
 </ul>
-<h2>Datenordner (ab 0.28)</h2>
+<h2 id="datenordner-ab-028">Datenordner (ab 0.28)</h2>
 <p>Der Ordner <code>data</code> enthält Nachrichten, Adressbuch, Protokolle und die
 Datenbanken. Mail-Tool schützt ihn mit den üblichen Mitteln von Windows:</p>
 <ul>
@@ -132,7 +138,7 @@ Datenbanken. Mail-Tool schützt ihn mit den üblichen Mitteln von Windows:</p>
     Geräteverschlüsselung von Windows, auf USB-Sticks BitLocker To Go oder
     VeraCrypt.</li>
 </ul>
-<h2>Inhalte</h2>
+<h2 id="inhalte">Inhalte</h2>
 <ul>
 <li>HTML-Nachrichten werden vor der Anzeige nach einer Positivliste bereinigt:
     Skripte, Formulare, Rahmen, eingebettete Objekte, Stilangaben mit
@@ -172,7 +178,7 @@ Datenbanken. Mail-Tool schützt ihn mit den üblichen Mitteln von Windows:</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.54 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

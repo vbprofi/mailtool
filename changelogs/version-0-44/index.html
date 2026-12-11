@@ -46,12 +46,12 @@
 <article class="post">
 <p class="crumbs"><a href="/changelogs/">Changelog</a></p>
 <h1>Version 0.44</h1>
-<h2>Kurz gesagt</h2>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Ansagen kommen jetzt auch mit NVDA ohne Controller Client und mit der Windows-Sprachausgabe an</li>
 <li>Der Ansagen-Dialog zeigt, welcher Screenreader erkannt wurde</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Mit NVDA (ohne Controller Client) und der Windows-Sprachausgabe hatte Mail-Tool keine Ansagen gesprochen, z. B. keine Rechtschreibfehler beim Schreiben (nur der Klang kam); die Meldungen über UI Automation kamen vom fokussierten Eingabefeld, und solche Meldungen verwerfen beide Screenreader. <strong>Behoben:</strong> Die Meldungen kommen von einem eigenen UI-Automation-Element im aktiven Fenster, das NVDA und die Sprachausgabe annehmen.</li>
 <li><strong>Fehler:</strong> Der Dialog Extras → Ansagen → Einstellungen hatte die Erkennung vom Programmstart gezeigt und die Windows-Sprachausgabe nicht genannt. <strong>Behoben:</strong> Beim Öffnen wird neu erkannt; die Anzeige nennt die Windows-Sprachausgabe und sagt, ob NVDA ohne nvdaControllerClient.dll läuft oder über sie nicht antwortet.</li>

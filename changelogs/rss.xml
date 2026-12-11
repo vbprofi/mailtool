@@ -6,17 +6,51 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.60</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-60/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-60/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Deutlich schneller: Abruf, Nachrichtenliste, Sortieren und mbox auf USB-Sticks</li>
+<li>Neu: Absenderprüfung im Viewer und Warnung vor gefälschten Absendern</li>
+<li>Neu: Suche mit Angaben wie von: oder hat:anhang, Suchindex und gespeicherte Suchen</li>
+<li>Neu: Datensicherung, Newsletter abbestellen, „Alle Konten“ zeigt alle Nachrichten</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Fehler:</strong> Jede gespeicherte Nachricht hatte beim Abruf (mbox, Einzeldateien) alle Ordner samt Zählung über alle Nachrichten neu gelesen, bei großen Postfächern viele Sekunden je Abruf. <strong>Behoben:</strong> Ordner und Zähler kommen aus einem Zwischenspeicher bzw. werden in der Datenbank mitgeführt.</li>
+<li><strong>Fehler:</strong> Wer eine Nachricht las oder markierte, hatte über IMAP IDLE einen vollständigen Abruf mit neuer Anmeldung ausgelöst (bei Microsoft auch „not connected“). <strong>Behoben:</strong> Nur neue oder entfernte Nachrichten lösen einen Abruf aus; geänderte Markierungen anderer Programme werden direkt übernommen.</li>
+<li><strong>Fehler:</strong> Die Nachrichtenliste war beim Abruf alle 2 Sekunden und nach jedem Markieren ganz neu geladen worden (spürbares Stocken). <strong>Behoben:</strong> Beim Abruf werden nur die Zahlen im Baum erneuert und die Liste nur, wenn der angezeigte Ordner betroffen ist; gelesen, Stern und Schlagwort ändern nur die betroffenen Zeilen.</li>
+<li><strong>Fehler:</strong> mbox-Ablage hatte jede Nachricht einzeln auf den Datenträger erzwungen (USB-Sticks: 10-50 ms je Nachricht). <strong>Behoben:</strong> Geschrieben wird einmal am Ende einer Aktion bzw. spätestens alle 2 Sekunden beim Abruf.</li>
+<li><strong>Neu:</strong> „Alle Konten“ zeigt alle Nachrichten aller Konten, „Lokale Ordner“ alle Nachrichten seiner Unterordner; Spalte und Zeile „Konto“ zeigen bei lokalen Ordnern „Lokal“.</li>
+<li><strong>Neu:</strong> Suchindex für den Nachrichtentext (SQLite FTS5, <code>data\search.db</code>), im Hintergrund aufgebaut.</li>
+<li><strong>Neu:</strong> IMAP QRESYNC: Gelöschte Nachrichten erfährt Mail-Tool ohne die vollständige Liste aller Nachrichten des Ordners.</li>
+<li><strong>Neu:</strong> Zwei Abruf-Threads (mehrere Konten gleichzeitig); Nachrichten werden in Paketen übergeben und schon im Netz-Thread zerlegt; die Nachrichtenliste braucht deutlich weniger Arbeitsspeicher.</li>
+<li><strong>Neu:</strong> Schnelleres Sortieren und Zählen großer Ordner (Index über das Datum, Zähler je Ordner), vorbereitete Datenbankabfragen werden wiederverwendet, schnellere Netzwerk-Lesepuffer, Wörterbücher werden nach dem letzten Schreibfenster freigegeben, Link-Zeit-Optimierung beim Übersetzen.</li>
+<li><strong>Neu:</strong> Postausgang übersteht einen Absturz: wartende Nachrichten kommen beim nächsten Start in die Entwürfe.</li>
+<li><strong>Neu:</strong> Eigener Thread für den Versand: Senden wartet nicht mehr auf laufende Abrufe.</li>
+<li><strong>Neu:</strong> Absenderprüfung im Viewer: „vom Anbieter bestätigt / nicht bestätigt“ (Authentication-Results des eigenen Anbieters), Warnung bei täuschend ähnlichen internationalen Domains und bei fremder Adresse im Anzeigenamen. Die Zeile „Absender“ steht immer in den Kopfdaten, auch wenn keine Prüfangabe erkennbar ist.</li>
+<li><strong>Neu:</strong> Newsletter abbestellen (List-Unsubscribe, auch mit einem Klick nach RFC 8058), mit Rückfrage.</li>
+<li><strong>Neu:</strong> Suche mit Angaben wie von:, an:, betreff:, hat:anhang, ist:ungelesen, nach:, vor:; läuft im Hintergrund mit Abbrechen; gespeicherte Suchen.</li>
+<li><strong>Neu:</strong> Filter: „auch neue Nachrichten in anderen Ordnern“ und „weiterleiten (im Text)“.</li>
+<li><strong>Neu:</strong> Datensicherung (Extras → Datensicherung...), zurückholen über „Von Mail-Tool importieren“.</li>
+<li><strong>Neu:</strong> Einstellung „Gelöschte Inhalte in den Datenbanken überschreiben“ (abschaltbar für mehr Tempo).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.54</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-54/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-54/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: eigene Ablage für lokale Ordner – Einzeldateien, SQLite oder mbox in data\Lokale Ordner</li>
 <li>Neu: „Neuer Ordner“ legt Ordner wie in Thunderbird unter „Lokale Ordner“ an</li>
 <li>Neu: „Datenbanken bereinigen“ verdichtet alle Datenbanken und mbox-Dateien</li>
 <li>Konto-Einstellungen übersichtlich auf vier Registerkarten</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Eigene Ablage für lokale Ordner und ihre Unterordner: Einzeldateien, SQLite-Mailbox oder mbox in <code>data\Lokale Ordner</code> (Extras → Einstellungen → Wartung). Bisher lag der Inhalt in der Ablage des Kontos der Nachricht (bei SQLite-Konten in deren <code>mailbox.sqlite3</code>); das bleibt Voreinstellung. Vorhandene Nachrichten ziehen nach Rückfrage um, Verschieben und Kopieren in lokale Ordner und zurück ziehen mit.</li>
 <li><strong>Neu:</strong> „Neuer Ordner“ (Strg+Umschalt+O) legt den Ordner wie in Thunderbird in „Lokale Ordner“ an statt auf der obersten Ebene; neue lokale Ordner und Unterordner erscheinen bei Einzeldateien und mbox sofort in <code>data\Lokale Ordner</code>.</li>
@@ -32,13 +66,13 @@
 <title>Version 0.53</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-53/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-53/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Sicherheit: gefährliche Anhänge wie bei Outlook gesperrt, präparierte Einladungen, Betreffs und Server abgefangen</li>
 <li>mailto:-Adressen mit Steuerzeichen werden bereinigt</li>
 <li>Google-Anmeldearten können je Ausgabe abgeschaltet sein</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Google-Anmeldearten abschaltbar: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser (läuft im Testmodus von Google nach 7 Tagen ab) oder das App-Passwort abgeschaltet hat, ist die Auswahl in der Einrichtungshilfe ausgegraut und im Feld „Anmeldeverfahren“ nicht vorhanden. Microsoft ist nicht betroffen.</li>
 <li><strong>Fehler:</strong> Präparierte Kalendereinladungen mit riesigen Zahlen (Intervall, Jahr, Dauer) hatten Rechenüberläufe verursacht. <strong>Behoben:</strong> Zahlen werden begrenzt, Serien enden nach dem Jahr 9999.</li>
@@ -55,11 +89,11 @@
 <title>Version 0.52.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-52-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-52-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>SQLite aktualisiert</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li>Bibliotheken aktualisiert: SQLite 3.54.1 → 3.55.0.</li>
 </ul>
@@ -70,13 +104,13 @@
 <title>Version 0.52</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-52/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-52/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Senden-Fenster über die Kommandozeile öffnen – mit Empfängern, Betreff, Text und Anhängen</li>
 <li>Neu: mailto:-Adressen öffnen ein Senden-Fenster</li>
 <li>Unbekannte Angaben auf der Kommandozeile werden gemeldet</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Senden-Fenster über die Kommandozeile: <code>mailtool.exe --an … --cc … --bcc … --von … --betreff … --text … --textdatei … --anhang …</code> öffnet ein Senden-Fenster mit diesen Inhalten; ebenso eine <code>mailto:</code>-Adresse. <code>mailtool.exe nachricht.eml</code> zeigt die Datei wie bisher im Viewer. Läuft Mail-Tool schon, übernimmt das laufende Programm. <code>mailtool.exe /?</code> zeigt die Übersicht (siehe „Aufruf über die Kommandozeile“).</li>
 <li><strong>Neu:</strong> Unbekannte Angaben auf der Kommandozeile meldet Mail-Tool jetzt, statt sie stillschweigend zu übergehen.</li>
@@ -88,13 +122,13 @@
 <title>Version 0.51</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-51/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-51/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Microsoft (Outlook.com, Hotmail): Anmeldung im Browser und Abruf zuverlässiger</li>
 <li>Neu: Zeitlimit für Server und eigenes Abrufintervall je Konto</li>
 <li>Microsoft-Postausgang: Umstellung auf Port 587 wird angeboten</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Die Anmeldung im Browser bei Microsoft (Outlook.com, Hotmail, Live) hatte auf der Anmeldeseite „Ihre Anforderung kann nicht abgeschlossen werden – invalid_request“ verursacht, weil die Rückleitungsadresse mit „/“ endete und so nicht zur Registrierung „http://localhost“ passte. <strong>Behoben:</strong> Mail-Tool schickt Microsoft die Rückleitung „http://localhost:<Port>“ ohne „/“; für Registrierungen mit „/“ gibt es die Einstellung <code>MicrosoftRedirectSlash=1</code> in <code>mailtool.ini</code>.</li>
 <li><strong>Fehler:</strong> Microsoft (Outlook.com, Hotmail) antwortet beim Abruf über IMAP zeitweise „User is authenticated but not connected“, obwohl die Anmeldung gültig ist; das hatte fehlgeschlagene Abrufe, Fehlermeldungen und ständig neue Anmelde-Token verursacht. <strong>Behoben:</strong> Mail-Tool versucht es nach kurzer Pause mit einer neuen Verbindung erneut und behält das Token.</li>
@@ -111,11 +145,11 @@
 <title>Version 0.50</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-50/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Nach einem Update haben die Erfolgsmeldung und danach Mail-Tool zuverlässig den Fokus</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Die Meldung „Update erfolgreich installiert“ hatte nicht immer den Fokus, und nach OK hatte das Fenster von Mail-Tool keinen Fokus. <strong>Behoben:</strong> Die Meldung erscheint aus dem Fenster des Updaters heraus und bekommt den Fokus; nach OK gibt der Updater den Vordergrund an Mail-Tool weiter und schließt erst, wenn Mail-Tool vorn ist. Mail-Tool holt sein Fenster nach vorn und setzt den Fokus in Baum bzw. Liste.</li>
 </ul>
@@ -126,13 +160,13 @@
 <title>Version 0.49</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-49/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-49/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Ein Wechsel der Sortierung lässt die Richtung (auf- oder absteigend) unverändert</li>
 <li>Eingabe auf einer reduzierten Unterhaltung öffnet alle ihre Nachrichten</li>
 <li>„Über Mail-Tool“ nennt auch Hunspell und NVDA Controller Client</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Ein Wechsel der Sortierung (Ansicht → Sortieren nach, Klick auf einen Spaltenkopf) hatte die Richtung mit umgestellt, z. B. von „Absteigend“ auf „Aufsteigend“. <strong>Behoben:</strong> Die Richtung bleibt, wie sie gewählt ist; auch „Standard“ im Dialog „Spalten und Sortierung“ lässt sie unverändert.</li>
 <li><strong>Neu:</strong> Nach Unterhaltungen gruppiert öffnet Öffnen (Eingabe) bei einer reduzierten Unterhaltung alle ihre Nachrichten, jede in einem eigenen Fenster (ebenso bei mehreren gewählten Zeilen); Kopieren, Verschieben und Löschen wirken wie bisher auf die ganze Unterhaltung.</li>
@@ -146,13 +180,13 @@
 <title>Version 0.48</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-48/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-48/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Von Mail-Tool importieren – Konten, Nachrichten und mehr aus einer anderen Mail-Tool-Installation übernehmen</li>
 <li>Neu: Namen aus dem Adressbuch in den Spalten Von und An</li>
 <li>Menü „Sortieren nach“ mit Optionsfeldern</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Ansicht → Sortieren nach: Die Einträge heißen „Datum (gesendet)“, „Datum (abgeholt / Eingang)“, „Gelesen/ungelesen“, „Betreff“, „Von“, „An“, „Konto“, „Anhang“ und sind eine Gruppe von Optionsfeldern (genau eine Sortierung ausgewählt); „Aufsteigend“ und „Absteigend“ bilden die zweite Gruppe. Dieselben Namen in derselben Reihenfolge stehen unter Ansicht → Spalten und Sortierung → „Sortieren nach“, in der Statuszeile und in der Ansage.</li>
 <li><strong>Neu:</strong> Datei → Von Mail-Tool importieren...: Assistent, der den Datenordner einer anderen Mail-Tool-Instanz prüft (auch ältere Versionen), Konten mit Einstellungen, Ordner und Unterordner mit Nachrichten, lokale Ordner, Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender, Wiedervorlagen, Ansage-Einstellungen, Zertifikatsausnahmen und den Junk-Lernstand zur Auswahl auflistet und die gewählten Inhalte übernimmt.</li>
@@ -165,11 +199,11 @@
 <title>Version 0.47.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-47-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>NVDA Controller Client aktualisiert</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li>Bibliotheken aktualisiert: NVDA Controller Client 2026.3.1 → 2026.3.2.</li>
 </ul>
@@ -180,13 +214,13 @@
 <title>Version 0.47</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-47/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-47/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Menü Ansicht → Sortieren nach, auch nach Eingang und gelesen/ungelesen</li>
 <li>Neu: Zeilenumbruch und Schreibmaschinen-Glocke beim Schreiben</li>
 <li>Mail-Tool steht dauerhaft im Lautstärkemixer von Windows</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Ansicht → Sortieren nach: Datum, Eingang (abgeholt), gelesen/ungelesen, Betreff, Von, An, Konto, Anhang sowie auf- und absteigend direkt im Menü. „Eingang“ sortiert nach dem Zeitpunkt des Abholens, so stehen verspätet eintreffende Nachrichten mit älterem Datum oben; „gelesen/ungelesen“ stellt die ungelesenen nach vorn, jeweils neueste zuerst.</li>
 <li><strong>Neu:</strong> Zeilenumbruch beim Schreiben (Einstellungen → Schreiben): einstellbare Zeilenlänge, automatischer Umbruch und eine Schreibmaschinen-Glocke, wenn eine Zeile die Zeilenlänge erreicht.</li>
@@ -199,13 +233,13 @@
 <title>Version 0.46</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-46/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-46/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: „Als neue Mail bearbeiten“ – eine Nachricht abgewandelt noch einmal senden</li>
 <li>Neu: Nach dem Senden einer Antwort schließt der Viewer der beantworteten Nachricht von selbst</li>
 <li>Klänge und Ansagen: doppelten Schalter entfernt, „Anhören“ bei „Aus“ gesperrt</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Nach dem Senden einer Antwort (Antworten, Allen antworten, Antworten an Liste) schließt der Viewer der beantworteten Nachricht von selbst – auch nach einem Ordnerwechsel und wenn weitere Viewer offen sind. Abschaltbar unter Extras → Einstellungen → Schreiben.</li>
 <li><strong>Neu:</strong> „Als neue Mail bearbeiten“ im Menü Nachricht, im Kontextmenü der Nachrichtenliste und im Viewer: neues Schreibfenster mit Empfängern, Betreff, Text und Anhängen der gewählten Nachricht.</li>
@@ -219,12 +253,12 @@
 <title>Version 0.45.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-45-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-45-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Updates zuverlässiger: Mail-Tool startet nach dem Update immer neu</li>
 <li>Während eines Updates startet kein zweites Mail-Tool mehr dazwischen</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Wurde während eines Updates ein anderes Mail-Tool gestartet (z. B. aus einem zweiten Ordner), hatte die Instanzprüfung den Neustart des aktualisierten Mail-Tools verhindern können; es blieb dann beendet. <strong>Behoben:</strong> Der Neustart durch den Updater gilt als Fortsetzung des bisherigen Mail-Tools und wird von der Instanzprüfung nie blockiert; ist der Datenordner gerade noch belegt, wartet Mail-Tool bis zu 15 Sekunden.</li>
 <li><strong>Fehler:</strong> Ein Doppelklick auf Mail-Tool während eines Updates hatte ein Programm starten können, während der Updater dessen Dateien ersetzte. <strong>Behoben:</strong> Solange der Updater arbeitet, startet Mail-Tool aus diesem Ordner nicht und meldet „Mail-Tool wird gerade aktualisiert“.</li>
@@ -237,13 +271,13 @@
 <title>Version 0.45</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-45/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-45/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Instanzprüfung – zwei Mail-Tools mit demselben Datenordner sind ausgeschlossen</li>
 <li>Neu: Menü ? → Homepage öffnet diese Website</li>
 <li>Anleitung und Nutzungsbedingungen auf den aktuellen Stand gebracht</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Zwei Mail-Tools mit demselben Datenordner (z. B. <code>mailtool.exe</code> und <code>mailtool_x86.exe</code> aus demselben Ordner) hatten gleichzeitig laufen können und dann dieselben Datenbanken und Dateien benutzt. <strong>Behoben:</strong> Ein zweites Mail-Tool mit demselben Datenordner meldet das, holt das laufende nach vorn und beendet sich – auch über einen anderen Laufwerksbuchstaben oder eine Verknüpfung.</li>
 <li><strong>Neu:</strong> Instanzprüfung (Extras → Einstellungen → Allgemein, Vorgabe an): Mail-Tool läuft nur einmal. Ausgeschaltet (nach einer Warnung, auf eigene Gefahr) laufen mehrere Mail-Tools aus verschiedenen Ordnern parallel, z. B. <code>C:\Mailtool\1</code> und <code>C:\Mailtool\2</code>.</li>
@@ -257,12 +291,12 @@
 <title>Version 0.44</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-44/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-44/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Ansagen kommen jetzt auch mit NVDA ohne Controller Client und mit der Windows-Sprachausgabe an</li>
 <li>Der Ansagen-Dialog zeigt, welcher Screenreader erkannt wurde</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Mit NVDA (ohne Controller Client) und der Windows-Sprachausgabe hatte Mail-Tool keine Ansagen gesprochen, z. B. keine Rechtschreibfehler beim Schreiben (nur der Klang kam); die Meldungen über UI Automation kamen vom fokussierten Eingabefeld, und solche Meldungen verwerfen beide Screenreader. <strong>Behoben:</strong> Die Meldungen kommen von einem eigenen UI-Automation-Element im aktiven Fenster, das NVDA und die Sprachausgabe annehmen.</li>
 <li><strong>Fehler:</strong> Der Dialog Extras → Ansagen → Einstellungen hatte die Erkennung vom Programmstart gezeigt und die Windows-Sprachausgabe nicht genannt. <strong>Behoben:</strong> Beim Öffnen wird neu erkannt; die Anzeige nennt die Windows-Sprachausgabe und sagt, ob NVDA ohne nvdaControllerClient.dll läuft oder über sie nicht antwortet.</li>
@@ -276,13 +310,13 @@
 <title>Version 0.43</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-43/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-43/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Menü Bearbeiten mit Rückgängig, Wiederherstellen, Ausschneiden und Einfügen</li>
 <li>Neu: Suche in der Nachricht, Weitersuchen mit F3</li>
 <li>Offline und Stumm getrennt, Einstellungen auf Registerkarten, Ordner für Anlagen</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Menü Bearbeiten mit Rückgängig (Strg+Z) und Wiederherstellen (Strg+Y), z. B. „Rückgängig: Nachricht löschen“, für Löschen, Verschieben, Kopieren, Einfügen, gelesen, Stern, Schlagwort, Junk und aus dem Papierkorb holen (bei IMAP auch auf dem Server); Strg+Z holt weiterhin auch eine gerade gesendete, noch wartende Nachricht zurück.</li>
 <li><strong>Neu:</strong> Ausschneiden (Strg+X), Kopieren (Strg+C) und Einfügen (Strg+V) von Nachrichten in einen anderen Ordner; Löschen (Entf) und Alles auswählen (Strg+A) stehen ebenfalls im Menü Bearbeiten.</li>
@@ -306,12 +340,12 @@
 <title>Version 0.42</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-42/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-42/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Gmail einfach mit App-Passwort einrichten</li>
 <li>Verständliche Hilfe, wenn Google die Anmeldung im Browser blockiert</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Die Anmeldung im Browser bei Google hatte mit „Zugriff blockiert“ bzw. „Fehler 403: access_denied“ geendet, während Mail-Tool bis zu 10 Minuten weiter auf die Anmeldung gewartet und nach Abbrechen nichts erklärt hatte. <strong>Behoben:</strong> Schon die Meldung vor dem Öffnen des Browsers und das Wartefenster erklären den Fehler (Anwendung bei Google im Testmodus, Konto nicht als Testnutzer eingetragen) und dass Abbrechen weiterhilft; nach Abbrechen, Ablehnung oder Zeitüberschreitung bietet Mail-Tool an, stattdessen ein App-Passwort zu verwenden, und öffnet dafür die Seite von Google.</li>
 <li><strong>Neu:</strong> App-Passwort im Konto-Assistenten: Schaltfläche „App-Passwort im Browser erstellen...“ (Alt+A) öffnet die Einrichtungshilfe mit „Mit App-Passwort“ und gleich die Seite des Anbieters für App-Passwörter im Browser; das erstellte Passwort übernimmt Mail-Tool aus der Zwischenablage oder Sie fügen es mit Strg+V ein.</li>
@@ -329,13 +363,13 @@
 <title>Version 0.41</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-41/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-41/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Kalender mit Einladungen, Erinnerungen und Wiedervorlage</li>
 <li>Neu: Lesebestätigungen</li>
 <li>Filter mit neuen Bedingungen und Aktionen, IMAP IDLE für weitere Ordner</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Kalender (Extras → Kalender, Strg+Umschalt+T): Termine als Liste für Tag, Woche, Monat, die nächsten 30 Tage oder alle kommenden; Termine anlegen, bearbeiten und löschen, mit Wiederholung und Erinnerung; Import und Export als .ics.</li>
 <li><strong>Neu:</strong> Einladungen im Viewer: Zeile „Termin:“ in den Kopfdaten (Wer, Wann, Wo, Antwort erbeten), Ansage beim Öffnen und Menü Termin mit Zusagen, Vorläufig zusagen, Absagen (Antwort an den Organisator wie Outlook und Thunderbird), In den Kalender übernehmen und Absage übernehmen.</li>
@@ -357,13 +391,13 @@
 <title>Version 0.40</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-40/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-40/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Ansage-Manager – Mail-Tool sagt über 40 Ereignisse selbst an</li>
 <li>Neu: Senden verzögern und rückgängig machen, später senden, Postausgang</li>
 <li>Neu: Textbausteine, Stern und Schlagwörter, Anlagen-Erinnerung</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Ansage-Manager (Extras → Ansagen): Alle Ansagen von Mail-Tool an einer Stelle - je Ereignis Ausführlichkeit (aus, kurz, ausführlich), Ausgabe als Sprache, Klang oder beides, Vorrang, Braille und eigene Texte mit Platzhaltern, jeweils mit „Anhören“. 43 Ereignisse, darunter neue Nachrichten, Abruf fehlgeschlagen, Verbindung unterbrochen und wieder da, Offline, gesendet, Senden fehlgeschlagen, Filter und Junk, Papierkorb geleert, Rechtschreibung, Links, Unterschrift und Update.</li>
 <li><strong>Neu:</strong> Ansagen direkt über JAWS bzw. NVDA, sonst über UI Automation - immer nur über einen Weg. Gleiche Ansagen werden zusammengefasst („3 neu“), im Schreibfenster kommen nur Fehler und die Rechtschreibung, im Viewer werden neue Nachrichten zurückgehalten.</li>
@@ -385,11 +419,11 @@
 <title>Version 0.30.2</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-30-2/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-30-2/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neuer Klang für Tippfehler</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li>Neuer Sound für die Rechtschreibprüfung</li>
 </ul>
@@ -400,11 +434,11 @@
 <title>Version 0.30.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-30-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-30-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>SQLite und Hunspell aktualisiert</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li>Bibliotheken aktualisiert: SQLite 3.53.4 → 3.54.1, Hunspell 1.7.2 → 1.7.6.</li>
 </ul>
@@ -415,13 +449,13 @@
 <title>Version 0.30</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-30/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-30/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Sicherheitsprüfung des ganzen Programms; Fehler bei PGP- und S/MIME-Unterschriften behoben</li>
 <li>Zurückgezogene Serverzertifikate werden erkannt</li>
 <li>Neu: eigene Klänge für neue Nachrichten, Papierkorb und Tippfehler</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> PGP-Unterschriften konnten unter Umständen als gültig angezeigt werden, obwohl sie es nicht waren: Text in den Meldungen von GnuPG (z. B. ein manipulierter Dateiname oder Name im Schlüssel) wurde wie eine Statusmeldung gelesen. <strong>Behoben:</strong> Mail-Tool liest Statusmeldungen nur noch aus dem eigenen Kanal von GnuPG; die übrigen Meldungen landen getrennt davon im Fehlertext.</li>
 <li><strong>Fehler:</strong> Bei Nachrichten mit mehreren PGP-Unterschriften hatte eine gültige Unterschrift ausgereicht, damit die ganze Nachricht als gültig unterschrieben galt. <strong>Behoben:</strong> Jede Unterschrift wird einzeln geprüft. Gültig ist die Nachricht nur, wenn alle gültig sind; sonst nennt die Anzeige die erste fehlerhafte.</li>
@@ -443,11 +477,11 @@
 <title>Version 0.29.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-29-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-29-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Behoben: „Entfernen nach dem Lesen“ löschte manchmal die falsche Nachricht</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Entfernen nach dem Lesen hatte manchmal nicht die gelesene Nachricht, sondern die Nachricht darüber gelöscht. <strong>Behoben:</strong> Beim Schließen des Viewers (Esc) stehen Fokus und Auswahl in der Liste wieder genau auf der gelesenen Nachricht, auch wenn die Liste währenddessen im Hintergrund neu aufgebaut wurde, etwa durch einen Abruf oder einen Abgleich. Hat man inzwischen selbst in der Liste eine andere Nachricht gewählt, bleibt diese gewählt. Beim Neuaufbau der Liste bleibt außerdem keine alte Zeile mehr mit gewählt.</li>
 <li><strong>Neu:</strong> Debug-Protokoll: Beim Löschen stehen die betroffenen Nachrichten und die Zeile mit dem Fokus darin, beim Schließen des Viewers eine Korrektur der Liste.</li>
@@ -459,12 +493,12 @@
 <title>Version 0.29</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-29/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-29/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Einrichtungshilfe für Gmail, Microsoft, GMX, WEB.DE, Yahoo und iCloud</li>
 <li>Neu: App-Passwort direkt aus der Zwischenablage übernehmen</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Einrichtungshilfe für Anbieter im Konto-Assistenten: Bei Gmail, Microsoft (Outlook.com, Hotmail, Live), GMX, WEB.DE, Yahoo und iCloud öffnet sie sich beim Verlassen des Feldes „E-Mail-Adresse“, sonst über „Einrichtungshilfe für den Anbieter...“ (Alt+E). Sie erklärt die Schritte des Anbieters und öffnet dessen Seiten im Standardbrowser. Die Anmeldung im Browser lässt sich direkt starten, und die Anmeldung kann gleich geprüft werden. „Übernehmen“ trägt Anmeldeverfahren, Kennwort für Posteingang und Postausgang sowie die Server in den Assistenten ein.</li>
 <li><strong>Neu:</strong> App-Passwort aus der Zwischenablage: Kopiert man das neue App-Passwort auf der Seite des Anbieters, trägt Mail-Tool es ein, leert die Zwischenablage und gibt einen Ton aus.</li>
@@ -478,11 +512,11 @@
 <title>Version 0.28.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-28-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-28-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Nur ein Werkzeug für den Herausgeber geändert; für Nutzer keine Änderung</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Lizenzformat beim Erstellen: <code>lizenz_erstellen.cmd</code> fragt jetzt, ob die Lizenz an die Mailadresse gebunden (Format 2, Standard) oder im alten Format ohne Bindung erstellt wird (Format 1, auch für Mail-Tool 0.27 und älter). Beim alten Format ist die Mailadresse freiwillig. Ohne Rückfragen gibt ein viertes Feld das Format an, z. B. <code>lizenz_erstellen.cmd "Name" "" 365 1</code>.</li>
 </ul>
@@ -493,13 +527,13 @@
 <title>Version 0.28</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-28/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-28/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Schutz des Datenordners durch Windows-Rechte, wahlweise EFS-Verschlüsselung</li>
 <li>Lizenzen an die eigene Mailadresse gebunden</li>
 <li>Stärkerer Schutz des Hauptpassworts</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Schutz des Datenordners: Beim Start schränkt Mail-Tool die Zugriffsrechte von <code>data</code> und <code>mailtool.ini</code> auf den eigenen Windows-Benutzer, SYSTEM und die Administratoren ein, wenn noch andere zugreifen dürfen (nicht auf USB- und Netzlaufwerken).</li>
 <li><strong>Neu:</strong> Extras → Datenschutz und Sicherheit: Zustand von Rechten, Laufwerk, EFS und Kennwortschutz; Rechte sofort einschränken; Verschlüsselung durch Windows (EFS) ein- oder ausschalten.</li>
@@ -514,12 +548,12 @@
 <title>Version 0.27</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-27/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-27/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Ablage als mbox wie Thunderbird – die schnellste Ablage</li>
 <li>Neu: Ablage eines Kontos jederzeit umstellen</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Ablage „mbox wie Thunderbird“: je Mailordner eine Datei (Unterordner in .sbd), die schnellste Ablage – beim Speichern etwa viermal so schnell wie die SQLite-Mailbox und zehnmal so schnell wie Einzeldateien, beim Lesen doppelt so schnell wie SQLite; wählbar im Konto-Assistenten und bei der Übernahme aus Thunderbird.</li>
 <li><strong>Neu:</strong> Konten → Ablage umstellen: ein bestehendes Konto zwischen Einzeldateien, SQLite-Mailbox und mbox umstellen, mit Fortschritt, abbrechbar und fortsetzbar.</li>
@@ -532,12 +566,12 @@
 <title>Version 0.26</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-26/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-26/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Nach Unterhaltungen gruppieren</li>
 <li>Fokus nach dem Löschen bleibt an der richtigen Stelle</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Suche hatte bei ausgeschaltetem „Papierkorb einbeziehen“ trotzdem Nachrichten aus den Papierkörben der Konten (IMAP) und aus gelöschten Ordnern gefunden. <strong>Behoben:</strong> Suche macht jetzt die Papierkörbe der Konten samt Unterordnern und gelöschte Ordner nur noch bei angehaktem Kästchen mit; ihre Treffer heißen dann „Papierkorb“.</li>
 <li><strong>Fehler:</strong> Löschen hatte den Fokus danach an den Anfang der Nachrichtenliste gesetzt. <strong>Behoben:</strong> Löschen setzt ihn jetzt auf die folgende Nachricht, nach der letzten auf die neue letzte; ebenso beim Verschieben, als Junk Verschieben, Wiederherstellen und beim Löschen im Viewer.</li>
@@ -550,13 +584,13 @@
 <title>Version 0.25</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-25/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-25/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Tastatur-Manager – alle Tastenkombinationen frei belegbar</li>
 <li>Neu: Spalten und Sortierung der Nachrichtenliste</li>
 <li>Neu: Adressbücher aus und nach Thunderbird übernehmen</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Tastatur-Manager (Extras → Tastatur-Manager...): Tastenkombinationen aller Befehle von Hauptfenster, Viewer, Schreibfenster und Adressbuch ändern, übersichtlich im Baum nach Bereichen und Menüs; bis zu zwei Kombinationen je Befehl, Warnung bei doppelter Belegung, Standard je Befehl oder für alle wiederherstellbar; die Belegung bleibt dauerhaft gespeichert, die Menüs zeigen sie an.</li>
 <li><strong>Neu:</strong> Spalten und Sortierung (Ansicht → Spalten und Sortierung...): Spalten der Nachrichtenliste ein- und ausblenden, ihre Reihenfolge ändern und nach jeder Spalte auf- oder absteigend sortieren; mit der Maus auch per Klick auf den Spaltenkopf.</li>
@@ -570,12 +604,12 @@
 <title>Version 0.24</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-24/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-24/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: S/MIME-Verschlüsselung mit Zertifikaten</li>
 <li>Alle Papierkörbe heißen einheitlich „Papierkorb“</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> S/MIME: Nachrichten mit Zertifikaten verschlüsseln (AES-256) und unterschreiben (SHA-256), S/MIME-Nachrichten im Viewer entschlüsseln und die Unterschrift samt Zertifikatskette prüfen; mit der Kryptografie und den Zertifikatspeichern von Windows, ohne Zusatzprogramm.</li>
 <li><strong>Neu:</strong> S/MIME-Zertifikate verwalten (Extras): eigene Zertifikate (.p12/.pfx mit Kennwort) und die anderer Personen (.cer usw.) importieren, anzeigen, exportieren, löschen; Zertifikate von Absendern gültig unterschriebener Nachrichten übernimmt Mail-Tool selbst.</li>
@@ -591,12 +625,12 @@
 <title>Version 0.23</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-23/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-23/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: .eml-Dateien öffnen und Nachrichten als Datei in die Zwischenablage legen</li>
 <li>Links und Inhaltsverzeichnisse springen zuverlässig an die richtige Stelle</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Kopfzeilen ausgeblendet: Oben im Viewer hatte eine leere Zeile gestanden. <strong>Behoben:</strong> Kopfzeilen ausgeblendet: Die Einfügemarke steht jetzt am Anfang der ersten Zeile mit Text.</li>
 <li><strong>Neu:</strong> E-Mail-Dateien öffnen: Datei → „E-Mail-Datei öffnen“ (Strg+O) zeigt eine oder mehrere .eml-Dateien im Viewer; auch „mailtool.exe nachricht.eml“ bzw. „Öffnen mit“ im Explorer. Läuft Mail-Tool schon, öffnet das laufende Programm die Datei.</li>
@@ -611,12 +645,12 @@
 <title>Version 0.22</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-22/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-22/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Links in der Text-Ansicht, mit K von Link zu Link</li>
 <li>Neu: Kopfzeilen dauerhaft ein- und ausblenden</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Links in der Text-Ansicht: Adressen und E-Mail-Adressen im Text und in den Kopfdaten sind blau unterstrichen und mit Klick oder Eingabetaste im Standardbrowser zu öffnen (E-Mail-Adresse: neue Nachricht), wie in Thunderbird.</li>
 <li><strong>Neu:</strong> Von Link zu Link: K und Umschalt+K springen zum nächsten bzw. vorigen Link und sagen ihn an; Strg+Umschalt+C kopiert die Linkadresse; neues Menü „Links“.</li>
@@ -632,12 +666,12 @@
 <title>Version 0.21</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-21/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-21/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Rechtschreibfehler werden beim Schreiben angesagt</li>
 <li>Neu: Papierkörbe automatisch leeren</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Rechtschreibfehler beim Schreiben unterstrichen: Unbekannte Wörter in Betreff und Nachricht sind rot gewellt unterstrichen, wie in Thunderbird.</li>
 <li><strong>Neu:</strong> Ansage für den Screenreader: Erreicht die Schreibmarke ein unbekanntes Wort, sagt Mail-Tool „Rechtschreibfehler: …“ an; beim Zeilenwechsel nennt es die unbekannten Wörter der Zeile.</li>
@@ -657,11 +691,11 @@
 <title>Version 0.20</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-20/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-20/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Rechtschreibprüfung mit Wörterbüchern von Thunderbird und LibreOffice</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Rechtschreibprüfung beim Schreiben: F7 bzw. die Schaltfläche „Rechtschreibung“ prüft Betreff und Nachricht, mit Vorschlägen, Ändern, Alle ändern, Ignorieren und eigenem Wörterbuch; auf Wunsch automatisch vor dem Senden.</li>
 <li><strong>Neu:</strong> Vorschläge im Kontextmenü: Die Kontextmenütaste im Betreff oder in der Nachricht zeigt Vorschläge für das Wort an der Schreibmarke und schaltet Wörterbücher ein und aus.</li>
@@ -676,12 +710,12 @@
 <title>Version 0.19</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-19/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-19/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Anmeldung im Browser auch für eigene Mailserver</li>
 <li>Zuverlässigere Anmeldung bei Google und Microsoft</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Anmeldung im Browser nach OAuth 2.0 für weitere Anbieter: Neben Google und Microsoft lassen sich eigene Anmeldedienste (z. B. der Firmen-Mailserver) in <code>mailtool.ini</code> eintragen; der Konto-Assistent bietet sie für die passenden Mailadressen an.</li>
 <li><strong>Neu:</strong> Anmeldeverfahren OAUTHBEARER: Mail-Tool meldet sich bei IMAP, POP3 und SMTP auch mit dem genormten Verfahren an, wenn der Server es anbietet, und wählt selbst zwischen XOAUTH2 und OAUTHBEARER.</li>
@@ -697,11 +731,11 @@
 <title>Version 0.18.2</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-18-2/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-18-2/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: eigene Fassung für Windows on ARM</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Fassung für Windows on ARM: <code>mailtool_arm64.exe</code> läuft auf Geräten mit ARM-Prozessor (z. B. Snapdragon) ohne Emulation; Updates ersetzen sie wie die anderen Fassungen.</li>
 <li><strong>Behoben:</strong> Protokoll: Das Debug-Protokoll nennt bei der ARM-Fassung die Architektur „ARM64“ statt „x64“.</li>
@@ -713,11 +747,11 @@
 <title>Version 0.18.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-18-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-18-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Anmeldung im Browser klappt auch mit Chrome und Edge</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Anmeldeverfahren: In den Konto-Einstellungen und im Assistenten fehlte bei Gmail- und Outlook-Konten die Auswahl „Im Browser anmelden“, solange keine Anwendungskennung eingetragen war. <strong>Behoben:</strong> Anmeldeverfahren: Die Auswahl erscheint immer; ohne Kennung mit dem Zusatz „nicht eingerichtet“ und einer Erklärung beim Auswählen.</li>
 <li><strong>Behoben:</strong> Anmeldung im Browser: Mail-Tool nimmt die Rückleitung des Browsers auch an, wenn der Browser vorab leere Verbindungen öffnet (Chrome, Edge und andere Chromium-Browser).</li>
@@ -729,12 +763,12 @@
 <title>Version 0.18</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-18/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-18/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Anmeldung im Browser (OAuth2) für Google und Microsoft</li>
 <li>Update-Prüfung bei jedem Start</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Anmeldung im Browser (OAuth2): Konten bei Google (Gmail) und Microsoft (Outlook.com, Hotmail, Microsoft 365) melden sich im Standardbrowser an statt mit Kennwort; gilt für IMAP, POP3, IMAP IDLE und SMTP.</li>
 <li><strong>Neu:</strong> dauerhaft angemeldet: Mail-Tool speichert ein verschlüsseltes Anmelde-Token und erneuert den Zugang selbst; nach Ablauf oder Widerruf fragt es nach einer erneuten Anmeldung.</li>
@@ -749,11 +783,11 @@
 <title>Version 0.17</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-17/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-17/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: 14 Tage Testphase und persönliche Jahreslizenz gegen Spende</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Testversion: Mail-Tool lässt sich 14 Tage ab dem ersten Start mit allen Funktionen ausprobieren; danach sind Abruf und Import abgeschaltet, alle gespeicherten Nachrichten bleiben lesbar, durchsuchbar und exportierbar.</li>
 <li><strong>Neu:</strong> Lizenzdatei: Eine persönliche, signierte Lizenzdatei (jährlich gegen eine kleine Spende) schaltet Abruf und Import wieder frei; einspielen über ? → Lizenzdatei einspielen.</li>
@@ -767,11 +801,11 @@
 <title>Version 0.16</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-16/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-16/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Übernahme aus und nach Thunderbird</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Übernahme aus Thunderbird: Datei &gt; Aus Thunderbird importieren übernimmt Konten mit Einstellungen, Ordner und Nachrichten (POP3 und Lokale Ordner), Kennwörter und OpenPGP-Schlüssel aus einem gefundenen Profil, einem angegebenen Profilordner (z. B. Thunderbird Portable) oder einer Thunderbird-Sicherung (ZIP).</li>
 <li><strong>Neu:</strong> Export nach Thunderbird: Datei &gt; Nach Thunderbird exportieren schreibt Konten, Ordner, Nachrichten, Kennwörter und Schlüssel in ein vorhandenes Profil, in einen leeren Ordner als neues Profil oder in eine Sicherung (ZIP) für Extras &gt; Importieren.</li>
@@ -785,11 +819,11 @@
 <title>Version 0.15</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-15/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-15/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Adressvorschläge beim Tippen und „Antworten an Liste“</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Antworten an Liste: antwortet bei Nachrichten einer Mailingliste an die Listenadresse (Strg+Umschalt+L; Menü Nachricht im Hauptfenster und im Viewer, Kontextmenü der Nachrichtenliste).</li>
 <li><strong>Neu:</strong> Adressvorschläge: An, Kopie und Blindkopie schlagen beim Tippen Kontakte und Listen aus dem Adressbuch vor; Pfeil runter wählt, Eingabe übernimmt.</li>
@@ -802,11 +836,11 @@
 <title>Version 0.14</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-14/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-14/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Programm-Updates funktionieren wieder ohne eigene Einstellung</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Update-Adresse: Die eingebaute Update-Adresse hatte nicht gewirkt, sobald die Einstellungen einmal gespeichert waren; Updates klappten nur mit einem Eintrag im Einstellungsdialog. <strong>Behoben:</strong> Update-Adresse: Mail-Tool fragt immer zuerst die eingebaute Adresse ab und nur, wenn das scheitert, die im Dialog eingetragene.</li>
 <li><strong>Neu:</strong> Ausweichadresse: Das Feld „Update-Adresse“ dient nur noch als Ausweichadresse und bleibt normalerweise leer; die eingebaute Adresse wird nicht angezeigt.</li>
@@ -818,11 +852,11 @@
 <title>Version 0.13</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-13/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-13/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Update-Adresse einstellbar, Update-Paket wieder vollständig</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Update-Adresse: holt Programm-Updates von einer einstellbaren Adresse (Extras → Einstellungen → Programm-Updates → Update-Adresse); die Einstellung aus 0.12 wird übernommen.</li>
 <li><strong>Neu:</strong> Anleitung: richtet sich nur noch an Nutzer; Änderungen stehen je Version als kurze Stichpunkte.</li>
@@ -836,12 +870,12 @@
 <title>Version 0.12</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-12/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-12/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Programm-Updates direkt aus Mail-Tool</li>
 <li>Bessere Schlüsselwahl bei OpenPGP</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Programm-Updates: „? → Auf Update prüfen...“ lädt, prüft und installiert neue Versionen; Sicherung der alten Version und Rückkehr zu ihr bei Fehlern.</li>
 <li><strong>Neu:</strong> tägliche Update-Prüfung: einschaltbar unter Extras → Einstellungen → Programm-Updates.</li>
@@ -858,11 +892,11 @@
 <title>Version 0.11</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-11/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-11/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Jeder Ordner merkt sich die zuletzt gewählte Nachricht</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Auswahl je Ordner: Jeder Ordner merkt sich die zuletzt gewählte Nachricht; F6/Tab springt direkt darauf, auch nach einem Neustart.</li>
 <li><strong>Neu:</strong> „Über Mail-Tool“: zeigt GnuPG-Version, Pfad von gpg.exe und 7-Zip-Version.</li>
@@ -876,11 +910,11 @@
 <title>Version 0.10</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-10/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-10/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>GnuPG auf Knopfdruck herunterladen und einrichten</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> GnuPG herunterladen: lädt, prüft und entpackt „GnuPG für Windows“ in den Ordner <code>pgp</code>, ohne Installation.</li>
 <li><strong>Neu:</strong> GnuPG aktualisieren: prüft auf eine neue Version und ersetzt den Ordner <code>pgp</code>.</li>
@@ -894,11 +928,11 @@
 <title>Version 0.9</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-9/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-9/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: OpenPGP – verschlüsseln und unterschreiben</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> OpenPGP: verschlüsseln, entschlüsseln, unterschreiben und prüfen über GnuPG, mit geschütztem Betreff.</li>
 <li><strong>Neu:</strong> Schlüsselverwaltung: erzeugen, importieren, online suchen, exportieren, sichern, Akzeptanz festlegen.</li>
@@ -911,11 +945,11 @@
 <title>Version 0.8</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-8/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-8/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Nachrichten speichern und exportieren, Papierkörbe einzeln leeren</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Papierkörbe leeren: „Datei → Alle Papierkörbe leeren“ bzw. „Ordner → Papierkorb leeren“ nur für den gewählten Papierkorb.</li>
 <li><strong>Neu:</strong> Speichern und Exportieren im Viewer: <code>.eml</code>, <code>.txt</code>, <code>.html</code>, <code>.mbox</code>, <code>.emlx</code>.</li>
@@ -930,12 +964,12 @@
 <title>Version 0.7</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-7/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-7/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Nachrichtenfilter und lernender Junk-Filter</li>
 <li>Ordner abonnieren, Textkodierung wählen</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Standardordner in der Sprache der Oberfläche: Posteingang, Gesendet, Entwürfe, Papierkorb, Junk heißen wie in der gewählten Sprache.</li>
 <li><strong>Neu:</strong> Papierkorb des IMAP-Kontos als Standardordner, bei Bedarf auf dem Server angelegt.</li>
@@ -956,12 +990,12 @@
 <title>Version 0.6</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-6/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-6/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: IMAP-Abgleich in beide Richtungen und IMAP IDLE</li>
 <li>Schnelle Nachrichtenliste auch bei sehr großen Ordnern</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> IMAP in beide Richtungen: Ordner und Nachrichten werden mit dem Server abgeglichen, Änderungen sofort übertragen.</li>
 <li><strong>Neu:</strong> IMAP IDLE: neue Nachrichten im Posteingang erscheinen sofort.</li>
@@ -975,11 +1009,11 @@
 <title>Version 0.5</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-5/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-5/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Debug-Protokoll je Mailkonto</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Protokolle je Mailkonto: Einträge zu einem Konto stehen im Ordner <code>logs</code> des Kontos, das allgemeine Protokoll enthält keine Kontodaten mehr.</li>
 <li><strong>Neu:</strong> Kopf nur einmal je Protokolldatei; geänderte Einstellungen als eigene Einträge.</li>
@@ -991,11 +1025,11 @@
 <title>Version 0.4</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-4/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-4/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Debug-Protokoll</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Debug-Protokoll: Extras → Einstellungen → Debug-Protokoll, vier Stufen, eine Datei pro Tag, Absturzbericht mit Minidump.</li>
 <li><strong>Fehler:</strong> Zugriffstaste (englisch): Im Einstellungsdialog hatten zwei Einträge dieselbe Taste. <strong>Behoben:</strong> Zugriffstaste: „Empty t&amp;rash...“.</li>
@@ -1007,11 +1041,11 @@
 <title>Version 0.3</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-3/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-3/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Zustand beim Neustart wiederhergestellt, eigene Reihenfolge der Ordner</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Zustand beim Neustart: Baum, gewählter Ordner, Nachricht und Fokus werden wiederhergestellt.</li>
 <li><strong>Neu:</strong> eigene Reihenfolge von Konten und Ordnern (Strg+Umschalt+Pfeil hoch/runter).</li>
@@ -1025,11 +1059,11 @@
 <title>Version 0.2</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-2/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-2/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Neu: Adressbuch mit Listen, Import und Export</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Adressbuch: eigene Datei, Listen, Suche, Import und Export (vCard, CSV).</li>
 <li><strong>Neu:</strong> Adressen sammeln: Empfänger gesendeter Nachrichten kommen nach „Gesammelte Adressen“.</li>
@@ -1044,11 +1078,11 @@
 <title>Version 0.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-1/</guid>
-<description><![CDATA[<h2>Kurz gesagt</h2>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
 <ul>
 <li>Erste Version: Mailkonten, Lesen, Schreiben, Ordner und Papierkorb</li>
 </ul>
-<h2>Alle Änderungen im Detail</h2>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Neu:</strong> Mailkonten mit Assistent und Zugangsprüfung (POP3, IMAP, SMTP; SSL/TLS und STARTTLS).</li>
 <li><strong>Neu:</strong> Hauptfenster mit Baum und Nachrichtenliste, Viewer (Text und HTML), Verfassen, Suche.</li>

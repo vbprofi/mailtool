@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gefälschte Absender erkennen, Newsletter abbestellen – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="absender-pruefen">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/" aria-current="page">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/features/">Funktionen</a></p>
+<h1>Gefälschte Absender erkennen, Newsletter abbestellen</h1>
+<p>Betrügerische Mails sehen oft täuschend echt aus – wer sie nicht sieht, sondern hört, hat es noch schwerer, kleine Unterschiede zu bemerken. Ab Version 0.60 hilft Mail-Tool dabei.</p>
+<h2 id="absenderprufung-im-viewer">Absenderprüfung im Viewer</h2>
+<p>In den Kopfdaten steht unter „Von“ die Zeile <strong>Absender</strong>. Sie sagt, was Ihr eigener Mailanbieter beim Empfang geprüft hat:</p>
+<ul>
+<li><strong>„vom Anbieter bestätigt“</strong> (mit DMARC, DKIM oder SPF): Die Nachricht stammt wirklich von der Domain im Feld „Von“.</li>
+<li><strong>„vom Anbieter NICHT bestätigt“</strong>: Die Prüfung ist fehlgeschlagen – dann erscheint zusätzlich ganz oben eine Warnung.</li>
+<li><strong>„vom Anbieter geprüft, aber nicht bestätigt“</strong>: Die Domain des Absenders veröffentlicht keine Prüfangaben.</li>
+<li><strong>„keine Prüfung durch den Anbieter erkennbar“</strong>: Es gibt keine verlässliche Angabe.</li>
+</ul>
+<p>Mail-Tool wertet dafür nur die Angabe aus, die nachweislich von <strong>Ihrem</strong> Anbieter stammt (erkannt werden u. a. Gmail, Microsoft, GMX/WEB.DE, iCloud, Yahoo, Proton und Fastmail). Eine vom Betrüger selbst mitgeschickte Angabe zählt nicht.</p>
+<h2 id="warnung-vor-tauschungen">Warnung vor Täuschungen</h2>
+<p>Ganz oben in den Kopfdaten warnt Mail-Tool – und sagt „Absender zweifelhaft“ an –, wenn</p>
+<ul>
+<li>die Domain Zeichen aus anderen Schriften enthält, die wie eine bekannte Domain aussehen (etwa ein kyrillisches „а“ in „аpple.com“), oder</li>
+<li>der Anzeigename eine andere Mailadresse nennt als die, von der wirklich gesendet wurde („service@paypal.com“ &lt;x@betrug.example&gt;).</li>
+</ul>
+<p>Echte internationale Domains wie „bücher.de“ werden ganz normal genannt.</p>
+<h2 id="newsletter-abbestellen">Newsletter abbestellen</h2>
+<p><strong>Nachricht → Newsletter abbestellen…</strong> (im Hauptfenster und im Viewer) nutzt die Abmeldeangabe, die seriöse Newsletter mitschicken. Nach einer Rückfrage, die das Ziel nennt,</p>
+<ul>
+<li>meldet Mail-Tool Sie direkt ab, wenn der Absender „Abbestellen mit einem Klick“ anbietet,</li>
+<li>öffnet sonst ein fertig ausgefülltes Senden-Fenster an die Abmeldeadresse (gesendet wird erst mit „Senden“),</li>
+<li>oder öffnet die Abmeldeseite im Browser.</li>
+</ul>
+<p><strong>Tipp:</strong> Bei unerwünschter Werbung besser nicht abbestellen, sondern mit <kbd>Strg</kbd>+<kbd>J</kbd> als Junk markieren – eine Abmeldung verrät dem Absender nur, dass Ihre Adresse gelesen wird.</p>
+<p>Mehr dazu: <a href="/handbuch/lesen/">Lesen</a> · <a href="/handbuch/sicherheit/">Sicherheit</a></p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/features/verschluesselung/">Vorherige Funktion: Verschlüsselt mit OpenPGP und S/MIME</a>
+<a rel="next" href="/features/rechtschreibung/">Nächste Funktion: Rechtschreibprüfung, die sich hören lässt</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
