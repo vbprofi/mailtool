@@ -1,8 +1,7 @@
-Mail-Tool 0.53.0
+Mail-Tool 0.54.0
 
-- Neu Google-Anmeldearten: In Ausgaben, in denen der Herausgeber die Anmeldung im Browser oder das App-Passwort abgeschaltet hat, ist die Auswahl ausgegraut.
-- Bug Präparierte Kalendereinladungen hatten Rechenüberläufe verursacht. Fix Einladungen lesen macht jetzt: Zahlen werden begrenzt.
-- Bug Ein präparierter Betreff hatte bei der Braille-Ausgabe über JAWS weitere JAWS-Funktionen aufrufen können. Fix Braille-Ausgabe über JAWS macht jetzt: kritische Zeichen werden ersetzt.
-- Bug Anhänge wie .py, .theme, .search-ms, .svg, .mht oder .rdp hatten sich direkt öffnen lassen. Fix Anhänge öffnen macht jetzt: Diese Endungen sind wie bei Outlook gesperrt.
-- Bug Ein bösartiger IMAP-Server hatte mit einer endlos langen Antwort den Speicher füllen können. Fix IMAP-Abruf macht jetzt: Antworten sind begrenzt.
-- Bug mailto:-Adressen mit Steuerzeichen hatten diese in Betreff und Adressen übernommen. Fix Kommandozeile und mailto: machen jetzt: Steuerzeichen werden zu Leerzeichen.
+- Neu Eigene Ablage für lokale Ordner und ihre Unterordner: Einzeldateien, SQLite-Mailbox oder mbox in data\Lokale Ordner (Extras > Einstellungen > Wartung). Voreinstellung bleibt die Ablage beim Konto der Nachricht; vorhandene Nachrichten ziehen nach Rückfrage um.
+- Neu "Neuer Ordner" legt den Ordner wie in Thunderbird in "Lokale Ordner" an; neue lokale Ordner erscheinen sofort in der Ablage.
+- Neu Datenbanken bereinigen (Einstellungen > Wartung): prüft und verdichtet alle SQLite-Dateien samt WAL-Dateien und komprimiert auf Wunsch die mbox-Dateien; mit Übersicht vorher und Bericht danach.
+- Neu Konto-Einstellungen (F2) in Registerkarten: Allgemein, Posteingang, Postausgang, Abruf und Ablage; Wechsel mit Strg+Tab bzw. Strg+Bild ab/auf.
+- Sicherheit: Ablage der lokalen Ordner nie im Ordner eines Kontos; Datenbanken bereinigen und key4.db aus Thunderbird-Profilen im geschützten Modus von SQLite.
