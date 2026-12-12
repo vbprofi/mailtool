@@ -1,14 +1,13 @@
-Mail-Tool 0.60.0
+Mail-Tool 0.61.0
 
-- Schneller bei großen Postfächern: Abruf, Zählen, Sortieren und Markieren laufen ohne ständiges Neuladen; die Liste stockt beim Abruf nicht mehr.
-- IMAP IDLE: Gelesen- und Stern-Markierungen lösen keinen vollständigen Abruf mit neuer Anmeldung mehr aus.
-- mbox auf USB-Sticks deutlich schneller (gesammeltes Schreiben).
-- Postausgang übersteht einen Absturz; eigener Thread für den Versand.
-- Absenderprüfung im Viewer (vom Anbieter bestätigt / nicht bestätigt, täuschende Domains, fremde Adresse im Anzeigenamen); die Zeile „Absender“ steht immer in den Kopfdaten.
-- Newsletter abbestellen (List-Unsubscribe, auch mit einem Klick).
-- Suche mit von:, an:, betreff:, hat:anhang, ist:ungelesen, nach:, vor:; im Hintergrund mit Abbrechen; gespeicherte Suchen.
-- Filter auch für neue Nachrichten in anderen Ordnern; Weiterleiten im Text.
-- Datensicherung (Extras > Datensicherung...), zurückholen über "Von Mail-Tool importieren".
-- Einstellung "Gelöschte Inhalte in den Datenbanken überschreiben" (abschaltbar für mehr Tempo).
-- "Alle Konten" zeigt alle Nachrichten aller Konten, "Lokale Ordner" auch die Unterordner; Konto "Lokal" bei lokalen Ordnern.
-- Suchindex für den Nachrichtentext (im Hintergrund aufgebaut), IMAP QRESYNC, zwei Abruf-Threads, weniger Arbeitsspeicher für die Liste.
+- Microsoft (Outlook.com, Hotmail): nach "User is authenticated but not connected" eine gemeinsame Pause für alle Verbindungen (40 Sekunden bis 15 Minuten, nächster Versuch in der Statuszeile, F5 versucht einmal sofort), höchstens zwei Verbindungen je Postfach, keine schnellen Wiederholungen; Push wird alle 8 Minuten erneuert, damit Microsoft sie nicht still trennt.
+- Microsoft: Abruf und Übertragen nutzen die angemeldete Push-Verbindung mit (keine zweite Anmeldung), 3 Sekunden Abstand nach jeder Sitzung, Änderungen gesammelt; Push wird nach dem Start nicht mehr neu angemeldet; Push bleibt verbunden, wenn eine andere Verbindung Nachrichten verschiebt.
+- Löschen auf der ersten Zeile einer Unterhaltung löscht die ganze Gruppe, auch aufgeklappt.
+- Konten > Outlook.com-Postfach prüfen... mit Ergebnis und Hinweisen; versuchsweise MsSaslIr=1 und MsPreferIPv4=1 in mailtool.ini.
+- Absenderprüfung sicherer: andere Anbieter erst, wenn ihre Kennung nachweislich auf den meisten Nachrichten des Kontos steht.
+- Abbestellen mit einem Klick nur mit bestätigter DKIM-Signatur und nicht im Junk-Ordner; verdächtige Adressen werden übergangen.
+- Suchindex entfernt gelöschte Nachrichten sofort; Datensicherung mit langen Pfaden und während Versand/Übertragen; weitere Fehlerbehebungen (IMAP-UID-Bereiche, Protokoll).
+- Neue IMAP-Nachrichten werden im Abruf-Thread gespeichert; Unterhaltungen brauchen weniger Arbeitsspeicher.
+- Identitäten: weitere Absenderadressen je Konto (Konten > Identitäten).
+- Gespeicherte Suchen als Ordner im Baum.
+- Messpunkte im Debug-Protokoll.
