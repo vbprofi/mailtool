@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mail-Tool verschlüsselt auf dem USB-Stick (VeraCrypt) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="usb-stick-veracrypt">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/" aria-current="page">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/anleitungen/">Anleitungen</a></p>
+<h1>Mail-Tool verschlüsselt auf dem USB-Stick (VeraCrypt)</h1>
+<p>Mail-Tool ist portabel: Programm, Einstellungen, Nachrichten, Adressbuch und Schlüssel liegen in einem einzigen Ordner. Damit passt es auf einen USB-Stick und läuft an jedem Windows-PC und Notebook, ohne Installation.</p>
+<p>Verliert man den Stick, kann aber jeder Ihre Nachrichten und Ihr Adressbuch lesen. Das Hauptpasswort von Mail-Tool schützt nur die Kennwörter der Konten, nicht die Nachrichten. Diese Anleitung legt Mail-Tool deshalb in einen <strong>verschlüsselten VeraCrypt-Container</strong> auf dem Stick. Ohne das VeraCrypt-Passwort ist der Inhalt nicht lesbar.</p>
+<h2 id="was-sie-brauchen">Was Sie brauchen</h2>
+<ul>
+<li>einen USB-Stick mit genug Platz, am besten 32 GB oder mehr. Schnelle Sticks (USB 3) machen Mail-Tool spürbar schneller.</li>
+<li><strong>VeraCrypt</strong> für Windows, kostenlos von veracrypt.io (die offizielle Seite des Projekts).</li>
+<li>das aktuelle Mail-Tool (<a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip</a>) oder Ihr bestehender Mail-Tool-Ordner.</li>
+<li><strong>Administratorrechte</strong> auf jedem PC, an dem Sie den Container öffnen wollen. VeraCrypt braucht sie, um seinen Treiber zu laden. Mehr dazu unter „Grenzen“.</li>
+</ul>
+<h2 id="das-wichtigste-vorab-die-kennworter-der-konten">Das Wichtigste vorab: die Kennwörter der Konten</h2>
+<p>Ohne Hauptpasswort verschlüsselt Mail-Tool die Kennwörter der Konten mit Ihrem Windows-Benutzer. <strong>Sie lassen sich nur unter demselben Windows-Benutzer verwenden.</strong> Auf einem anderen PC oder unter einem anderen Benutzer geben Sie die Kennwörter der Konten deshalb neu ein. Für den Stick, der zwischen mehreren PCs wandert, wäre das bei jedem Wechsel lästig.</p>
+<p>Die Lösung ist das <strong>Hauptpasswort</strong> von Mail-Tool. Es ist genau für diesen Fall gedacht:</p>
+<ul>
+<li>Mit Hauptpasswort verschlüsselt Mail-Tool die Kennwörter selbst (AES-256). Sie sind dann <strong>auf jedem PC lesbar</strong>, nachdem Sie beim Start das Hauptpasswort eingegeben haben.</li>
+<li>Das gilt auch für Konten mit Anmeldung im Browser (Microsoft, Google): Das gespeicherte Anmelde-Token ist ebenso geschützt und reist mit, eine neue Anmeldung im Browser ist nicht nötig.</li>
+<li>Ohne Eingabe des Hauptpassworts ruft Mail-Tool nichts ab und sendet nichts. Gespeicherte Nachrichten bleiben lesbar.</li>
+<li>Ein <strong>vergessenes Hauptpasswort lässt sich nicht wiederherstellen</strong>. Dann müssen Sie die Kennwörter aller Konten neu eingeben. Bewahren Sie es also gut auf, zum Beispiel in Ihrem Passwort-Manager.</li>
+</ul>
+<p>Sie haben also zwei Passwörter: das <strong>VeraCrypt-Passwort</strong> schützt den ganzen Container, das <strong>Hauptpasswort</strong> die Kennwörter der Konten. Nehmen Sie zwei verschiedene.</p>
+<h2 id="schritt-1-den-stick-vorbereiten">Schritt 1: Den Stick vorbereiten</h2>
+<p>Ein Container ist eine einzige große Datei auf dem Stick. Viele Sticks sind mit FAT32 formatiert, und FAT32 erlaubt nur Dateien bis 4 GB. Formatieren Sie den Stick deshalb mit <strong>exFAT</strong>:</p>
+<ol>
+<li>Sichern Sie alles, was schon auf dem Stick liegt. Beim Formatieren wird es gelöscht.</li>
+<li>Im Explorer den Stick wählen, Kontextmenü (<kbd>Umschalt</kbd>+<kbd>F10</kbd>) → <strong>Formatieren…</strong></li>
+<li>Unter <strong>Dateisystem</strong> „exFAT“ wählen, dann <strong>Starten</strong>.</li>
+</ol>
+<p>exFAT lesen alle Windows-Versionen ab Windows 7.</p>
+<h2 id="schritt-2-veracrypt-auf-den-stick-bringen">Schritt 2: VeraCrypt auf den Stick bringen</h2>
+<p>Damit Sie an fremden PCs nichts installieren müssen, kommt VeraCrypt selbst mit auf den Stick (der „Traveler Disk“-Modus von VeraCrypt):</p>
+<ol>
+<li>Installieren Sie VeraCrypt einmal auf Ihrem eigenen PC.</li>
+<li>Starten Sie VeraCrypt und wählen Sie <strong>Extras → Traveler Disk Setup…</strong> (englisch „Tools → Traveler Disk Setup“).</li>
+<li>Geben Sie als Ziel den Stick an, zum Beispiel <code>E:\VeraCrypt</code>.</li>
+<li>Den automatischen Start beim Einstecken lassen Sie ausgeschaltet, Windows führt ihn ohnehin nicht aus.</li>
+<li><strong>Erstellen</strong> wählen. VeraCrypt kopiert seine Programmdateien in den Ordner auf dem Stick.</li>
+</ol>
+<h2 id="schritt-3-den-container-anlegen">Schritt 3: Den Container anlegen</h2>
+<ol>
+<li>In VeraCrypt <strong>Volume erstellen</strong> wählen.</li>
+<li><strong>Eine verschlüsselte Containerdatei erstellen</strong> → Weiter.</li>
+<li><strong>Standard-VeraCrypt-Volume</strong> → Weiter.</li>
+<li><strong>Datei auswählen…</strong> und auf dem Stick einen Namen eintragen, zum Beispiel <code>E:\mailtool.hc</code>. Die Datei gibt es noch nicht, VeraCrypt legt sie an.</li>
+<li>Verschlüsselung: die Vorgaben (<strong>AES</strong>, <strong>SHA-512</strong>) passen.</li>
+<li><strong>Größe des Containers:</strong> so groß, dass Ihre Nachrichten heute und in den nächsten Jahren hineinpassen, aber mit etwas Platz auf dem Stick für Sicherungen. Auf einem 64-GB-Stick zum Beispiel 40 GB. Die Größe lässt sich später nur umständlich ändern.</li>
+<li><strong>Passwort:</strong> ein langes Passwort, das Sie sich merken können, zum Beispiel ein Satz aus mehreren Wörtern. Ohne dieses Passwort sind die Daten verloren, auch für Sie.</li>
+<li>Wenn VeraCrypt nach großen Dateien fragt: <strong>Ja</strong>. Große mbox-Dateien und Datenbanken sind bei Mail-Tool normal.</li>
+<li><strong>Dateisystem: exFAT.</strong> Nicht NTFS, siehe unten bei „Mail-Tool einstellen“.</li>
+<li>VeraCrypt bittet nun, die Maus zufällig im Fenster zu bewegen, um Zufallsdaten zu sammeln. Je länger, desto besser. Die Schaltfläche <strong>Formatieren</strong> lässt sich auch so wählen. Je nach Größe und Stick dauert das Formatieren einige Minuten bis über eine Stunde.</li>
+</ol>
+<h2 id="schritt-4-den-container-einbinden">Schritt 4: Den Container einbinden</h2>
+<ol>
+<li>Im Hauptfenster von VeraCrypt einen freien Laufwerksbuchstaben wählen, zum Beispiel <strong>M:</strong> (wie „Mail“). Nehmen Sie an allen PCs möglichst denselben.</li>
+<li><strong>Datei…</strong> → <code>E:\mailtool.hc</code> wählen.</li>
+<li><strong>Optionen…</strong> bzw. <strong>Einbinden-Optionen:</strong> <strong>„Als Wechselmedium einbinden“</strong> ankreuzen.</li>
+<li><strong>Einbinden</strong> und das VeraCrypt-Passwort eingeben.</li>
+</ol>
+<p>Im Explorer erscheint jetzt das Laufwerk M:. Alles, was Sie darauf speichern, wird verschlüsselt im Container abgelegt.</p>
+<h2 id="schritt-5-mail-tool-in-den-container-legen">Schritt 5: Mail-Tool in den Container legen</h2>
+<p><strong>Neu anfangen:</strong> Den Inhalt von <code>mail-tool.zip</code> nach <code>M:\Mail-Tool</code> entpacken und <code>M:\Mail-Tool\mailtool.exe</code> starten. Der Assistent führt durch das erste Konto.</p>
+<p><strong>Bestehendes Mail-Tool umziehen:</strong></p>
+<ol>
+<li>Mail-Tool beenden – ganz, nicht nur das Fenster schließen. Läuft es im Infobereich weiter, dort <strong>Beenden</strong> wählen.</li>
+<li>Den ganzen Mail-Tool-Ordner (mit <code>mailtool.ini</code> und <code>data</code>) nach <code>M:\Mail-Tool</code> kopieren.</li>
+<li><code>M:\Mail-Tool\mailtool.exe</code> starten und prüfen, ob Konten und Nachrichten da sind.</li>
+<li>Erst dann den alten Ordner auf dem PC löschen – oder als Sicherung behalten.</li>
+</ol>
+<p>Alternativ geht der Umzug über <strong>Extras → Datensicherung…</strong> und danach <strong>Datei → Von Mail-Tool importieren…</strong> im neuen Mail-Tool, siehe <a href="/anleitungen/datensicherung/">Daten sichern und zurückholen</a>.</p>
+<h2 id="schritt-6-mail-tool-fur-den-wechsel-zwischen-pcs-einstellen">Schritt 6: Mail-Tool für den Wechsel zwischen PCs einstellen</h2>
+<p>Diese Einstellungen machen Sie einmal, im Mail-Tool auf dem Stick:</p>
+<ol>
+<li><strong>Hauptpasswort einrichten:</strong> <strong>Extras → Hauptpasswort → Einrichten oder ändern</strong>. Ab jetzt fragt Mail-Tool beim Start danach, und die Kennwörter funktionieren an jedem PC. Haben Sie Mail-Tool vorher an einem anderen PC oder unter einem anderen Windows-Benutzer benutzt, geben Sie fehlende Kennwörter jetzt einmal in den Konto-Einstellungen (<kbd>F2</kbd>) neu ein.</li>
+<li><strong>Zugriffsrechte nicht einschränken:</strong> Öffnen Sie <strong>Extras → Datenschutz und Sicherheit</strong>. Auf USB-Sticks schränkt Mail-Tool die Rechte des Datenordners nicht ein, und ein exFAT-Container kennt ohnehin keine Rechte. Sollte dort trotzdem „eingeschränkt“ stehen, schalten Sie die Einschränkung aus. Sonst wäre der Datenordner auf einem anderen PC gesperrt.</li>
+<li><strong>Kein EFS:</strong> „Mit Windows verschlüsseln (EFS)“ bleibt aus. EFS bindet die Dateien an Ihr Windows-Konto, und an einem anderen PC könnten Sie sie nicht mehr öffnen. Den Schutz übernimmt hier VeraCrypt.</li>
+<li><strong>Instanzprüfung eingeschaltet lassen</strong> (Extras → Einstellungen → Allgemein). Sie verhindert, dass zwei Mail-Tools gleichzeitig mit demselben Datenordner arbeiten.</li>
+</ol>
+<h2 id="schritt-7-start-und-ende-mit-einem-doppelklick">Schritt 7: Start und Ende mit einem Doppelklick</h2>
+<p>Damit Sie an fremden PCs nicht jedes Mal VeraCrypt bedienen müssen, legen Sie auf den Stick (nicht in den Container) eine Datei <code>Mail-Tool starten.cmd</code> mit folgendem Inhalt. Sie</p>
+<ul>
+<li>bindet den Container als Laufwerk M: ein (VeraCrypt fragt nach dem Passwort),</li>
+<li>startet die passende Fassung von Mail-Tool (64 Bit, 32 Bit oder ARM),</li>
+<li>wartet, bis Mail-Tool beendet ist,</li>
+<li>und trennt den Container danach wieder.</li>
+</ul>
+<pre><code class="language-bat">@echo off
+setlocal
+rem Laufwerk des Sticks, Container und Laufwerksbuchstabe
+set STICK=%~d0
+set CONTAINER=%STICK%\mailtool.hc
+set LW=M
+
+rem Container einbinden: als Wechselmedium, VeraCrypt fragt nach dem Passwort
+&quot;%STICK%\VeraCrypt\VeraCrypt.exe&quot; /volume &quot;%CONTAINER%&quot; /letter %LW% /mountoption rm /quit
+
+rem bis zu 60 Sekunden warten, bis das Laufwerk da ist
+set /a N=0
+:warten
+if exist %LW%:\Mail-Tool\mailtool.exe goto starten
+set /a N+=1
+if %N% GEQ 60 (
+  echo Der Container wurde nicht eingebunden.
+  pause
+  exit /b 1
+)
+timeout /t 1 /nobreak &gt;nul
+goto warten
+
+:starten
+rem passende Fassung waehlen
+set EXE=mailtool.exe
+if /i &quot;%PROCESSOR_ARCHITECTURE%&quot;==&quot;ARM64&quot; set EXE=mailtool_arm64.exe
+if /i &quot;%PROCESSOR_ARCHITECTURE%&quot;==&quot;x86&quot; if not defined PROCESSOR_ARCHITEW6432 set EXE=mailtool_x86.exe
+
+rem Mail-Tool starten und warten, bis es beendet ist
+start &quot;&quot; /wait /d &quot;%LW%:\Mail-Tool&quot; &quot;%LW%:\Mail-Tool\%EXE%&quot;
+
+rem Container wieder trennen
+&quot;%STICK%\VeraCrypt\VeraCrypt.exe&quot; /dismount %LW% /quit
+if exist %LW%:\ (
+  echo Der Container konnte nicht getrennt werden. Ist noch eine Datei darauf geoeffnet?
+  echo Bitte in VeraCrypt &quot;Trennen&quot; waehlen, bevor Sie den Stick abziehen.
+  pause
+) else (
+  echo Mail-Tool ist beendet und der Container getrennt.
+  echo Sie koennen den Stick jetzt sicher entfernen.
+  timeout /t 5 &gt;nul
+)
+</code></pre>
+<p>Hinweise zum Skript:</p>
+<ul>
+<li>Liegt VeraCrypt auf dem Stick in einem anderen Ordner als <code>\VeraCrypt</code>, passen Sie die beiden Zeilen mit <code>VeraCrypt.exe</code> an. Ebenso den Namen <code>mailtool.hc</code> und den Buchstaben <code>M</code>.</li>
+<li>Windows fragt beim Start von VeraCrypt nach Administratorrechten (Benutzerkontensteuerung). Das ist normal.</li>
+<li>Das Skript trennt den Container erst, wenn Mail-Tool <strong>wirklich beendet</strong> ist. Läuft Mail-Tool im Infobereich weiter, beenden Sie es dort.</li>
+<li>Ein Container lässt sich nicht trennen, solange eine Datei darauf geöffnet ist, zum Beispiel ein Anhang in Word. Schließen Sie diese vorher.</li>
+</ul>
+<h2 id="so-arbeiten-sie-an-einem-anderen-pc">So arbeiten Sie an einem anderen PC</h2>
+<ol>
+<li>Stick einstecken und <code>Mail-Tool starten.cmd</code> auf dem Stick starten.</li>
+<li>Die Benutzerkontensteuerung bestätigen und das <strong>VeraCrypt-Passwort</strong> eingeben.</li>
+<li>Mail-Tool startet und fragt nach dem <strong>Hauptpasswort</strong>. Danach ruft es wie gewohnt ab.</li>
+<li>Zum Schluss Mail-Tool beenden (<kbd>Alt</kbd>+<kbd>F4</kbd> bzw. im Infobereich <strong>Beenden</strong>). Das Skript trennt den Container.</li>
+<li>Den Stick über <strong>Hardware sicher entfernen</strong> abmelden und abziehen.</li>
+</ol>
+<p><strong>Niemals den Stick abziehen, solange Mail-Tool läuft oder der Container eingebunden ist.</strong> Das kann Datenbanken und Nachrichten beschädigen. Dasselbe gilt für Energiesparen und Ruhezustand: Beenden Sie Mail-Tool, bevor Sie das Notebook zuklappen.</p>
+<h2 id="was-nicht-mitreist">Was nicht mitreist</h2>
+<p>Fast alles liegt im Container und reist mit: Konten, Nachrichten, lokale Ordner, Adressbuch, Filter, Kalender, Textbausteine, Einstellungen, Tastenbelegung, Wörterbücher und OpenPGP-Schlüssel samt GnuPG (Ordner <code>pgp</code>). Einiges liegt aber in Windows und bleibt auf dem jeweiligen PC:</p>
+<ul>
+<li><strong>S/MIME-Zertifikate</strong> liegen im Zertifikatspeicher von Windows. Wollen Sie S/MIME an mehreren PCs nutzen, importieren Sie Ihr Zertifikat (.p12) an jedem PC einmal, unter <strong>Extras → S/MIME-Zertifikate verwalten</strong>. Die .p12-Datei können Sie dafür im Container aufbewahren.</li>
+<li><strong>Windows-Klänge</strong> und die Einstellungen von JAWS, NVDA und Windows-Sprachausgabe gehören zum PC. Die Ansagen von Mail-Tool selbst und die Mail-Tool-Klänge reisen mit.</li>
+<li><strong>GnuPG</strong> ab Version 2.5 läuft nur unter 64-Bit-Windows. An einem 32-Bit-PC funktioniert OpenPGP deshalb nicht.</li>
+</ul>
+<p>Ihre <strong>Lizenz</strong> reist mit: Sie ist an Ihre Mailadresse gebunden, nicht an den PC.</p>
+<h2 id="sicherung-nicht-vergessen">Sicherung nicht vergessen</h2>
+<p>USB-Sticks gehen verloren und gehen kaputt, oft ohne Vorwarnung. Sichern Sie deshalb regelmäßig:</p>
+<ul>
+<li>mit <strong>Extras → Datensicherung…</strong> in einen Ordner auf einer anderen Festplatte, siehe <a href="/anleitungen/datensicherung/">Daten sichern und zurückholen</a>. Achtung: Diese Sicherung ist <strong>nicht verschlüsselt</strong>. Legen Sie sie auf einen verschlüsselten Datenträger, zum Beispiel einen zweiten VeraCrypt-Container oder eine Festplatte mit BitLocker.</li>
+<li>oder, wenn der Container <strong>getrennt</strong> ist, die ganze Datei <code>mailtool.hc</code> auf eine andere Festplatte kopieren. Diese Kopie bleibt verschlüsselt und braucht dasselbe VeraCrypt-Passwort.</li>
+</ul>
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Administratorrechte:</strong> VeraCrypt braucht sie an jedem PC, um den Container einzubinden. An Firmen-, Schul- oder Bibliotheks-PCs ohne diese Rechte klappt das meist nicht. Fragen Sie dort die Administration.</li>
+<li><strong>Nur Windows:</strong> Mail-Tool läuft unter Windows (x64, x86 und Windows on ARM). An einem Mac oder unter Linux lässt sich der Container zwar mit VeraCrypt öffnen, Mail-Tool selbst aber nicht ohne Wine starten.</li>
+<li><strong>Nie zwei PCs gleichzeitig:</strong> Den Container nicht auf ein Netzlaufwerk legen und von mehreren PCs gleichzeitig öffnen. Das kann Mail-Tool nicht erkennen, und es führt zu Datenverlust.</li>
+<li><strong>Fremde PCs:</strong> Verschlüsselung schützt den Stick, nicht den PC, an dem Sie gerade arbeiten. Auf einem PC mit Schadprogrammen könnten Passwörter mitgelesen werden. Nutzen Sie nur PCs, denen Sie vertrauen.</li>
+<li>Virenscanner prüfen den Container beim Arbeiten mit. Bei sehr vielen Nachrichten in der Ablage „Einzeldateien“ kann das bremsen. Die Ablage <strong>mbox</strong> ist auf Sticks die schnellste.</li>
+</ul>
+<p>Mehr dazu im Handbuch: <a href="/handbuch/sicherheit/">Sicherheit</a> · <a href="/handbuch/ablage-der-daten/">Ablage der Daten</a> · <a href="/handbuch/instanzpruefung-und-mehrere-mail-tools/">Instanzprüfung und mehrere Mail-Tools</a></p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/anleitungen/datensicherung/">Vorherige Anleitung: Daten sichern und zurückholen</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
