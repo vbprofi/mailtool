@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Version 0.61 – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="version-0-61">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/" aria-current="page">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/changelogs/">Changelog</a></p>
+<h1>Version 0.61</h1>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Microsoft-Postfächer (Outlook.com, Hotmail) laufen stabil: keine Flut von Anmeldungen und „not connected“ mehr</li>
+<li>Neu: Identitäten – weitere Absenderadressen je Konto, beim Antworten automatisch gewählt</li>
+<li>Neu: gespeicherte Suchen stehen als Ordner im Baum</li>
+<li>Sicherer: Absenderprüfung und Abbestellen mit einem Klick gegen Täuschung abgesichert, Datensicherung robuster</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Fehler:</strong> Die Push-Verbindung (IDLE) war bei Anmeldung im Browser kurz nach jedem Start beendet und sofort neu angemeldet worden, weil Microsoft beim ersten Abruf ein neues Anmelde-Token ausgibt; die schnelle Neuanmeldung hatte Microsoft mit „not connected“ beantwortet. <strong>Behoben:</strong> Ein erneuertes Token startet die Verbindung nicht mehr neu.</li>
+<li><strong>Fehler:</strong> Bei Microsoft hatten Übertragen und Abruf neben der Push-Verbindung eine zweite Sitzung angemeldet, auch unmittelbar nach dem Ende einer anderen (z. B. nach dem Versand); das hatte „not connected“ verursacht. <strong>Behoben:</strong> Abruf und Übertragen nutzen die angemeldete Push-Verbindung mit; neue Anmeldungen erst 3 Sekunden nach dem Ende einer Sitzung; Änderungen werden 2,5 Sekunden gesammelt; ein Server, der gerade „not connected“ meldete, kommt beim nächsten Versuch zuletzt dran.</li>
+<li><strong>Fehler:</strong> Verschob eine andere Verbindung Nachrichten aus dem Posteingang, hatte Push danach eine nicht mehr gültige Nachrichtennummer abgefragt („The specified message set is invalid“) und die Verbindung neu aufgebaut. <strong>Behoben:</strong> Nummern werden nach jedem EXPUNGE angepasst; lehnt der Server sie trotzdem ab, gleicht ein Abruf die Markierungen ab und die Verbindung bleibt bestehen.</li>
+<li><strong>Fehler:</strong> Entf auf der ersten Zeile einer aufgeklappten Unterhaltung hatte nur diese eine Nachricht gelöscht; die Antworten blieben stehen und mussten einzeln gelöscht werden. <strong>Behoben:</strong> Die erste Zeile einer Unterhaltung steht für die ganze Gruppe (aufgeklappt wie zugeklappt); einzelne Antworten löscht man auf ihrer eigenen Zeile.</li>
+<li><strong>Fehler:</strong> Bei Microsoft (Outlook.com, Hotmail) hatten Push, Abruf und Übertragen gleichzeitig angemeldet und jeder Thread bis zu sechsmal wiederholt; nach „User is authenticated but not connected“ entstanden so Dutzende Anmeldungen in wenigen Minuten. <strong>Behoben:</strong> eine gemeinsame Pause für alle Verbindungen (40 Sekunden bis 15 Minuten, Uhrzeit des nächsten Versuchs in der Statuszeile, F5 versucht einmal sofort), höchstens Push plus eine weitere Verbindung, keine schnellen Wiederholungen, Push erst nach 60 Sekunden neu, kein Push auf weiteren Ordnern.</li>
+<li><strong>Fehler:</strong> Microsoft hatte eine 15 Minuten ruhende Push-Verbindung still getrennt; neue Nachrichten blieben bis zum nächsten Abruf unbemerkt, und Abruf/Übertragen warteten 8 Sekunden auf die hängende Verbindung. <strong>Behoben:</strong> Erneuerung alle 8 Minuten ohne neue Anmeldung; Abruf und Übertragen warten höchstens 3 Sekunden.</li>
+<li><strong>Neu:</strong> Konten → Outlook.com-Postfach prüfen...: Zugriffs-Token und eine einzelne Anmeldung mit Ergebnis und den Schritten, die bei Microsoft helfen; dieselben Hinweise in der Einrichtungshilfe. Versuchsweise in mailtool.ini: MsSaslIr=1, MsPreferIPv4=1.</li>
+<li><strong>Fehler:</strong> Die Absenderprüfung hatte die Kennung des empfangenden Servers aus der obersten Received-Kopfzeile als vertrauenswürdig angesehen; schreibt ein Anbieter selbst keine Authentication-Results, hätte ein Betrüger „bestätigt“ vortäuschen können. <strong>Behoben:</strong> Bekannte Anbieter gelten wie bisher, andere erst, wenn ihre Kennung nachweislich auf den meisten empfangenen Nachrichten des Kontos steht (Mail-Tool lernt das je Konto).</li>
+<li><strong>Fehler:</strong> „Abbestellen mit einem Klick“ hatte keine gültige DKIM-Signatur verlangt und auch Adressen mit IP-Nummer, lokalen Rechnernamen oder Benutzerangabe („https://bank.de@…“) angenommen; ein Klick bestätigte so auch Spammern die Adresse. <strong>Behoben:</strong> Ein Klick nur mit vom Anbieter bestätigter DKIM-Signatur der Absenderdomain und nicht im Junk-Ordner, sonst Abmeldung per Mail oder Webseite; solche Adressen werden übergangen.</li>
+<li><strong>Fehler:</strong> Der Text endgültig gelöschter Nachrichten (auch nach dem Löschen eines Kontos) hatte bis zu 30 Minuten im Suchindex gestanden. <strong>Behoben:</strong> Der Suchindex entfernt ihn sofort.</li>
+<li><strong>Fehler:</strong> Endete der Suchindex-Thread beim Beenden nicht rechtzeitig, war search.db trotzdem geschlossen worden. <strong>Behoben:</strong> Der Index bleibt dann offen, bis das Programm endet.</li>
+<li><strong>Fehler:</strong> Ein bösartiger IMAP-Server hatte mit vielen UID-Bereichen in einer Antwort den Arbeitsspeicher füllen können; große VANISHED-Bereiche wurden verworfen. <strong>Behoben:</strong> Bereiche werden nur gegen die bekannten Nachrichten geprüft, mit einer Obergrenze insgesamt.</li>
+<li><strong>Fehler:</strong> Die Datensicherung hatte bei sehr langen Pfaden versagt, nicht auf Versand und Übertragen gewartet und bei Schreibvorgängen anderer von vorn begonnen. <strong>Behoben:</strong> lange Pfade, Warten auf alle Netzaufträge, Datenbanken in einem Schritt.</li>
+<li><strong>Fehler:</strong> Der Suchindex hatte sehr lange Texte mitten in einem Umlaut abschneiden können. <strong>Behoben:</strong> gekürzt wird an einer Zeichengrenze.</li>
+<li><strong>Fehler:</strong> Bei „Nur Fehler und Warnungen“ hatten je Sitzung rund 60 Zeilen „Bibliothek nachgeladen“ im Protokoll gestanden. <strong>Behoben:</strong> nur bei voller Protokollierung und ohne Windows-Bibliotheken.</li>
+<li><strong>Neu:</strong> Neue IMAP-Nachrichten werden im Abruf-Thread gespeichert (eigene Datenbankverbindung, eine Transaktion je Paket); die Oberfläche erledigt nur noch Zähler, Filter und Liste. Abschaltbar in mailtool.ini: StoreInWorker=0.</li>
+<li><strong>Neu:</strong> Unterhaltungen ohne doppelte Kopien der Zeilen (weniger Arbeitsspeicher).</li>
+<li><strong>Neu:</strong> Identitäten: weitere Absenderadressen je Konto (Konten → Identitäten), beim Antworten automatisch gewählt.</li>
+<li><strong>Neu:</strong> Gespeicherte Suchen stehen als Ordner im Baum.</li>
+<li><strong>Neu:</strong> Messpunkte im Debug-Protokoll (Liste, Baum, Öffnen, Suche, Filter, Speichern beim Abruf), langsame Vorgänge auch als Warnung.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="next" href="/changelogs/version-0-60/">Ältere Version: Version 0.60</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

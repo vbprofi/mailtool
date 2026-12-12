@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mail-Tool 0.61: Outlook.com stabil, Identitäten und Suchen im Baum – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="version-0-61">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/" aria-current="page">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/news/">Neuigkeiten</a></p>
+<h1>Mail-Tool 0.61: Outlook.com stabil, Identitäten und Suchen im Baum</h1>
+<p class="meta">Veröffentlicht am <time datetime="2026-12-12">12.12.2026</time> von Imam Kahraman</p>
+<p>Kurz nach 0.60 kommt Mail-Tool 0.61. Im Mittelpunkt stehen Postfächer bei Microsoft, mehr Schutz vor Betrug und zwei neue Funktionen.</p>
+<h2 id="outlookcom-und-hotmail-laufen-stabil">Outlook.com und Hotmail laufen stabil</h2>
+<p>Microsoft meldet bei privaten Postfächern seit Ende 2024 oft „User is authenticated but not connected“; Mail-Tool hatte darauf mit immer neuen Anmeldungen reagiert. Jetzt geht es schonend mit dem Postfach um:</p>
+<ul>
+<li>Abruf und Übertragen nutzen die schon angemeldete Push-Verbindung mit, statt sich jedes Mal neu anzumelden.</li>
+<li>Nach einer Störung macht Mail-Tool eine Pause (40 Sekunden bis höchstens 15 Minuten). Die Statuszeile nennt den nächsten Versuch, <kbd>F5</kbd> versucht es einmal sofort.</li>
+<li>Markierungen und Löschen gehen gesammelt an den Server.</li>
+<li><strong>Neu:</strong> Konten → Outlook.com-Postfach prüfen… meldet sich genau einmal an und nennt die Schritte, die helfen können.</li>
+</ul>
+<p>Mehr dazu: <a href="/features/einrichtung/">Konto einrichten ohne Rätselraten</a></p>
+<h2 id="neu-identitaten">Neu: Identitäten</h2>
+<p>Ein Konto kann weitere Absenderadressen bekommen (Konten → Identitäten), etwa <code>info@firma.de</code>. Beim Antworten wählt Mail-Tool automatisch die Adresse, an die die Nachricht ging. Mehr unter <a href="/features/lesen-und-schreiben/">Lesen und Schreiben</a>.</p>
+<h2 id="neu-gespeicherte-suchen-im-baum">Neu: gespeicherte Suchen im Baum</h2>
+<p>Jede gespeicherte Suche steht jetzt wie ein Ordner im Baum, unter „Gespeicherte Suchen“. Wählen zeigt die Treffer, und Sie können darin öffnen, antworten, verschieben und löschen wie in jedem Ordner. Mehr unter <a href="/features/ordnung/">Ordnung im Postfach</a>.</p>
+<h2 id="sicherer">Sicherer</h2>
+<ul>
+<li>Die <a href="/features/absender-pruefen/">Absenderprüfung</a> lässt sich nicht mehr austricksen: Bei unbekannten Anbietern lernt Mail-Tool je Konto, welcher Prüfangabe es trauen darf.</li>
+<li>„Abbestellen mit einem Klick“ nur noch bei bestätigtem Absender und nie aus dem Junk-Ordner, damit Spammer keine Bestätigung Ihrer Adresse bekommen.</li>
+<li>Endgültig gelöschte Nachrichten verschwinden sofort aus dem Suchindex.</li>
+</ul>
+<h2 id="auerdem">Außerdem</h2>
+<ul>
+<li><kbd>Entf</kbd> auf der ersten Zeile einer aufgeklappten Unterhaltung löscht die ganze Unterhaltung.</li>
+<li>Die <a href="/anleitungen/datensicherung/">Datensicherung</a> wartet auf laufenden Versand und kommt mit sehr langen Pfaden zurecht.</li>
+<li>Neue IMAP-Nachrichten werden schon im Hintergrund gespeichert, die Oberfläche bleibt beim Abruf ruhiger.</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-61/">Version 0.61</a> · <a href="/changelogs/">alle Versionen</a></p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="next" href="/news/version-0-60/">Älterer Beitrag: Mail-Tool 0.60: schneller, sicherer, besser suchen</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

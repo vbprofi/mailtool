@@ -75,6 +75,16 @@ Protocol [19.11.2026]
 [10:15:02] SERVER INFO    [#3] &gt; PASS ********
 [10:15:03] SERVER FEHLER  Abruf Konto #2 fehlgeschlagen: Connect (0x0000274D) ...
 </code></pre>
+<p><strong>Messpunkte</strong> (ab 0.61): Bei voller Protokollierung stehen Zeilen wie
+„Messpunkt Liste neu: 42 ms“, „Messpunkt Nachricht öffnen: 15 ms“,
+„Messpunkt Suche“, „Messpunkt Filter nach dem Abruf“, „Im Abruf-Thread
+gespeichert: 50/50 (14 ms)“ und „mailtool.db öffnen“. Dauert etwas
+ungewöhnlich lange (Liste, Baum, Öffnen über 3 Sekunden, Filter über 5,
+Datenbank über 10), steht es als Warnung „… – langsam“ auch bei „Nur Fehler
+und Warnungen“ im Protokoll. Nachgeladene Bibliotheken („Bibliothek
+nachgeladen“) erscheinen ab 0.61 nur bei voller Protokollierung und ohne
+die Bibliotheken von Windows. Bei Anmeldefehlern nennt die Zeile die
+verbundene Adresse (z. B. „[verbunden mit 52.97.… (IPv4)]“).</p>
 <p>Der Kopf eines <strong>Kontoprotokolls</strong> beginnt mit dem Abschnitt „Mailkonto“:
 Nummer, Name, Adresse, Absendername, Posteingang (POP3/IMAP, Server, Port,
 Verschlüsselung, Benutzer), SMTP, Ablage, automatischer Abruf, Zahl der
@@ -179,7 +189,7 @@ Windows sofort beenden lässt (z. B. beschädigter Heap), erscheinen nur als
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

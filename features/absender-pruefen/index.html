@@ -55,7 +55,8 @@
 <li><strong>„vom Anbieter geprüft, aber nicht bestätigt“</strong>: Die Domain des Absenders veröffentlicht keine Prüfangaben.</li>
 <li><strong>„keine Prüfung durch den Anbieter erkennbar“</strong>: Es gibt keine verlässliche Angabe.</li>
 </ul>
-<p>Mail-Tool wertet dafür nur die Angabe aus, die nachweislich von <strong>Ihrem</strong> Anbieter stammt (erkannt werden u. a. Gmail, Microsoft, GMX/WEB.DE, iCloud, Yahoo, Proton und Fastmail). Eine vom Betrüger selbst mitgeschickte Angabe zählt nicht.</p>
+<p>Mail-Tool wertet dafür nur die Angabe aus, die nachweislich von <strong>Ihrem</strong> Anbieter stammt. Gmail, Microsoft, GMX/WEB.DE, iCloud, Yahoo, Proton und Fastmail kennt Mail-Tool. Bei anderen Anbietern lernt es ab Version 0.61 je Konto, welche Kennung Ihr Anbieter oben auf die empfangenen Nachrichten setzt: Erst wenn sie auf den meisten Nachrichten steht (mindestens 5 und 8 von 10), zählt sie. Bis dahin steht dort „keine Prüfung erkennbar“. Eine vom Betrüger selbst mitgeschickte Angabe zählt nie.</p>
+<p>Bei eigenen Nachrichten (Gesendet, Entwürfe) fehlt die Zeile.</p>
 <h2 id="warnung-vor-tauschungen">Warnung vor Täuschungen</h2>
 <p>Ganz oben in den Kopfdaten warnt Mail-Tool – und sagt „Absender zweifelhaft“ an –, wenn</p>
 <ul>
@@ -66,7 +67,7 @@
 <h2 id="newsletter-abbestellen">Newsletter abbestellen</h2>
 <p><strong>Nachricht → Newsletter abbestellen…</strong> (im Hauptfenster und im Viewer) nutzt die Abmeldeangabe, die seriöse Newsletter mitschicken. Nach einer Rückfrage, die das Ziel nennt,</p>
 <ul>
-<li>meldet Mail-Tool Sie direkt ab, wenn der Absender „Abbestellen mit einem Klick“ anbietet,</li>
+<li>meldet Mail-Tool Sie direkt ab, wenn der Absender „Abbestellen mit einem Klick“ anbietet – ab Version 0.61 aber nur, wenn Ihr Anbieter die Signatur (DKIM) der Absenderdomain bestätigt hat und die Nachricht nicht im Junk-Ordner liegt. Verdächtige Abmeldeadressen (mit IP-Nummer oder Tricks wie „bank.de@…“) übergeht Mail-Tool ganz,</li>
 <li>öffnet sonst ein fertig ausgefülltes Senden-Fenster an die Abmeldeadresse (gesendet wird erst mit „Senden“),</li>
 <li>oder öffnet die Abmeldeseite im Browser.</li>
 </ul>
@@ -97,7 +98,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

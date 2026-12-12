@@ -61,6 +61,14 @@
 <p>Für Gmail ist das App-Passwort der verlässlichste Weg: Es läuft nicht ab. Die Schaltfläche <strong>„App-Passwort im Browser erstellen…“</strong> (<kbd>Alt</kbd>+<kbd>A</kbd>) öffnet direkt die Seite von Google; das erstellte Passwort übernimmt Mail-Tool aus der Zwischenablage. Voraussetzung ist die Bestätigung in zwei Schritten in Ihrem Google-Konto.</p>
 <h2 id="anmeldung-im-browser-oauth2">Anmeldung im Browser (OAuth2)</h2>
 <p>Microsoft lässt Mail-Programme nur noch über die Anmeldung im Browser zu. Ab Version 0.51 klappt das auch mit persönlichen Konten (Outlook.com, Hotmail) zuverlässig, vorübergehende Störungen bei Microsoft wiederholt Mail-Tool selbst, und neue Microsoft-Konten rufen alle 10 Minuten ab. Sie melden sich einmal in Ihrem Standardbrowser an – also dort, wo Ihr Screenreader und Ihr Passwort-Manager wie gewohnt arbeiten. Mail-Tool speichert kein Kennwort, sondern ein verschlüsseltes Anmelde-Token, und erneuert den Zugang selbst. Auch Firmen-Mailserver mit OAuth 2.0 lassen sich eintragen.</p>
+<h2 id="outlookcom-und-hotmail-stabil-ab-version-061">Outlook.com und Hotmail: stabil ab Version 0.61</h2>
+<p>Microsoft antwortet seit Ende 2024 bei privaten Postfächern oft „User is authenticated but not connected“ – die Anmeldung gilt, das Postfach ist aber gerade nicht erreichbar. Thunderbird erhält dieselbe Meldung. Ab Version 0.61 geht Mail-Tool mit Microsoft-Postfächern deshalb besonders schonend um:</p>
+<ul>
+<li><strong>Eine Verbindung statt vieler:</strong> Abruf und Übertragen nutzen die schon angemeldete Push-Verbindung mit, statt sich jedes Mal neu anzumelden.</li>
+<li><strong>Pause statt Dauerfeuer:</strong> Nach einer Störung wartet Mail-Tool erst 40 Sekunden, dann länger (höchstens 15 Minuten). Die Statuszeile nennt die Uhrzeit des nächsten Versuchs; <kbd>F5</kbd> versucht es jederzeit einmal sofort.</li>
+<li><strong>Änderungen gesammelt:</strong> Gelesen-Markierungen und Löschen gehen gebündelt an den Server, nicht für jeden Tastendruck einzeln.</li>
+<li><strong>Konten → Outlook.com-Postfach prüfen…</strong> meldet sich genau einmal an und nennt die Schritte, die bei Microsoft helfen können.</li>
+</ul>
 <p>Schritt für Schritt: <a href="/anleitungen/gmail-app-passwort/">Anleitung: Gmail-Konto einrichten mit App-Passwort</a></p>
 <p>Mehr dazu: <a href="/handbuch/einrichtungshilfe-fuer-gmail-microsoft-gmx-und-andere/">Einrichtungshilfe</a> · <a href="/handbuch/gmail-mit-app-passwort/">Gmail mit App-Passwort</a> · <a href="/handbuch/anmeldung-im-browser/">Anmeldung im Browser</a> · <a href="/handbuch/konten/">Konten</a></p>
 
@@ -88,7 +96,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

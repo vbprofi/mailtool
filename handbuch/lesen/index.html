@@ -108,11 +108,14 @@
     Absenders keine Prüfangaben veröffentlicht;</li>
 <li>„keine Prüfung durch den Anbieter erkennbar“, wenn es keine
     verlässliche Angabe gibt. Mail-Tool wertet nur die oberste Kopfzeile
-    „Authentication-Results“ aus und nur, wenn sie von Ihrem eigenen
-    Anbieter stammt (passend zum Server des Kontos oder zum empfangenden
-    Server, den Ihr Anbieter oben in der Nachricht einträgt; Gmail,
-    Microsoft, GMX/WEB.DE, iCloud, Yahoo, Proton, Fastmail werden
-    ebenfalls erkannt) – sonst könnte ein Betrüger sie selbst mitschicken.
+    „Authentication-Results“ aus und nur, wenn sie nachweislich von Ihrem
+    eigenen Anbieter stammt – sonst könnte ein Betrüger sie selbst
+    mitschicken. Gmail, Microsoft, GMX/WEB.DE, iCloud, Yahoo, Proton und
+    Fastmail sind bekannt. Bei anderen Anbietern lernt Mail-Tool ab 0.61 je
+    Konto, welche Kennung auf den empfangenen Nachrichten oben steht: Erst
+    wenn sie auf mindestens 5 und auf 8 von 10 Nachrichten steht, zählt sie
+    (die letzten 100 Nachrichten werden dafür einmal im Hintergrund
+    ausgewertet). Bis dahin steht „keine Prüfung erkennbar“.
     Bei eigenen Nachrichten (Gesendet, Entwürfe) fehlt die Zeile.</li>
 <li><strong>Warnung</strong> ganz oben in den Kopfdaten (und als Ansage „Absender
     zweifelhaft“, abschaltbar im Dialog „Ansagen“), wenn die Domain des
@@ -127,7 +130,12 @@
     im Hauptfenster und im Viewer): nutzt die Kopfzeile „List-Unsubscribe“.
     Mit Rückfrage, die das Ziel nennt:<ul>
 <li>bietet der Absender „Abbestellen mit einem Klick“ (RFC 8058), schickt
-    Mail-Tool die Abmeldung direkt an dessen https-Adresse (ohne Browser);</li>
+    Mail-Tool die Abmeldung direkt an dessen https-Adresse (ohne Browser) –
+    ab 0.61 nur, wenn Ihr Anbieter eine gültige DKIM-Signatur der
+    Absenderdomain bestätigt hat und die Nachricht nicht im Junk-Ordner
+    liegt (sonst bestätigt der Klick Spammern nur die Adresse). Adressen mit
+    IP-Nummer, lokalen Rechnernamen oder Benutzerangabe („bank.de@…“)
+    übergeht Mail-Tool ganz;</li>
 <li>sonst öffnet sich ein ausgefülltes Senden-Fenster an die Abmeldeadresse
     (gesendet wird erst mit „Senden“);</li>
 <li>sonst die Abmeldeseite im Browser.
@@ -161,7 +169,7 @@ markieren – eine Abmeldung bestätigt nur, dass die Adresse gelesen wird.</li>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

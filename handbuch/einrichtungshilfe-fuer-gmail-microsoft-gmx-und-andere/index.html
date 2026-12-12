@@ -150,10 +150,54 @@ Abtippen ab.</p>
     Port 465 antwortet Microsoft nicht; Mail-Tool bietet beim Speichern die
     Umstellung an (ab 0.51).</li>
 <li><strong>„User is authenticated but not connected“</strong> im Protokoll: eine
-    vorübergehende Antwort von Microsoft (die Anmeldung gilt, das Postfach ist
-    gerade nicht erreichbar). Ab 0.51 versucht Mail-Tool es selbst erneut. Tritt
-    sie dauerhaft auf, in Outlook.com unter Einstellungen → E-Mail →
-    Weiterleitung und IMAP prüfen, ob IMAP erlaubt ist.</li>
+    Antwort von Microsoft (die Anmeldung gilt, das Postfach ist gerade nicht
+    erreichbar), bei privaten Konten seit Ende 2024 bekannt; Thunderbird
+    erhält dieselbe Meldung. Ab 0.61 behandelt Mail-Tool Microsoft-Postfächer
+    schonend:<ul>
+<li><strong>Gemeinsame Pause:</strong> Nach dieser Meldung verbindet sich Mail-Tool mit
+    dem Postfach eine Weile gar nicht mehr im Hintergrund (Abruf im
+    Intervall, Push, Übertragen): 40 Sekunden, dann 1, 2, 5, 10 und
+    höchstens 15 Minuten. Die Statuszeile nennt die Uhrzeit des nächsten
+    Versuchs. <strong>F5</strong> (Abruf von Hand) versucht es während der Pause genau
+    einmal; eine gelungene Anmeldung hebt die Pause auf.</li>
+<li><strong>Eine Verbindung je Postfach:</strong> Abruf, Übertragen und Ordnerliste
+    leihen sich die schon angemeldete Push-Verbindung (IDLE) aus und geben
+    sie danach zurück – ohne neue Anmeldung. Nur wenn Push gerade nicht
+    verbunden ist, meldet sich Mail-Tool eigens an (dann höchstens Push plus
+    diese eine Verbindung). Push auf weiteren Ordnern gibt es bei Microsoft
+    nicht.</li>
+<li><strong>Abstand nach jeder Sitzung:</strong> Nach dem Ende einer Verbindung (auch
+    nach dem Versand über SMTP) wartet Mail-Tool 3 Sekunden, bevor es sich
+    wieder anmeldet; unmittelbar danach antwortet Microsoft oft „not
+    connected“.</li>
+<li><strong>Änderungen gesammelt:</strong> Gelesen-Markierungen, Löschen usw. gehen bei
+    Microsoft nach 2,5 Sekunden Ruhe gemeinsam an den Server, statt für
+    jede Taste einzeln.</li>
+<li><strong>Anderer Server beim nächsten Versuch:</strong> Ein Microsoft-Server (eine
+    Adresse), der gerade „not connected“ meldete, kommt beim nächsten
+    Verbindungsaufbau zuletzt dran.</li>
+<li>Keine schnelle Wiederholung mehr (bisher bis zu sechs Versuche im
+    Abstand weniger Sekunden, die bei Microsoft praktisch immer ebenfalls
+    scheiterten): nach „not connected“ gilt gleich die Pause; Push verbindet
+    sich nach einer Unterbrechung erst nach 60 Sekunden neu.</li>
+<li>Push wird alle 8 Minuten kurz erneuert (ohne neue Anmeldung), damit
+    Microsoft die ruhende Verbindung nicht still trennt; hängt Push, wartet
+    Abruf oder Übertragen höchstens 3 Sekunden darauf und meldet sich sonst
+    selbst an.</li>
+<li>Die Push-Verbindung wird nicht mehr kurz nach dem Start beendet und neu
+    angemeldet (das erneuerte Anmelde-Token hatte das ausgelöst).</li>
+<li><strong>Konten → Outlook.com-Postfach prüfen...</strong> holt das Zugriffs-Token,
+    meldet sich genau einmal an und nennt die Schritte, die helfen können:
+    IMAP in Outlook.com erlauben (Einstellungen → E-Mail → Weiterleitung und
+    IMAP), die Zustimmung unter account.live.com/consent/Manage entfernen
+    und neu im Browser anmelden, die primäre Adresse statt eines Alias als
+    Benutzer verwenden, account.live.com/activity prüfen.</li>
+<li>Versuchsweise (nur in <code>mailtool.ini</code>, Abschnitt <code>[Settings]</code>, danach
+    neu starten): <code>MsSaslIr=1</code> meldet sich in einer Zeile an (SASL-IR),
+    <code>MsPreferIPv4=1</code> verbindet zuerst über IPv4. Ob das hilft, ist nicht
+    belegt; das Protokoll nennt bei Anmeldefehlern die verbundene Adresse.</li>
+</ul>
+</li>
 <li><strong>Microsoft meldet „invalid_request“</strong> auf der Anmeldeseite: Bis 0.50
     passte die Rückleitung nicht zu persönlichen Microsoft-Konten (Outlook.com,
     Hotmail); ab 0.51 behoben. Erscheint die Meldung weiter, liegt es an der
@@ -193,7 +237,7 @@ Abtippen ab.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

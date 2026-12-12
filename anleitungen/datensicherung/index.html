@@ -58,7 +58,7 @@
 <ol>
 <li>Wählen Sie in Mail-Tool <strong>Extras → Datensicherung…</strong>. Denselben Befehl finden Sie auch unter <strong>Extras → Einstellungen</strong>, Registerkarte <strong>Wartung</strong>.</li>
 <li>Wählen Sie den Ordner, in den die Sicherung soll, zum Beispiel Ihren USB-Stick.</li>
-<li>Mail-Tool legt darin einen Ordner <code>Mail-Tool-Sicherung-&lt;Datum&gt;-&lt;Uhrzeit&gt;</code> an. Solange die Sicherung läuft, startet Mail-Tool keine Abrufe.</li>
+<li>Mail-Tool legt darin einen Ordner <code>Mail-Tool-Sicherung-&lt;Datum&gt;-&lt;Uhrzeit&gt;</code> an. Solange die Sicherung läuft, startet Mail-Tool keine Abrufe. Ab Version 0.61 wartet die Sicherung außerdem, bis laufender Versand und laufende Übertragungen zum Server fertig sind, und sichert auch Nachrichten mit sehr langen Dateipfaden.</li>
 </ol>
 <p>Der Sicherungsordner ist aufgebaut wie ein Mail-Tool-Ordner: Darin liegen <code>mailtool.ini</code> und der Ordner <code>data</code> mit allen Konten, Nachrichten, lokalen Ordnern, Adressbuch und Schlüsseln. Die Datenbanken werden als stimmige Momentaufnahme gesichert, auch wenn Mail-Tool sie gerade benutzt. Eine Datei <code>LIESMICH-Sicherung.txt</code> im Sicherungsordner beschreibt das Zurückholen noch einmal.</p>
 <p>Nicht in der Sicherung ist der Suchindex (<code>data\search.db</code>). Das ist Absicht: Mail-Tool baut ihn nach dem Zurückholen im Hintergrund selbst neu auf.</p>
@@ -109,7 +109,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

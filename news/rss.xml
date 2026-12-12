@@ -6,6 +6,40 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.61: Outlook.com stabil, Identitäten und Suchen im Baum</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-61/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-61/</guid>
+<description><![CDATA[<p>Kurz nach 0.60 kommt Mail-Tool 0.61. Im Mittelpunkt stehen Postfächer bei Microsoft, mehr Schutz vor Betrug und zwei neue Funktionen.</p>
+<h2 id="outlookcom-und-hotmail-laufen-stabil">Outlook.com und Hotmail laufen stabil</h2>
+<p>Microsoft meldet bei privaten Postfächern seit Ende 2024 oft „User is authenticated but not connected“; Mail-Tool hatte darauf mit immer neuen Anmeldungen reagiert. Jetzt geht es schonend mit dem Postfach um:</p>
+<ul>
+<li>Abruf und Übertragen nutzen die schon angemeldete Push-Verbindung mit, statt sich jedes Mal neu anzumelden.</li>
+<li>Nach einer Störung macht Mail-Tool eine Pause (40 Sekunden bis höchstens 15 Minuten). Die Statuszeile nennt den nächsten Versuch, <kbd>F5</kbd> versucht es einmal sofort.</li>
+<li>Markierungen und Löschen gehen gesammelt an den Server.</li>
+<li><strong>Neu:</strong> Konten → Outlook.com-Postfach prüfen… meldet sich genau einmal an und nennt die Schritte, die helfen können.</li>
+</ul>
+<p>Mehr dazu: <a href="/features/einrichtung/">Konto einrichten ohne Rätselraten</a></p>
+<h2 id="neu-identitaten">Neu: Identitäten</h2>
+<p>Ein Konto kann weitere Absenderadressen bekommen (Konten → Identitäten), etwa <code>info@firma.de</code>. Beim Antworten wählt Mail-Tool automatisch die Adresse, an die die Nachricht ging. Mehr unter <a href="/features/lesen-und-schreiben/">Lesen und Schreiben</a>.</p>
+<h2 id="neu-gespeicherte-suchen-im-baum">Neu: gespeicherte Suchen im Baum</h2>
+<p>Jede gespeicherte Suche steht jetzt wie ein Ordner im Baum, unter „Gespeicherte Suchen“. Wählen zeigt die Treffer, und Sie können darin öffnen, antworten, verschieben und löschen wie in jedem Ordner. Mehr unter <a href="/features/ordnung/">Ordnung im Postfach</a>.</p>
+<h2 id="sicherer">Sicherer</h2>
+<ul>
+<li>Die <a href="/features/absender-pruefen/">Absenderprüfung</a> lässt sich nicht mehr austricksen: Bei unbekannten Anbietern lernt Mail-Tool je Konto, welcher Prüfangabe es trauen darf.</li>
+<li>„Abbestellen mit einem Klick“ nur noch bei bestätigtem Absender und nie aus dem Junk-Ordner, damit Spammer keine Bestätigung Ihrer Adresse bekommen.</li>
+<li>Endgültig gelöschte Nachrichten verschwinden sofort aus dem Suchindex.</li>
+</ul>
+<h2 id="auerdem">Außerdem</h2>
+<ul>
+<li><kbd>Entf</kbd> auf der ersten Zeile einer aufgeklappten Unterhaltung löscht die ganze Unterhaltung.</li>
+<li>Die <a href="/anleitungen/datensicherung/">Datensicherung</a> wartet auf laufenden Versand und kommt mit sehr langen Pfaden zurecht.</li>
+<li>Neue IMAP-Nachrichten werden schon im Hintergrund gespeichert, die Oberfläche bleibt beim Abruf ruhiger.</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-61/">Version 0.61</a> · <a href="/changelogs/">alle Versionen</a></p>
+]]></description>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.60: schneller, sicherer, besser suchen</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-60/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-60/</guid>
@@ -110,24 +144,6 @@
 <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
 </item>
 <item>
-<title>Mail-Tool 0.44: Ansagen jetzt auch mit NVDA und Sprachausgabe</title>
-<link>https://mailtool-7gg.pages.dev/news/version-0-44/</link>
-<guid>https://mailtool-7gg.pages.dev/news/version-0-44/</guid>
-<description><![CDATA[<p>Version 0.44 behebt einen ärgerlichen Fehler: Mit NVDA ohne Controller Client und mit der Windows-Sprachausgabe kamen die eigenen Ansagen von Mail-Tool nicht an – zum Beispiel keine Rechtschreibfehler beim Schreiben, nur der Klang. Jetzt kommen die Ansagen über ein eigenes Element, das beide Screenreader annehmen. Unter <strong>Extras → Ansagen → Einstellungen</strong> sehen Sie außerdem, welcher Screenreader erkannt wurde und ob NVDA direkt angesprochen wird.</p>
-<h2 id="was-seit-029-dazugekommen-ist">Was seit 0.29 dazugekommen ist</h2>
-<p>Wer länger nicht reingeschaut hat – die wichtigsten Neuerungen der letzten Versionen:</p>
-<ul>
-<li><strong>0.40 – Ansage-Manager:</strong> Mail-Tool sagt über 40 Ereignisse selbst an, mit Verlauf, Wiederholen und Ansage der markierten Nachricht. Dazu: Senden verzögern mit „Senden rückgängig“, später senden, Postausgang, Anlagen-Erinnerung, Textbausteine, Zitate überspringen, Stern und Schlagwörter.</li>
-<li><strong>0.41 – Kalender:</strong> Termine, Einladungen zusagen und absagen, Erinnerungen, Wiedervorlage, Lesebestätigungen, erweiterte Filter und IMAP IDLE für weitere Ordner.</li>
-<li><strong>0.42 – Gmail mit App-Passwort:</strong> eine Schaltfläche öffnet die Seite von Google, das Passwort übernimmt Mail-Tool selbst.</li>
-<li><strong>0.43 – Bearbeiten und Suchen:</strong> Rückgängig und Wiederherstellen, Ausschneiden und Einfügen von Nachrichten, Suche in der Nachricht, getrennte Schalter für Offline und Stumm, Einstellungen auf Registerkarten, Ordner für Anlagen.</li>
-</ul>
-<p>Bitte beachten: Ab 0.40 liegt der Konto-Assistent auf <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>A</kbd>; <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd> sagt jetzt die markierte Nachricht an.</p>
-<p>Alle Einzelheiten stehen im <a href="/changelogs/">Changelog</a>.</p>
-]]></description>
-<pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-</item>
-<item>
 <title>Mail-Tool 0.46: Als neue Mail bearbeiten</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-46/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-46/</guid>
@@ -152,14 +168,22 @@
 <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
 </item>
 <item>
-<title>Mail-Tool 0.29.1 ist verfügbar</title>
-<link>https://mailtool-7gg.pages.dev/news/version-0-29-1/</link>
-<guid>https://mailtool-7gg.pages.dev/news/version-0-29-1/</guid>
-<description><![CDATA[<p>Version 0.29.1 behebt einen Fehler beim Löschen nach dem Lesen: Manchmal wurde nicht die gelesene Nachricht gelöscht, sondern die darüber. Jetzt stehen Fokus und Auswahl beim Schließen des Viewers (<kbd>Esc</kbd>) wieder genau auf der gelesenen Nachricht – auch wenn die Liste währenddessen durch einen Abruf neu aufgebaut wurde.</p>
-<p>Mit Version 0.29 kam außerdem die <strong>Einrichtungshilfe für Anbieter</strong> dazu: Bei Gmail, Microsoft, GMX, WEB.DE, Yahoo und iCloud erklärt Mail-Tool die nötigen Schritte, öffnet die richtigen Seiten und übernimmt das App-Passwort direkt aus der Zwischenablage.</p>
-<p>Wer Mail-Tool schon nutzt, bekommt das Update beim nächsten Start angeboten. Alle anderen finden es auf der <a href="/download/">Download-Seite</a>. Alle Änderungen: <a href="/changelogs/version-0-29-1/">Version 0.29.1</a> · <a href="/changelogs/version-0-29/">Version 0.29</a>.</p>
+<title>Mail-Tool 0.44: Ansagen jetzt auch mit NVDA und Sprachausgabe</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-44/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-44/</guid>
+<description><![CDATA[<p>Version 0.44 behebt einen ärgerlichen Fehler: Mit NVDA ohne Controller Client und mit der Windows-Sprachausgabe kamen die eigenen Ansagen von Mail-Tool nicht an – zum Beispiel keine Rechtschreibfehler beim Schreiben, nur der Klang. Jetzt kommen die Ansagen über ein eigenes Element, das beide Screenreader annehmen. Unter <strong>Extras → Ansagen → Einstellungen</strong> sehen Sie außerdem, welcher Screenreader erkannt wurde und ob NVDA direkt angesprochen wird.</p>
+<h2 id="was-seit-029-dazugekommen-ist">Was seit 0.29 dazugekommen ist</h2>
+<p>Wer länger nicht reingeschaut hat – die wichtigsten Neuerungen der letzten Versionen:</p>
+<ul>
+<li><strong>0.40 – Ansage-Manager:</strong> Mail-Tool sagt über 40 Ereignisse selbst an, mit Verlauf, Wiederholen und Ansage der markierten Nachricht. Dazu: Senden verzögern mit „Senden rückgängig“, später senden, Postausgang, Anlagen-Erinnerung, Textbausteine, Zitate überspringen, Stern und Schlagwörter.</li>
+<li><strong>0.41 – Kalender:</strong> Termine, Einladungen zusagen und absagen, Erinnerungen, Wiedervorlage, Lesebestätigungen, erweiterte Filter und IMAP IDLE für weitere Ordner.</li>
+<li><strong>0.42 – Gmail mit App-Passwort:</strong> eine Schaltfläche öffnet die Seite von Google, das Passwort übernimmt Mail-Tool selbst.</li>
+<li><strong>0.43 – Bearbeiten und Suchen:</strong> Rückgängig und Wiederherstellen, Ausschneiden und Einfügen von Nachrichten, Suche in der Nachricht, getrennte Schalter für Offline und Stumm, Einstellungen auf Registerkarten, Ordner für Anlagen.</li>
+</ul>
+<p>Bitte beachten: Ab 0.40 liegt der Konto-Assistent auf <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>A</kbd>; <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd> sagt jetzt die markierte Nachricht an.</p>
+<p>Alle Einzelheiten stehen im <a href="/changelogs/">Changelog</a>.</p>
 ]]></description>
-<pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+<pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
 </item>
 <item>
 <title>mailtool-7gg.pages.dev ist online</title>
@@ -175,6 +199,16 @@
 </ul>
 <p>Die Seite ist – wie Mail-Tool selbst – für die Bedienung mit Screenreader gemacht: klare Überschriften, ein Link „Zum Inhalt springen“ ganz oben und keine Inhalte, die sich nur mit der Maus erreichen lassen.</p>
 <p>Neuigkeiten und neue Versionen gibt es auch als RSS-Feed: <a href="/news/rss.xml">Neuigkeiten</a> und <a href="/changelogs/rss.xml">Changelog</a>.</p>
+]]></description>
+<pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Mail-Tool 0.29.1 ist verfügbar</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-29-1/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-29-1/</guid>
+<description><![CDATA[<p>Version 0.29.1 behebt einen Fehler beim Löschen nach dem Lesen: Manchmal wurde nicht die gelesene Nachricht gelöscht, sondern die darüber. Jetzt stehen Fokus und Auswahl beim Schließen des Viewers (<kbd>Esc</kbd>) wieder genau auf der gelesenen Nachricht – auch wenn die Liste währenddessen durch einen Abruf neu aufgebaut wurde.</p>
+<p>Mit Version 0.29 kam außerdem die <strong>Einrichtungshilfe für Anbieter</strong> dazu: Bei Gmail, Microsoft, GMX, WEB.DE, Yahoo und iCloud erklärt Mail-Tool die nötigen Schritte, öffnet die richtigen Seiten und übernimmt das App-Passwort direkt aus der Zwischenablage.</p>
+<p>Wer Mail-Tool schon nutzt, bekommt das Update beim nächsten Start angeboten. Alle anderen finden es auf der <a href="/download/">Download-Seite</a>. Alle Änderungen: <a href="/changelogs/version-0-29-1/">Version 0.29.1</a> · <a href="/changelogs/version-0-29/">Version 0.29</a>.</p>
 ]]></description>
 <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
 </item>

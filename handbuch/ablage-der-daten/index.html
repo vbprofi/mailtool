@@ -277,7 +277,11 @@ darin den Ordner <code>Mail-Tool-Sicherung-&lt;Datum&gt;-&lt;Uhrzeit&gt;</code> 
 denselben Aufbau wie ein Mail-Tool-Ordner: <code>mailtool.ini</code> und <code>data</code> mit
 allen Konten, Nachrichten, lokalen Ordnern, Adressbuch und Schlüsseln. Die
 Datenbanken werden als stimmige Momentaufnahme gesichert, auch während
-Mail-Tool sie benutzt; währenddessen starten keine Abrufe. Eine Datei
+Mail-Tool sie benutzt; währenddessen starten keine Abrufe. Ab 0.61 wartet
+die Sicherung auch auf laufenden Versand und laufende Übertragungen, sichert
+jede Datenbank in einem Schritt (fremde Schreibvorgänge lassen sie nicht
+mehr von vorn beginnen) und kommt mit sehr langen Pfaden der
+Einzeldatei-Ablage zurecht. Eine Datei
 <code>LIESMICH-Sicherung.txt</code> beschreibt das Zurückholen:</p>
 <ul>
 <li><strong>Datei → Von Mail-Tool importieren</strong> und den Sicherungsordner wählen
@@ -320,7 +324,7 @@ für Mailboxen ab dem nächsten Öffnen.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.60 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
