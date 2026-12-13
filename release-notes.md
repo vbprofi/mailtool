@@ -1,13 +1,9 @@
-Mail-Tool 0.61.0
+Mail-Tool 0.62.0
 
-- Microsoft (Outlook.com, Hotmail): nach "User is authenticated but not connected" eine gemeinsame Pause für alle Verbindungen (40 Sekunden bis 15 Minuten, nächster Versuch in der Statuszeile, F5 versucht einmal sofort), höchstens zwei Verbindungen je Postfach, keine schnellen Wiederholungen; Push wird alle 8 Minuten erneuert, damit Microsoft sie nicht still trennt.
-- Microsoft: Abruf und Übertragen nutzen die angemeldete Push-Verbindung mit (keine zweite Anmeldung), 3 Sekunden Abstand nach jeder Sitzung, Änderungen gesammelt; Push wird nach dem Start nicht mehr neu angemeldet; Push bleibt verbunden, wenn eine andere Verbindung Nachrichten verschiebt.
-- Löschen auf der ersten Zeile einer Unterhaltung löscht die ganze Gruppe, auch aufgeklappt.
-- Konten > Outlook.com-Postfach prüfen... mit Ergebnis und Hinweisen; versuchsweise MsSaslIr=1 und MsPreferIPv4=1 in mailtool.ini.
-- Absenderprüfung sicherer: andere Anbieter erst, wenn ihre Kennung nachweislich auf den meisten Nachrichten des Kontos steht.
-- Abbestellen mit einem Klick nur mit bestätigter DKIM-Signatur und nicht im Junk-Ordner; verdächtige Adressen werden übergangen.
-- Suchindex entfernt gelöschte Nachrichten sofort; Datensicherung mit langen Pfaden und während Versand/Übertragen; weitere Fehlerbehebungen (IMAP-UID-Bereiche, Protokoll).
-- Neue IMAP-Nachrichten werden im Abruf-Thread gespeichert; Unterhaltungen brauchen weniger Arbeitsspeicher.
-- Identitäten: weitere Absenderadressen je Konto (Konten > Identitäten).
-- Gespeicherte Suchen als Ordner im Baum.
-- Messpunkte im Debug-Protokoll.
+- Gespeicherte Suchen im Baum: gesucht wird im Hintergrund, nur beim Wählen und mit F5, höchstens die neuesten 5 000 Treffer in der Liste; gelesen, Stern, Löschen und Abruf laden nur die Treffer neu (bisher stockte die Oberfläche bei großen Postfächern).
+- Abruf: Speichern über eine eigene, für den ganzen Abruf offene Datenbankverbindung; beim Beenden sauberer Abbruch, keine doppelt abgelegten Nachrichten nach einem Datenbankfehler.
+- Microsoft: ein Abruf wartet höchstens 30 Sekunden auf eine andere Verbindung und wird sonst eine Minute später wiederholt (schon geholte Nachrichten erscheinen sofort); "Outlook.com-Postfach prüfen" prüft über die bestehende Push-Verbindung.
+- Abbestellen mit einem Klick: keine Weiterleitungen, nur Server im öffentlichen Netz.
+- Senden-Fenster: sendet immer mit der angezeigten Identität; bei abgelehntem Alias erklärt die Meldung, wo man ihn bestätigt.
+- Ablage: Schreiben der mbox-Dateien blockiert andere Zugriffe nicht mehr (USB-Sticks).
+- Komprimieren: die Frage nach dem Start lässt sich in Einstellungen > Wartung abschalten, die Schwelle ist einstellbar (Vorgabe 200 MB statt bisher fest 20 MB).
