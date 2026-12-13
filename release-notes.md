@@ -1,9 +1,7 @@
-Mail-Tool 0.62.0
+Mail-Tool 0.63.0
 
-- Gespeicherte Suchen im Baum: gesucht wird im Hintergrund, nur beim Wählen und mit F5, höchstens die neuesten 5 000 Treffer in der Liste; gelesen, Stern, Löschen und Abruf laden nur die Treffer neu (bisher stockte die Oberfläche bei großen Postfächern).
-- Abruf: Speichern über eine eigene, für den ganzen Abruf offene Datenbankverbindung; beim Beenden sauberer Abbruch, keine doppelt abgelegten Nachrichten nach einem Datenbankfehler.
-- Microsoft: ein Abruf wartet höchstens 30 Sekunden auf eine andere Verbindung und wird sonst eine Minute später wiederholt (schon geholte Nachrichten erscheinen sofort); "Outlook.com-Postfach prüfen" prüft über die bestehende Push-Verbindung.
-- Abbestellen mit einem Klick: keine Weiterleitungen, nur Server im öffentlichen Netz.
-- Senden-Fenster: sendet immer mit der angezeigten Identität; bei abgelehntem Alias erklärt die Meldung, wo man ihn bestätigt.
-- Ablage: Schreiben der mbox-Dateien blockiert andere Zugriffe nicht mehr (USB-Sticks).
-- Komprimieren: die Frage nach dem Start lässt sich in Einstellungen > Wartung abschalten, die Schwelle ist einstellbar (Vorgabe 200 MB statt bisher fest 20 MB).
+- Suche: keine Höchstzahl an Treffern mehr, weder im Suchfenster noch bei gespeicherten Suchen im Baum; gesucht und geladen wird im Hintergrund, die Oberfläche stockt nicht.
+- Verbindungsabbrüche: "Der Server hat die Verbindung beendet" mit dem letzten Befehl statt "unterbrochen (0x2746)"; bricht eine Verbindung mitten im Abruf ab, versucht Mail-Tool es einmal neu.
+- Schneller Abgleich (QRESYNC): nach zwei Abbrüchen dabei 30 Tage aus für das Konto; ganz abschaltbar mit ImapQresync=0. ENABLE nur noch direkt nach der Anmeldung.
+- Vodafone, Arcor, Kabel Deutschland, Unitymedia: richtige Server (imap./pop3./smtp.vodafonemail.de) im Assistenten und in der Einrichtungshilfe, Hinweis zum E-Mail-/IMAP-Passwort; Umstellung alter Servernamen wie imap.vodafone.de wird angeboten.
+- Gespeicherte Suchen im Baum: mit F2 umbenennen (gesucht wird weiter mit dem Suchbegriff); gewählter Knoten und gewählte Nachricht bleiben gemerkt wie bei Ordnern, auch über den Neustart.
