@@ -6,6 +6,42 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.63: gespeicherte Suchen mit Namen, Vodafone und ruhigere Abrufe</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-63/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-63/</guid>
+<description><![CDATA[<p>Mail-Tool 0.63 ist da. Es bringt auch alles aus 0.62 mit. Das Wichtigste:</p>
+<h2 id="gespeicherte-suchen-mit-eigenem-namen">Gespeicherte Suchen mit eigenem Namen</h2>
+<ul>
+<li><strong>Neu:</strong> <kbd>F2</kbd> gibt einer gespeicherten Suche im Baum einen eigenen Namen, etwa „Rechnungen mit Anhang“. Das Kontextmenü bietet außerdem „Suche aktualisieren“ und „Entfernen“.</li>
+<li>Mail-Tool merkt sich die gewählte Suche und die gewählte Nachricht wie bei Ordnern, auch über den Neustart.</li>
+<li>Suchfenster und gespeicherte Suchen zeigen <strong>alle Treffer ohne Höchstzahl</strong>. Gesucht wird im Hintergrund, die Oberfläche stockt auch bei sehr großen Postfächern nicht mehr.</li>
+</ul>
+<p>Schritt für Schritt: <a href="/anleitungen/gespeicherte-suchen/">Gespeicherte Suchen als Ordner nutzen</a></p>
+<h2 id="vodafone-arcor-kabel-deutschland-unitymedia">Vodafone, Arcor, Kabel Deutschland, Unitymedia</h2>
+<ul>
+<li><strong>Neu:</strong> Der Konto-Assistent kennt diese Adressen und trägt die Server von Vodafone ein (<code>imap.vodafonemail.de</code> und Co.).</li>
+<li>Die Einrichtungshilfe erklärt, dass das E-Mail-/IMAP-Passwort gebraucht wird, nicht das MeinVodafone-Passwort.</li>
+<li>Konten mit alten Servernamen wie <code>imap.vodafone.de</code> bekommen einmal das Angebot zur Umstellung.</li>
+</ul>
+<p>Schritt für Schritt: <a href="/anleitungen/vodafone/">Vodafone- oder Arcor-Konto einrichten</a></p>
+<h2 id="verlasslicher-abrufen">Verlässlicher abrufen</h2>
+<ul>
+<li>„Der Server hat die Verbindung beendet“ statt einer rätselhaften Fehlernummer, mit dem letzten Befehl und der Antwort des Servers.</li>
+<li>Bricht eine Verbindung mitten im Abruf ab, versucht Mail-Tool es einmal neu. Kommt ein Server mit dem schnellen Abgleich nicht zurecht, schaltet Mail-Tool ihn für dieses Konto von selbst eine Weile ab.</li>
+<li>Microsoft: Ist ein Postfach belegt, wartet Mail-Tool höchstens 30 Sekunden statt bis zu 10 Minuten. Andere Konten werden nicht mehr aufgehalten.</li>
+</ul>
+<h2 id="auerdem-seit-062">Außerdem seit 0.62</h2>
+<ul>
+<li>Die Frage zum <strong>Komprimieren der Ordner</strong> kommt erst ab 200 MB und lässt sich abschalten (Extras → Einstellungen → Wartung).</li>
+<li><strong>Abbestellen</strong> mit einem Klick folgt keinen Weiterleitungen mehr und geht nur an Server im öffentlichen Netz.</li>
+<li>Lehnt der Server eine Absenderadresse aus den <strong>Identitäten</strong> ab, erklärt die Meldung, wo man den Alias bei Outlook.com und Gmail bestätigt.</li>
+<li>Beim Abruf auf USB-Sticks blockiert das Schreiben der mbox-Dateien nicht mehr das Öffnen von Nachrichten.</li>
+</ul>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-63/">Version 0.63</a> · <a href="/changelogs/version-0-62/">Version 0.62</a> · <a href="/changelogs/">alle Versionen</a></p>
+]]></description>
+<pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.61: Outlook.com stabil, Identitäten und Suchen im Baum</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-61/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-61/</guid>

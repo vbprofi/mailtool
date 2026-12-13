@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gespeicherte Suchen als Ordner nutzen – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="gespeicherte-suchen">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/" aria-current="page">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/anleitungen/">Anleitungen</a></p>
+<h1>Gespeicherte Suchen als Ordner nutzen</h1>
+<p>Manche Nachrichten sucht man immer wieder: alle Rechnungen, alles Ungelesene von einer bestimmten Person, alle Nachrichten mit Anhang aus dem letzten Monat. Mit einer <strong>gespeicherten Suche</strong> legen Sie so eine Suche einmal an. Danach steht sie wie ein Ordner im Baum und zeigt bei jedem Wählen die aktuellen Treffer, über alle Konten und Ordner hinweg. Verschoben oder kopiert wird dabei nichts: Die Nachrichten bleiben, wo sie sind.</p>
+<p>Diese Anleitung gilt ab Mail-Tool 0.63. Gespeicherte Suchen im Baum gibt es seit 0.61, Umbenennen und gemerkte Auswahl seit 0.63.</p>
+<h2 id="schritt-1-den-suchbegriff-finden">Schritt 1: Den Suchbegriff finden</h2>
+<ol>
+<li>Öffnen Sie die Suche mit <kbd>Strg</kbd>+<kbd>F</kbd> (Menü <strong>Suche → Suchen…</strong>).</li>
+<li>Tippen Sie den Suchbegriff. Neben einfachen Wörtern versteht Mail-Tool <strong>Angaben</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Angabe</th>
+<th>findet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>von:anna</code></td>
+<td>Nachrichten von Absendern mit „anna“</td>
+</tr>
+<tr>
+<td><code>an:bernd</code></td>
+<td>Nachrichten an „bernd“</td>
+</tr>
+<tr>
+<td><code>betreff:rechnung</code></td>
+<td>„rechnung“ im Betreff</td>
+</tr>
+<tr>
+<td><code>hat:anhang</code></td>
+<td>Nachrichten mit Anhang</td>
+</tr>
+<tr>
+<td><code>ist:ungelesen</code>, <code>ist:gelesen</code></td>
+<td>ungelesene bzw. gelesene</td>
+</tr>
+<tr>
+<td><code>ist:markiert</code></td>
+<td>Nachrichten mit Stern</td>
+</tr>
+<tr>
+<td><code>ist:beantwortet</code></td>
+<td>beantwortete</td>
+</tr>
+<tr>
+<td><code>nach:1.12.2026</code>, <code>vor:31.12.2026</code></td>
+<td>nach bzw. vor einem Datum (auch <code>2026-12-31</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Mehrere Angaben und Wörter müssen alle passen. Wörter in Anführungszeichen gelten als ein Begriff. Englische Angaben gehen ebenso (<code>from:</code>, <code>to:</code>, <code>subject:</code>, <code>has:attachment</code>, <code>is:unread</code>, <code>after:</code>, <code>before:</code>).</p>
+<p>Beispiel: <code>von:anna hat:anhang ist:ungelesen rechnung</code> findet ungelesene Nachrichten von Anna mit Anhang, in denen „rechnung“ vorkommt.</p>
+<ol start="3">
+<li>Wählen Sie, ob auch im Text der Nachrichten gesucht werden soll und ob die Papierkörbe dazugehören, und starten Sie die Suche. Sie läuft im Hintergrund, mit „Abbrechen“. Die Trefferliste zeigt alle Treffer ohne Höchstzahl, die Zahl steht in der Beschriftung „Treffer (…)“.</li>
+</ol>
+<p>Probieren Sie den Begriff ruhig ein paar Mal aus, bis die Treffer stimmen.</p>
+<h2 id="schritt-2-die-suche-merken">Schritt 2: Die Suche merken</h2>
+<p>Passt das Ergebnis, wählen Sie im Suchfenster <strong>Suche merken</strong>. Mail-Tool legt den Begriff mitsamt den beiden Häkchen in die Liste „Gespeicherte Suchen“ des Suchfensters. Dort führt die Eingabetaste eine gespeicherte Suche wieder aus, und „Entfernen“ löscht sie.</p>
+<h2 id="schritt-3-die-suche-im-baum-benutzen">Schritt 3: Die Suche im Baum benutzen</h2>
+<p>Im Hauptfenster steht im Baum unter dem Papierkorb der Knoten <strong>Gespeicherte Suchen</strong> und darunter jede gespeicherte Suche wie ein Ordner.</p>
+<ul>
+<li><strong>Wählen</strong> Sie eine gespeicherte Suche, sucht Mail-Tool im Hintergrund. Die Statuszeile meldet „Gespeicherte Suche läuft …“ und danach die Zahl der Treffer. Sie können währenddessen weiterarbeiten.</li>
+<li>In der Liste geht alles wie in einem Ordner: öffnen, antworten, weiterleiten, verschieben, löschen, Stern setzen.</li>
+<li><strong>Neue Nachrichten</strong> erscheinen, wenn Sie den Knoten das nächste Mal wählen, oder sofort mit <kbd>F5</kbd> („Suche aktualisieren“). Gelesen, Stern und Löschen ändern nur die angezeigten Treffer, ohne neu zu suchen.</li>
+<li>Mail-Tool merkt sich wie bei Ordnern die <strong>gewählte Nachricht</strong>, beim Wechseln zu einem anderen Ordner und zurück, nach <kbd>F5</kbd> und über den Neustart. War beim Beenden eine gespeicherte Suche gewählt, steht sie nach dem Start wieder da.</li>
+</ul>
+<h2 id="schritt-4-einen-eigenen-namen-geben">Schritt 4: Einen eigenen Namen geben</h2>
+<p>Ein Begriff wie <code>hat:anhang von:abc@test.com</code> ist im Baum mühsam anzuhören. Geben Sie der Suche deshalb einen Namen:</p>
+<ol>
+<li>Wählen Sie die gespeicherte Suche im Baum.</li>
+<li>Drücken Sie <kbd>F2</kbd> (oder Kontextmenü → <strong>Gespeicherte Suche umbenennen…</strong>).</li>
+<li>Tippen Sie den neuen Namen, zum Beispiel „Rechnungen mit Anhang“, und bestätigen Sie mit der Eingabetaste.</li>
+</ol>
+<p>Gesucht wird weiter mit dem Suchbegriff. Im Suchfenster steht die Suche danach als „Name (Suchbegriff)“. Löschen Sie den Namen ganz, zeigt der Baum wieder den Suchbegriff.</p>
+<h2 id="eine-gespeicherte-suche-entfernen">Eine gespeicherte Suche entfernen</h2>
+<p>Kontextmenü der Suche im Baum (<kbd>Umschalt</kbd>+<kbd>F10</kbd> bzw. Kontextmenütaste) → <strong>Gespeicherte Suche entfernen…</strong>. Nach einer Rückfrage ist die Suche weg, die gefundenen Nachrichten bleiben unverändert in ihren Ordnern.</p>
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul>
+<li><strong>Text der Nachrichten:</strong> Im Baum durchsucht Mail-Tool den Text nur über den Suchindex. Nachrichten, die der Index noch nicht erfasst hat (etwa direkt nach dem ersten Abruf eines großen Postfachs), findet eine gespeicherte Suche bis dahin nur über Betreff, Absender und Empfänger. Das Suchfenster liest solche Nachrichten dagegen direkt.</li>
+<li><strong>„Alle als gelesen markieren“</strong> gilt in einer gespeicherten Suche nicht. Markieren Sie stattdessen mit <kbd>Strg</kbd>+<kbd>A</kbd> alle Treffer und schalten sie dann mit <kbd>Strg</kbd>+<kbd>M</kbd> auf gelesen (der Befehl wechselt zwischen gelesen und ungelesen).</li>
+<li><strong>Sehr viele Treffer:</strong> Bei mehr als 2 000 Treffern lädt Mail-Tool die Liste nach Änderungen im Hintergrund neu. Bis dahin bleibt sie kurz stehen.</li>
+</ul>
+<p>Mehr dazu im Handbuch: <a href="/handbuch/bearbeiten-und-suchen/">Bearbeiten und Suchen</a> · <a href="/features/ordnung/">Ordnung im Postfach</a></p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/anleitungen/usb-stick-veracrypt/">Vorherige Anleitung: Mail-Tool verschlüsselt auf dem USB-Stick (VeraCrypt)</a>
+<a rel="next" href="/anleitungen/vodafone/">Nächste Anleitung: Vodafone- oder Arcor-Konto einrichten</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.63 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

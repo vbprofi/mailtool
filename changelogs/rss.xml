@@ -6,6 +6,64 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.63</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-63/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-63/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Gespeicherte Suchen umbenennen (F2), mit Kontextmenü; gewählte Suche und Nachricht bleiben gemerkt</li>
+<li>Suche ohne Höchstzahl: auch zehntausende Treffer, ohne Stocken</li>
+<li>Neu: Vodafone, Arcor, Kabel Deutschland und Unitymedia mit den richtigen Servern</li>
+<li>Klarere Meldung, wenn der Server die Verbindung beendet; robusterer IMAP-Abgleich</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Gespeicherte Suchen im Baum lassen sich mit F2 umbenennen; gesucht wird weiter mit dem Suchbegriff (beim Wählen, mit F5, im Suchfenster). Kontextmenü mit „Suche aktualisieren“, „Umbenennen“ und „Entfernen“.</li>
+<li><strong>Fehler:</strong> Bei gespeicherten Suchen hatte sich Mail-Tool weder den gewählten Knoten über den Neustart noch die gewählte Nachricht gemerkt (anders als bei Ordnern). <strong>Behoben:</strong> Knoten und Nachricht bleiben gemerkt, auch beim Wechseln, nach F5 und nach dem Entfernen einer anderen Suche.</li>
+<li><strong>Neu:</strong> Suchfenster und gespeicherte Suchen im Baum zeigen alle Treffer ohne Höchstzahl. Das Suchfenster liest die Nachrichten im Hintergrund Zeile für Zeile und zeigt die Treffer in einer Liste, die nur sichtbare Zeilen aufbaut; gespeicherte Suchen mit mehr als 2 000 Treffern laden ihre Zeilen im Hintergrund nach.</li>
+<li><strong>Fehler:</strong> Das Suchfenster hatte vor dem Fortschrittsfenster alle Nachrichten im Oberflächen-Thread geladen und jeden Treffer einzeln in die Liste eingefügt; bei großen Postfächern hatte das Fenster dabei gestockt. <strong>Behoben:</strong> Laden im Hintergrund, Trefferliste ohne Einfügen.</li>
+<li><strong>Fehler:</strong> Mail-Tool hatte „ENABLE QRESYNC“ auch auf einer ausgeliehenen, schon gewählten Verbindung gesendet (nach RFC 5161 nicht erlaubt). <strong>Behoben:</strong> ENABLE nur direkt nach der Anmeldung.</li>
+<li><strong>Fehler:</strong> Eine Verbindung, die der Server ordentlich beendet hatte, war als „unterbrochen … (0x2746)“ gemeldet worden, ohne Hinweis, wobei. <strong>Behoben:</strong> Meldung und Protokoll machen jetzt: „Der Server hat die Verbindung beendet“ mit dem letzten Befehl und der Abschiedszeile des Servers.</li>
+<li><strong>Fehler:</strong> Nach einer beendeten Verbindung bei „NAMESPACE“ hatte der Abruf mit der toten Verbindung weitergemacht; die eigentliche Ursache (z. B. ENABLE QRESYNC) ging verloren. <strong>Behoben:</strong> Bricht ab und meldet den ersten Fehler.</li>
+<li><strong>Neu:</strong> Bricht eine bestehende IMAP-Verbindung mitten im Abruf ab, versucht Mail-Tool es einmal mit neuer Verbindung (nicht bei Microsoft). Bricht sie zweimal bei QRESYNC ab, gleicht Mail-Tool das Konto 30 Tage ohne QRESYNC ab; ganz abschalten mit <code>ImapQresync=0</code> in mailtool.ini.</li>
+<li><strong>Neu:</strong> Vodafone, Arcor, Kabel Deutschland und Unitymedia: Server <code>imap.vodafonemail.de</code>, <code>pop3.vodafonemail.de</code>, <code>smtp.vodafonemail.de</code> im Assistenten und in der Einrichtungshilfe (mit Hinweis zum E-Mail-/IMAP-Passwort); Konten mit altem Servernamen wie <code>imap.vodafone.de</code> erhalten einmal das Angebot zur Umstellung.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.62</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-62/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-62/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Frage zum Komprimieren der mbox-Ordner abschaltbar, Schwelle einstellbar (Vorgabe 200 MB)</li>
+<li>Gespeicherte Suchen im Hintergrund, die Oberfläche stockt nicht mehr</li>
+<li>Microsoft: kein langes Warten auf ein belegtes Postfach mehr</li>
+<li>Sicherer: Abbestellen ohne Weiterleitungen, Hinweis bei abgelehnter Absenderadresse</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li>
+<p><strong>Fehler:</strong> Mail-Tool hatte schon ab 20 MB gelöschter Nachrichten in den mbox-Dateien nach jedem Start gefragt, ob die Ordner komprimiert werden sollen, ohne dass sich das abschalten ließ. <strong>Behoben:</strong> Frage abschaltbar und Schwelle in MB einstellbar (Vorgabe 200 MB); abgeschaltet ist die Größenangabe gesperrt und es kommen keine Fragen mehr.</p>
+</li>
+<li>
+<p><strong>Fehler:</strong> Eine gewählte gespeicherte Suche hatte bei jedem Neuladen der Liste (gelesen, Stern, Löschen, Abruf) alle Nachrichten vollständig geladen und neu durchsucht; bei sehr großen Postfächern hatte das die Oberfläche spürbar stocken lassen und kurzzeitig viel Speicher belegt. <strong>Behoben:</strong> Gesucht wird nur beim Wählen des Knotens und mit F5, im Hintergrund und ohne die vollständigen Nachrichten zu laden; sonst lädt die Liste nur die gemerkten Treffer neu.</p>
+</li>
+<li><strong>Fehler:</strong> Das Speichern im Abruf-Thread hatte Konto und Ordner über die Datenbankverbindung der Oberfläche gelesen; bei gleichzeitigen Fehlern konnte das die Fehlermeldung beschädigen. <strong>Behoben:</strong> Alles über die eigene Verbindung des Abruf-Threads, die für den ganzen Abruf offen bleibt (bisher je Paket neu geöffnet) und weniger oft auf den Datenträger schreibt.</li>
+<li><strong>Fehler:</strong> Beim Beenden hatte das Speichern im Abruf-Thread nicht unterbrochen; scheiterte das Abschließen in der Datenbank, lagen Nachrichten in der Ablage ohne Eintrag und wurden danach ein zweites Mal gespeichert. <strong>Behoben:</strong> Bricht beim Beenden nach der laufenden Nachricht ab und entfernt bei einem Fehler die Dateien des nicht übernommenen Abschnitts wieder.</li>
+<li><strong>Fehler:</strong> Bei Microsoft hatte ein Abruf bis zu 10 Minuten auf eine andere Verbindung desselben Postfachs gewartet; so lange standen auch die Abrufe anderer Konten. <strong>Behoben:</strong> Wartet höchstens 30 Sekunden und versucht es eine Minute später erneut, ohne Fehlermeldung; schon geholte Nachrichten, Filter und Ansage laufen wie sonst; nach fünf Rückstellungen in Folge ein Hinweis in der Statuszeile.</li>
+<li><strong>Fehler:</strong> „Outlook.com-Postfach prüfen“ hatte sich neben der Push-Verbindung ein zweites Mal angemeldet, was bei Microsoft selbst „not connected“ auslösen und das Ergebnis verfälschen konnte. <strong>Behoben:</strong> Zuerst über die angemeldete Push-Verbindung, eine eigene Anmeldung nur ohne sie; der Bericht nennt den Weg, und ein Fehlschlag ändert nichts an den folgenden Anmeldungen.</li>
+<li><strong>Fehler:</strong> Hatte die Oberfläche eine Meldung des Abrufs (bzw. eine Zertifikatsfrage von Push) nicht rechtzeitig bearbeitet (z. B. ein offenes Meldungsfenster ohne Benutzer am Rechner), konnte sie danach auf schon freigegebenen Speicher zugreifen. <strong>Behoben:</strong> Abruf und Push machen jetzt: Warten ohne Zeitgrenze auf die Oberfläche.</li>
+<li><strong>Fehler:</strong> Beim Beenden konnte eine laufende gespeicherte Suche noch auf Suchindex und Datenbank zugreifen, während diese schon geschlossen wurden. <strong>Behoben:</strong> Bricht die Suche ab und wartet bis zu 3 Sekunden.</li>
+<li><strong>Fehler:</strong> „Abbestellen mit einem Klick“ hatte Weiterleitungen des Servers verfolgt und nur den Rechnernamen geprüft, nicht die Adresse, auf die er zeigt. <strong>Behoben:</strong> Keine Weiterleitungen; alle Adressen des Rechnernamens und die tatsächlich verbundene müssen im öffentlichen Netz liegen; lässt sich die verbundene Adresse nicht prüfen, wird nicht abbestellt.</li>
+<li><strong>Fehler:</strong> Wurden die Identitäten geändert, während ein Senden-Fenster offen war, hatte die Nachricht womöglich eine andere Absenderadresse als angezeigt. <strong>Behoben:</strong> Sendet mit der angezeigten Adresse; lehnt der Server einen nicht bestätigten Alias eindeutig ab (z. B. „SendAsDenied“, „not allowed to send as“), erklärt die Meldung, wo man ihn bei Outlook.com und Gmail bestätigt – nicht bei anderen Abweisungen wie Spam.</li>
+<li><strong>Fehler:</strong> Das Schreiben der mbox-Dateien auf den Datenträger nach einem Abruf hatte andere Zugriffe auf die Ablage blockiert, auf USB-Sticks spürbar (z. B. beim Öffnen im Viewer). <strong>Behoben:</strong> Schreibt ohne die gemeinsame Sperre.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.61</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-61/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-61/</guid>

@@ -180,6 +180,12 @@ Abtippen ab.</p>
     Abstand weniger Sekunden, die bei Microsoft praktisch immer ebenfalls
     scheiterten): nach „not connected“ gilt gleich die Pause; Push verbindet
     sich nach einer Unterbrechung erst nach 60 Sekunden neu.</li>
+<li>Ist das Postfach 30 Sekunden lang mit einer anderen Verbindung von
+    Mail-Tool belegt, stellt Mail-Tool den Abruf zurück und versucht es
+    eine Minute später erneut (Statuszeile); andere Konten warten so nicht
+    mehr mit (ab 0.62, bisher bis zu 10 Minuten). Schon geholte Nachrichten
+    erscheinen trotzdem sofort, Filter laufen. Bleibt das Postfach fünf
+    Versuche lang belegt, meldet Mail-Tool das einmal in der Statuszeile.</li>
 <li>Push wird alle 8 Minuten kurz erneuert (ohne neue Anmeldung), damit
     Microsoft die ruhende Verbindung nicht still trennt; hängt Push, wartet
     Abruf oder Übertragen höchstens 3 Sekunden darauf und meldet sich sonst
@@ -187,7 +193,10 @@ Abtippen ab.</p>
 <li>Die Push-Verbindung wird nicht mehr kurz nach dem Start beendet und neu
     angemeldet (das erneuerte Anmelde-Token hatte das ausgelöst).</li>
 <li><strong>Konten → Outlook.com-Postfach prüfen...</strong> holt das Zugriffs-Token,
-    meldet sich genau einmal an und nennt die Schritte, die helfen können:
+    meldet sich genau einmal an und nennt die Schritte, die helfen können
+    (ab 0.62 prüft es zuerst über die angemeldete Push-Verbindung, ohne
+    zusätzliche Anmeldung – die selbst „not connected“ auslösen könnte; der
+    Bericht nennt, welcher Weg geprüft wurde):
     IMAP in Outlook.com erlauben (Einstellungen → E-Mail → Weiterleitung und
     IMAP), die Zustimmung unter account.live.com/consent/Manage entfernen
     und neu im Browser anmelden, die primäre Adresse statt eines Alias als
@@ -211,6 +220,29 @@ Abtippen ab.</p>
 <li><strong>Nicht mehr von selbst öffnen:</strong> In der Hilfe das Kästchen „Diese Hilfe
     bei bekannten Anbietern automatisch anbieten“ abhaken. Die Schaltfläche im
     Assistenten bleibt.</li>
+<li><strong>Vodafone (auch Arcor, Kabel Deutschland, Unitymedia; ab 0.63):</strong>
+    Mail-Tool kennt die Adressen @vodafone.de, @vodafonemail.de, @arcor.de,
+    @kabelmail.de, @unitymedia.de, @unity-mail.de und @ish.de und schlägt
+    die Server vor, die Vodafone nennt: <code>imap.vodafonemail.de</code> (993,
+    SSL/TLS), <code>pop3.vodafonemail.de</code> (995) und <code>smtp.vodafonemail.de</code> (465,
+    SSL/TLS). Nötig ist das <strong>E-Mail-/IMAP-Passwort</strong>, nicht das Passwort
+    für MeinVodafone; die Einrichtungshilfe erklärt, wo man es festlegt.
+    Verwendet ein vorhandenes Konto noch einen alten Namen wie
+    <code>imap.vodafone.de</code>, fragt Mail-Tool nach dem Start einmal, ob es die
+    Server umstellen soll.</li>
+<li><strong>„Der Server hat die Verbindung beendet“</strong> (ab 0.63; bisher „Die
+    Verbindung wurde unterbrochen … (0x2746)“): Der Server hat die
+    Verbindung von sich aus geschlossen. Die Meldung nennt den letzten
+    Befehl (z. B. „ENABLE QRESYNC“) und eine Abschiedszeile des Servers
+    („BYE …“), das Protokoll ebenso. Bricht eine Verbindung mitten im Abruf
+    ab, versucht Mail-Tool es einmal mit neuer Verbindung (nicht bei
+    Microsoft, dort gilt die gemeinsame Pause).</li>
+<li><strong>Schneller Abgleich (QRESYNC):</strong> Bietet der Server QRESYNC an, holt
+    Mail-Tool seit 0.60 nur die Änderungen seit dem letzten Abruf. Bricht die
+    Verbindung genau dabei zweimal ab (manche Zwischenstationen vor dem
+    Postfach verstehen die Befehle nicht), gleicht Mail-Tool dieses Konto 30
+    Tage lang ohne QRESYNC ab und sagt das in der Statuszeile. Ganz
+    abschalten: in <code>mailtool.ini</code> <code>ImapQresync=0</code>.</li>
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
@@ -237,7 +269,7 @@ Abtippen ab.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.63 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

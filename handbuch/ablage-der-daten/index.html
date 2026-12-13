@@ -128,9 +128,15 @@ sie sich unter <strong>Konten → Ablage umstellen...</strong> wechseln:</p>
     sich in die „Lokalen Ordner“ eines Thunderbird-Profils kopieren.<ul>
 <li>Gelöschte und verschobene Nachrichten werden in der Datei nur als
     gelöscht markiert (wie Thunderbird). <strong>Datei → Ordner komprimieren</strong>
-    schreibt die Dateien ohne sie neu und gibt den Platz frei; belegen
-    Gelöschte mehr als 20 MB, fragt Mail-Tool nach dem Start bzw. nach dem
-    Leeren der Papierkörbe, ob es komprimieren soll.</li>
+    schreibt die Dateien ohne sie neu und gibt den Platz frei. Belegen
+    Gelöschte mehr als 200 MB, fragt Mail-Tool nach dem Start bzw. nach dem
+    Leeren der Papierkörbe (höchstens einmal je Programmstart), ob es
+    komprimieren soll. Ab 0.62 lässt sich das unter <strong>Extras →
+    Einstellungen → Wartung → Ordner komprimieren</strong> einstellen: die Frage
+    ganz abschalten (dann ist die Größenangabe gesperrt und es kommt keine
+    Frage mehr; „Datei → Ordner komprimieren“ geht weiterhin) oder die
+    Größe in MB ändern, ab der gefragt wird (Vorgabe 200 MB, bis 0.61 fest
+    20 MB).</li>
 <li>Die Nachricht bleibt unverändert (Signaturen bleiben gültig). In der
     Datei stehen vor jeder Nachricht eine Trennzeile „From - …“ und drei
     Verwaltungszeilen (X-Mozilla-Status, X-Mailtool-Id); Zeilen, die mit
@@ -324,7 +330,7 @@ für Mailboxen ab dem nächsten Öffnen.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.63 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

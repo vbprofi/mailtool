@@ -78,7 +78,11 @@
     Beispiel: <code>von:anna hat:anhang ist:ungelesen rechnung</code>.</li>
 <li>Die Suche läuft im Hintergrund mit Fortschrittsanzeige und
     „Abbrechen“; der Text der Nachrichten wird nur gelesen, wenn ein Wort
-    nicht schon in Betreff, Absender, Empfängern oder Anhangnamen steht.</li>
+    nicht schon in Betreff, Absender, Empfängern oder Anhangnamen steht.
+    Ab 0.63 liest sie die Nachrichten Zeile für Zeile im Hintergrund (das
+    Fenster stockt auch bei sehr großen Postfächern nicht mehr), und die
+    Trefferliste hat keine Höchstzahl: auch zehntausende Treffer erscheinen
+    sofort, die Zahl steht in der Beschriftung „Treffer (…)“.</li>
 <li><strong>Suchindex:</strong> Mail-Tool erfasst den Text aller Nachrichten nach und
     nach im Hintergrund in <code>data\search.db</code> (niedrige Priorität, neue
     Nachrichten nach jedem Abruf). Erfasste Nachrichten durchsucht „Auch im
@@ -98,8 +102,30 @@
     lässt sich alles tun wie in einem Ordner (öffnen, antworten,
     verschieben, löschen). Ohne Fortschrittsfenster: der Nachrichtentext
     wird nur über den Suchindex durchsucht, noch nicht erfasste Nachrichten
-    nur nach den Kopfdaten. Neue Nachrichten erscheinen beim nächsten Wählen
-    des Knotens. „Alle als gelesen markieren“ gilt dort nicht.</li>
+    nur nach den Kopfdaten. Ab 0.62 sucht Mail-Tool im Hintergrund
+    (Statuszeile „Gespeicherte Suche läuft ...“, danach die Zahl der
+    Treffer); die Oberfläche bleibt dabei bedienbar. Ab 0.63 zeigt die
+    Liste alle Treffer (0.62: höchstens die neuesten 5 000); bei mehr als
+    2 000 Treffern lädt Mail-Tool die Zeilen nach Änderungen (gelesen,
+    Stern, Abruf) im Hintergrund neu, bis dahin bleibt die Liste stehen.
+    Neue Nachrichten
+    erscheinen beim nächsten Wählen des Knotens oder mit <strong>F5</strong>; gelesen,
+    Stern, Löschen und der Abruf ändern nur die angezeigten Treffer, ohne
+    neu zu suchen. „Alle als gelesen markieren“ gilt dort nicht.</li>
+<li><strong>Umbenennen</strong> (ab 0.63): <strong>F2</strong> auf einer gespeicherten Suche im Baum
+    (oder Kontextmenü → „Gespeicherte Suche umbenennen...“) gibt ihr einen
+    eigenen Namen, z. B. „Rechnungen mit Anhang“ statt
+    <code>hat:anhang von:abc@test.com</code>. Gesucht wird weiter mit dem Suchbegriff –
+    beim Wählen, mit F5 und im Suchfenster, wo die Liste „Name
+    (Suchbegriff)“ zeigt. Ein leerer Name zeigt wieder den Suchbegriff. Im
+    Kontextmenü stehen außerdem „Suche aktualisieren“ (F5) und „Gespeicherte
+    Suche entfernen...“ (mit Rückfrage; die Nachrichten bleiben).</li>
+<li><strong>Auswahl merken</strong> (ab 0.63): Wie bei Ordnern merkt sich Mail-Tool je
+    gespeicherter Suche die gewählte Nachricht – beim Wechsel zu einem
+    anderen Knoten und zurück, nach F5 und über den Neustart. War beim
+    Beenden eine gespeicherte Suche gewählt, steht sie nach dem Start
+    wieder da, mit derselben Nachricht und (falls die Liste den Fokus
+    hatte) dem Fokus in der Liste, sobald die Treffer da sind.</li>
 </ul>
 </li>
 <li><strong>In dieser Nachricht suchen...</strong> (Strg+Umschalt+G): fragt nach dem
@@ -137,7 +163,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.61 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.63 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
