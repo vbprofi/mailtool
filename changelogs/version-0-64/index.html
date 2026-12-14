@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Version 0.64 – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="version-0-64">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/" aria-current="page">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/changelogs/">Changelog</a></p>
+<h1>Version 0.64</h1>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Outlook.com und Hotmail starten ohne Fehlermeldung: Mail-Tool wartet, bis Microsoft das Postfach angebunden hat</li>
+<li>Kurze Pausen bei Microsoft erscheinen als Hinweis in der Statuszeile statt als „Abruf fehlgeschlagen“</li>
+<li>Spürbar schneller: Junk, Löschen und Filtern bauen den Ordnerbaum nicht mehr neu auf</li>
+<li>Neu: Statistik mit Messwerten seit dem Start; Änderungen kurz vor dem Beenden gehen noch an den Server</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Fehler:</strong> Nach jedem Start hatte Mail-Tool bei Microsoft ein neues Zugriffs-Token geholt und sich sofort damit angemeldet; die ersten Anmeldungen waren mit „not connected“ gescheitert, der automatische Abruf hatte „Abruf fehlgeschlagen“ angesagt, und jedes F5 hatte die Pause verlängert. <strong>Behoben:</strong> Zugriffs-Token verschlüsselt über den Neustart, neue Tokens erst nach 20 Sekunden benutzen, kurz vor Ablauf im Hintergrund erneuern, beim Aufwärmen einmal still 20 Sekunden warten (F5 wartet mit und sagt das an).</li>
+<li><strong>Fehler:</strong> Ein automatischer Abruf, der nur wegen einer Pause bei Microsoft ausfiel, war als Fehler („Auth – not connected (pause)“) gemeldet und angesagt worden. <strong>Behoben:</strong> Hinweis „pausiert – Abruf um … erneut“ in der Statuszeile, ohne Ansage, Abruf nach der Pause von selbst.</li>
+<li><strong>Fehler:</strong> Nach einer gelungenen „Outlook.com-Postfach prüfen“ hatte Push weiter bis zum Ende der Pause gewartet; der Bericht stand nur im Anwendungsprotokoll. <strong>Behoben:</strong> hebt die Pause auf, Bericht auch im Protokoll des Kontos.</li>
+<li><strong>Fehler:</strong> Die Suche im Text hatte über alle Nachrichten in einer einzigen Lesetransaktion gelesen; währenddessen war die Datenbank-Hilfsdatei (WAL) beim Abruf immer weiter gewachsen. <strong>Behoben:</strong> liest in Abschnitten zu 500 Nachrichten.</li>
+<li><strong>Neu:</strong> Protokoll: bei jeder OAuth-Anmeldung Alter und Herkunft des Zugriffs-Tokens; der Messpunkt „Baum neu“ ist in Teile aufgeteilt.</li>
+<li><strong>Fehler:</strong> Das eingeplante „not connected“ beim Aufwärmen hatte im Protokoll als WARNUNG gestanden. <strong>Behoben:</strong> INFO mit „Aufwärmen folgt“; Fehler vor dem Verbinden nennen den Rechner statt „[#0] :0“.</li>
+<li><strong>Neu:</strong> Microsoft: Weckversuch beim Start, wenn die letzte Sitzung länger als 5 Minuten zurückliegt; Statuszeile „Outlook-Postfach wird angebunden“ beim automatischen Abruf.</li>
+<li><strong>Fehler:</strong> Eine kurz vor dem Beenden gelöschte bzw. verschobene Nachricht war erst beim nächsten Start auf den Server übertragen worden (die Push-Verbindung war schon beendet). <strong>Behoben:</strong> offene Änderungen zuerst über die noch angemeldete Verbindung übertragen (höchstens etwa 5 Sekunden).</li>
+<li><strong>Fehler:</strong> Mit gespeicherten Suchen hatte jedes Aktualisieren der Zahlen den ganzen Ordnerbaum und die Liste neu aufgebaut (beim Start zweimal, beim Wählen eines Knotens die Liste doppelt). <strong>Behoben:</strong> nur die Zahlen aktualisieren.</li>
+<li><strong>Fehler:</strong> Eine gewählte gespeicherte Suche mit vielen Treffern war beim Abruf nach jedem Konto im Hintergrund neu geladen worden. <strong>Behoben:</strong> nur neu laden, wenn sich etwas geändert hat, beim Abruf einmal am Ende.</li>
+<li><strong>Neu:</strong> Statuszeile: gespeicherte Suche nach Unterhaltungen gruppiert „n Treffer in m Unterhaltungen“; „Alle Konten“, „Papierkorb“ und „Gespeicherte Suchen“ zeigen Name und Anzahl statt des Datenordners.</li>
+<li><strong>Fehler:</strong> Kam bei Microsoft das Übertragen direkt nach einem Abruf, hatte es die Push-Verbindung nicht abgewartet und sich zusätzlich angemeldet; Microsoft hatte mit „not connected“ geantwortet (WARNUNG, Pause 40 Sekunden). <strong>Behoben:</strong> Übertragen und Abruf machen jetzt: warten, bis die Push-Verbindung zurückgegeben ist, und leihen sie aus (auch beim Start nach der Wartezeit).</li>
+<li><strong>Fehler:</strong> Eine als Junk markierte bzw. gelöschte Nachricht, deren Übertragen noch ausstand, war beim nächsten Abruf als neue Nachricht noch einmal geladen worden. <strong>Behoben:</strong> lässt solche Nachrichten aus.</li>
+<li><strong>Fehler:</strong> Ein Übertragen während einer Pause hatte im Protokoll als FEHLER mit „?“ gestanden. <strong>Behoben:</strong> INFO „zurückgestellt (Postfach pausiert)“, Statuszeile mit der Uhrzeit des nächsten Versuchs.</li>
+<li><strong>Fehler:</strong> Microsoft kennt keine Schlagwörter ($Junk usw.); Mail-Tool hatte sie trotzdem bei jeder Nachricht übertragen. <strong>Behoben:</strong> nach der ersten Ablehnung lässt es sie für diesen Server weg.</li>
+<li><strong>Fehler:</strong> Nach „Als Junk markieren“, Filtern, Löschen und Rückgängig hatte Mail-Tool den ganzen Ordnerbaum neu aufgebaut (bis 0,3 Sekunden je Taste). <strong>Behoben:</strong> nur die Zahlen aktualisieren.</li>
+<li><strong>Fehler:</strong> Rückfragen wie „Papierkorb leeren?“ hatten im Protokoll als WARNUNG gestanden. <strong>Behoben:</strong> INFO.</li>
+<li><strong>Neu:</strong> Statistik: durchschnittliche Messwerte seit dem Programmstart.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="next" href="/changelogs/version-0-63/">Ältere Version: Version 0.63</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

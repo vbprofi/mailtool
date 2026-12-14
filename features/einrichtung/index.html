@@ -68,8 +68,10 @@
 <li><strong>Eine Verbindung statt vieler:</strong> Abruf und Übertragen nutzen die schon angemeldete Push-Verbindung mit, statt sich jedes Mal neu anzumelden.</li>
 <li><strong>Pause statt Dauerfeuer:</strong> Nach einer Störung wartet Mail-Tool erst 40 Sekunden, dann länger (höchstens 15 Minuten). Die Statuszeile nennt die Uhrzeit des nächsten Versuchs; <kbd>F5</kbd> versucht es jederzeit einmal sofort.</li>
 <li><strong>Änderungen gesammelt:</strong> Gelesen-Markierungen und Löschen gehen gebündelt an den Server, nicht für jeden Tastendruck einzeln.</li>
+<li><strong>Ruhiger Start (ab Version 0.64):</strong> Microsoft braucht nach einer Anmeldung etwa 20 Sekunden, bis das Postfach angebunden ist. Mail-Tool wartet das still ab, statt „Abruf fehlgeschlagen“ zu melden. Die Statuszeile sagt „Outlook-Postfach wird angebunden“, und <kbd>F5</kbd> wartet in dieser Zeit mit. Das Zugriffs-Token bleibt verschlüsselt über einen Neustart erhalten, und ein länger ruhendes Postfach weckt Mail-Tool schon beim Start.</li>
+<li><strong>Pause ist kein Fehler:</strong> Fällt ein automatischer Abruf in eine Pause, steht in der Statuszeile „pausiert – Abruf um … erneut“, ohne Fehleransage. Der Abruf folgt danach von selbst.</li>
 <li><strong>Kein Stau:</strong> Ist ein Postfach gerade belegt, stellt Mail-Tool den Abruf ab Version 0.62 nach höchstens 30 Sekunden zurück und versucht es eine Minute später erneut – andere Konten warten nicht mehr mit.</li>
-<li><strong>Konten → Outlook.com-Postfach prüfen…</strong> prüft über die schon angemeldete Verbindung (ohne zusätzliche Anmeldung) und nennt die Schritte, die bei Microsoft helfen können.</li>
+<li><strong>Konten → Outlook.com-Postfach prüfen…</strong> prüft über die schon angemeldete Verbindung (ohne zusätzliche Anmeldung) und nennt die Schritte, die bei Microsoft helfen können. Ab Version 0.64 hebt eine gelungene Prüfung eine laufende Pause sofort auf.</li>
 </ul>
 <h2 id="wenn-der-server-auflegt">Wenn der Server auflegt</h2>
 <p>Beendet ein Server die Verbindung von sich aus, sagt Mail-Tool ab Version 0.63 genau das – „Der Server hat die Verbindung beendet“ – und nennt den letzten Befehl und die Abschiedszeile des Servers. Bricht eine Verbindung mitten im Abruf ab, versucht Mail-Tool es einmal mit neuer Verbindung. Kommt ein Server mit dem schnellen Abgleich (QRESYNC) nicht zurecht, gleicht Mail-Tool dieses Konto von selbst eine Weile ohne ihn ab.</p>
@@ -100,7 +102,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.63 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

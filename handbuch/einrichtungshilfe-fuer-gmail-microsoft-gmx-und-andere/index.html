@@ -186,6 +186,31 @@ Abtippen ab.</p>
     mehr mit (ab 0.62, bisher bis zu 10 Minuten). Schon geholte Nachrichten
     erscheinen trotzdem sofort, Filter laufen. Bleibt das Postfach fünf
     Versuche lang belegt, meldet Mail-Tool das einmal in der Statuszeile.</li>
+<li><strong>Start ohne Fehlermeldung (ab 0.64):</strong> Microsoft lässt eine Anmeldung
+    mit einem eben ausgestellten Zugriffs-Token in den ersten Sekunden oft
+    mit „not connected“ scheitern. Mail-Tool<ul>
+<li>speichert das Zugriffs-Token verschlüsselt (wie das Anmelde-Token);
+    ein Neustart innerhalb seiner Gültigkeit (meist eine Stunde) braucht
+    kein neues,</li>
+<li>meldet sich mit einem neuen Token erst an, wenn es 20 Sekunden alt
+    ist (bei F5 sagt Mail-Tool „Anmeldung bei Microsoft wird
+    vorbereitet, noch n Sekunden“),</li>
+<li>holt kurz vor Ablauf ein neues im Hintergrund und benutzt das alte,
+    bis das neue so weit ist,</li>
+<li>wartet bei „not connected“ kurz nach dem Start bzw. mit frischem
+    Token einmal 20 Sekunden und versucht es neu – ohne Fehlermeldung,
+    ohne Ansage „Abruf fehlgeschlagen“ und ohne längere Pause; F5 wartet
+    in dieser Zeit mit, statt zu scheitern,</li>
+<li>weckt ein Postfach, das länger als 5 Minuten ohne Sitzung war, gleich
+    beim Start (noch während das Fenster entsteht); so beginnen die etwa
+    20 Sekunden, die Microsoft zum Anbinden braucht, früher. Während
+    gewartet wird, steht in der Statuszeile „Outlook-Postfach wird
+    angebunden (etwa n Sekunden)“.</li>
+</ul>
+</li>
+<li>Fällt ein automatischer Abruf in eine Pause, steht das als Hinweis in
+    der Statuszeile („pausiert – Abruf um … erneut“), nicht als Fehler, und
+    der Abruf folgt nach der Pause von selbst.</li>
 <li>Push wird alle 8 Minuten kurz erneuert (ohne neue Anmeldung), damit
     Microsoft die ruhende Verbindung nicht still trennt; hängt Push, wartet
     Abruf oder Übertragen höchstens 3 Sekunden darauf und meldet sich sonst
@@ -196,7 +221,9 @@ Abtippen ab.</p>
     meldet sich genau einmal an und nennt die Schritte, die helfen können
     (ab 0.62 prüft es zuerst über die angemeldete Push-Verbindung, ohne
     zusätzliche Anmeldung – die selbst „not connected“ auslösen könnte; der
-    Bericht nennt, welcher Weg geprüft wurde):
+    Bericht nennt, welcher Weg geprüft wurde; ab 0.64 hebt eine gelungene
+    Prüfung eine laufende Pause auf, und der Bericht steht auch im
+    Protokoll des Kontos):
     IMAP in Outlook.com erlauben (Einstellungen → E-Mail → Weiterleitung und
     IMAP), die Zustimmung unter account.live.com/consent/Manage entfernen
     und neu im Browser anmelden, die primäre Adresse statt eines Alias als
@@ -269,7 +296,7 @@ Abtippen ab.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.63 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

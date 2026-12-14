@@ -6,6 +6,35 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.64: Outlook.com startet ohne Fehlermeldung</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-64/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-64/</guid>
+<description><![CDATA[<p>Mail-Tool 0.64 ist da. Diese Version sorgt vor allem dafür, dass Outlook.com- und Hotmail-Postfächer gleich beim Start ruhig und zuverlässig laufen. Außerdem reagiert Mail-Tool beim Aufräumen spürbar schneller.</p>
+<h2 id="outlookcom-und-hotmail-start-ohne-fehlermeldung">Outlook.com und Hotmail: Start ohne Fehlermeldung</h2>
+<p>Microsoft lehnt eine Anmeldung in den ersten Sekunden mit einem frischen Zugriffs-Token oft mit „not connected“ ab. Bisher kam deshalb nach dem Start häufig „Abruf fehlgeschlagen“, und jedes <kbd>F5</kbd> machte die Wartezeit länger. Jetzt geht Mail-Tool damit um:</p>
+<ul>
+<li>Das Zugriffs-Token wird verschlüsselt gespeichert. Ein Neustart innerhalb seiner Gültigkeit (meist eine Stunde) braucht kein neues.</li>
+<li>Ein neues Token benutzt Mail-Tool erst, wenn es 20 Sekunden alt ist. Kurz vor dem Ablauf holt es im Hintergrund ein neues.</li>
+<li>Kommt trotzdem „not connected“, wartet Mail-Tool einmal still 20 Sekunden und versucht es neu, ohne Fehlermeldung und ohne Ansage. <kbd>F5</kbd> wartet mit und sagt an, wie lange noch.</li>
+<li>Ein Postfach, das länger als 5 Minuten ruhte, weckt Mail-Tool schon beim Start. In der Statuszeile steht dann „Outlook-Postfach wird angebunden“.</li>
+<li>Fällt ein automatischer Abruf in eine Pause, steht „pausiert – Abruf um … erneut“ in der Statuszeile statt einer Fehlermeldung.</li>
+<li>Eine gelungene Prüfung mit <strong>Konten → Outlook.com-Postfach prüfen…</strong> hebt eine laufende Pause sofort auf.</li>
+</ul>
+<h2 id="schneller-und-zuverlassiger">Schneller und zuverlässiger</h2>
+<ul>
+<li><strong>Flüssiger:</strong> „Als Junk markieren“, Löschen, Filtern und Rückgängig bauen den Ordnerbaum nicht mehr neu auf, sie aktualisieren nur die Zahlen. Bisher dauerte das bis zu 0,3 Sekunden je Taste.</li>
+<li><strong>Gespeicherte Suchen</strong> laden beim Abruf nur noch neu, wenn sich etwas geändert hat. Gruppiert nach Unterhaltungen nennt die Statuszeile „n Treffer in m Unterhaltungen“.</li>
+<li><strong>Nichts geht beim Beenden verloren:</strong> Wer kurz vor dem Beenden noch löscht oder verschiebt, dessen Änderungen gehen noch über die angemeldete Verbindung an den Server.</li>
+<li><strong>Keine doppelten Nachrichten:</strong> Eine eben gelöschte oder als Junk markierte Nachricht wird beim nächsten Abruf nicht noch einmal geladen.</li>
+<li>Die <strong>Suche im Text</strong> liest in Abschnitten, damit die Datenbank beim gleichzeitigen Abruf nicht unnötig wächst.</li>
+</ul>
+<h2 id="neu-messwerte-in-der-statistik">Neu: Messwerte in der Statistik</h2>
+<p><strong>Extras → Statistik</strong> zeigt am Ende, wie lange typische Vorgänge seit dem Programmstart im Durchschnitt, am kürzesten und am längsten gedauert haben: Liste und Baum neu aufbauen, Abruf, Übertragen, Versand, Anmeldung und Abgleich je Ordner. Das hilft, wenn Sie einmal melden möchten, dass etwas langsam ist. Gesammelt wird auch bei ausgeschaltetem Protokoll.</p>
+<p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-64/">Version 0.64</a> · <a href="/changelogs/">alle Versionen</a></p>
+]]></description>
+<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.63: gespeicherte Suchen mit Namen, Vodafone und ruhigere Abrufe</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-63/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-63/</guid>
