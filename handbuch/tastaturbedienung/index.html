@@ -261,6 +261,10 @@ Tastatur-Manager...) ändern; die Menüs zeigen dann die eigene Belegung (siehe
 <td>Konten, Ordner, Nachrichten und weitere Daten aus einer anderen Mail-Tool-Instanz übernehmen (ab 0.48)</td>
 </tr>
 <tr>
+<td>Menü Datei → Mails aus Dateisystem importieren…</td>
+<td>.eml-Dateien eines Ordners samt Unterordnern in einen Ordner des Mail-Tools übernehmen (ab 0.65)</td>
+</tr>
+<tr>
 <td>Menü Ansicht → Nach Unterhaltungen gruppieren</td>
 <td>Gruppierung ein- und ausschalten (ab 0.26)</td>
 </tr>
@@ -430,6 +434,30 @@ Tastatur-Manager...) ändern; die Menüs zeigen dann die eigene Belegung (siehe
 </tbody>
 </table>
 <h2 id="nachricht-verfassen">Nachricht verfassen</h2>
+<p>Ab 0.65 hat das Fenster ein <strong>Hauptmenü</strong> (F10 oder Alt) mit allen
+Befehlen des Fensters; hinter jedem Eintrag steht seine Taste aus dem
+Tastatur-Manager:</p>
+<ul>
+<li><strong>Datei:</strong> Senden, Später senden..., Als Entwurf speichern, Schließen</li>
+<li><strong>Bearbeiten:</strong> Rückgängig, Ausschneiden, Kopieren, Einfügen, Löschen,
+    Alles markieren (für das Eingabefeld mit dem Fokus), Textbaustein einfügen...</li>
+<li><strong>Gehe zu:</strong> Von, An, Kopie, Blindkopie, Betreff, Nachricht, Anhänge,
+    Sicherheitsmethode (springt in das Feld)</li>
+<li><strong>Empfänger:</strong> Adressbuch..., Namen prüfen</li>
+<li><strong>Anhänge:</strong> Anhang hinzufügen..., Anhang entfernen</li>
+<li><strong>Sicherheit:</strong> OpenPGP / S/MIME (Optionsfelder), Verschlüsseln,
+    Unterschreiben, Eigenen öffentlichen Schlüssel anfügen, Lesebestätigung
+    anfordern (Häkchen; was bei der gewählten Methode nicht geht, ist
+    gesperrt). Umschalten sagt den neuen Zustand an.</li>
+<li><strong>Extras:</strong> Rechtschreibung prüfen..., nächster/voriger
+    Rechtschreibfehler, Ansagen (Verlauf, letzte Ansage wiederholen, Status)</li>
+</ul>
+<p>Die Befehle „Gehe zu“, Verschlüsseln, Unterschreiben, Schlüssel anfügen
+und die Wahl der Sicherheitsmethode stehen auch im Tastatur-Manager
+(Kontext „Senden“) und lassen sich dort mit eigenen Tasten belegen.
+Alt+Buchstabe springt weiterhin zu den Feldern und Schaltflächen; die Menüs
+öffnet man mit F10 bzw. Alt und den Pfeiltasten (Alt+D öffnet direkt
+„Datei“).</p>
 <table>
 <thead>
 <tr>
@@ -685,7 +713,7 @@ Einstellungen → Schreiben → Zeilenumbruch):</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

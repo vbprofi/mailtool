@@ -100,12 +100,12 @@
 <h2>8. VERSCHLÜSSELUNG UND SICHERHEIT</h2>
 <p>Funktionen wie TLS-Verbindungen, Kennwortschutz und OpenPGP-Verschlüsselung (über GnuPG) erhöhen die Sicherheit, garantieren sie aber nicht. Für die sichere Aufbewahrung Ihres Hauptpassworts, Ihrer Kennwörter und Ihrer geheimen OpenPGP-Schlüssel sind Sie selbst verantwortlich. Ein vergessenes Hauptpasswort kann der Herausgeber nicht wiederherstellen.</p>
 <h2>9. BESTANDTEILE DRITTER</h2>
-<p>Das Programm enthält bzw. nutzt:</p>
+<p>Das Programm enthält bzw. nutzt die folgenden Bibliotheken. Ab Version 0.65 liegt jede als eigene DLL in ihrem Unterordner neben den Programmen (&lt;Ordner&gt;\x64, \x86 bzw. \arm64); ihre Lizenztexte liegen jeweils im Ordner der Bibliothek. Die DLLs lassen sich gegen selbst übersetzte Fassungen austauschen.</p>
 <ul>
-<li>SQLite (gemeinfrei / Public Domain), <a href="https://sqlite.org">https://sqlite.org</a></li>
-<li>einen Auszug aus 7-Zip von Igor Pavlov unter der GNU Lesser General Public License (LGPL), siehe LICENSE-7zip.txt; den Quelltext gibt es unter <a href="https://www.7-zip.org">https://www.7-zip.org</a> und auf Anfrage beim Herausgeber</li>
-<li>Hunspell 1.7.6 (Rechtschreibprüfung) unter der Mozilla Public License 1.1 (wahlweise GPL 2 oder LGPL 2.1), siehe LICENSE-hunspell.txt; den Quelltext gibt es unter <a href="https://github.com/hunspell/hunspell">https://github.com/hunspell/hunspell</a> und auf Anfrage beim Herausgeber</li>
-<li>falls im Unterordner nvda mitgeliefert (ab 0.40): den NVDA Controller Client (nvdaControllerClient.dll) von NV Access unter der GNU Lesser General Public License 2.1 (Lizenztext in LICENSE-nvda.txt); den Quelltext gibt es unter <a href="https://github.com/nvaccess/nvda">https://github.com/nvaccess/nvda</a> und auf Anfrage beim Herausgeber</li>
+<li>SQLite (gemeinfrei / Public Domain), Ordner sqlite (sqlite3.dll), Lizenzhinweis in sqlite\LICENSE.txt; <a href="https://sqlite.org">https://sqlite.org</a></li>
+<li>einen Auszug aus 7-Zip von Igor Pavlov unter der GNU Lesser General Public License (LGPL), Ordner 7zip (7zip.dll), Lizenztexte in 7zip\License.txt und 7zip\copying.txt; den Quelltext gibt es unter <a href="https://www.7-zip.org">https://www.7-zip.org</a> und auf Anfrage beim Herausgeber</li>
+<li>Hunspell 1.7.6 (Rechtschreibprüfung) unter der Mozilla Public License 1.1 (wahlweise GPL 2 oder LGPL 2.1), Ordner hunspell (hunspell.dll), Lizenztexte in hunspell\COPYING.MPL, hunspell\COPYING.LESSER, hunspell\license.hunspell und hunspell\license.myspell; den Quelltext gibt es unter <a href="https://github.com/hunspell/hunspell">https://github.com/hunspell/hunspell</a> und auf Anfrage beim Herausgeber</li>
+<li>falls mitgeliefert (ab 0.40): den NVDA Controller Client (nvdaControllerClient.dll) von NV Access unter der GNU Lesser General Public License 2.1, Ordner nvda, Lizenztext in nvda\license.txt; den Quelltext gibt es unter <a href="https://github.com/nvaccess/nvda">https://github.com/nvaccess/nvda</a> und auf Anfrage beim Herausgeber</li>
 <li>Wörterbücher für die Rechtschreibprüfung werden nicht mitgeliefert, sondern auf Wunsch von addons.mozilla.org, addons.thunderbird.net oder GitHub (LibreOffice, wooorm/dictionaries) heruntergeladen; für jedes gilt seine eigene Lizenz, die im Ordner des Wörterbuchs mit abgelegt wird</li>
 <li>GnuPG (GNU General Public License); es wird nicht mitgeliefert, sondern auf Wunsch von gnupg.org heruntergeladen und als eigenständiges Programm aufgerufen</li>
 </ul>
@@ -135,7 +135,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

@@ -6,10 +6,41 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.65</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-65/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-65/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Mails aus dem Dateisystem importieren – Ordner mit .eml-Dateien samt Unterordnern als Baum mit Kästchen wählen und im Mail-Tool nachbauen</li>
+<li>Neu: Schreibfenster mit Hauptmenü (F10), Suchfenster mit „Suche zusammenstellen“ (Alt+Z), „Von Mail-Tool importieren“ als Baum mit Kästchen</li>
+<li>Behoben: „Alle Konten“ zählt keine Papierkörbe und Junk-Ordner mehr; gespeicherte Suchen folgen der gewählten Sortierung; Statistik mit verständlichen Namen</li>
+<li>SQLite, Hunspell und 7-Zip als eigene Bibliotheken in eigenen Ordnern, Lizenztexte dort statt im Hauptordner</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Fehler:</strong> „Alle Konten“ hatte auch die Nachrichten der Papierkörbe und Junk-Ordner der Konten gezeigt und mitgezählt. <strong>Behoben:</strong> lässt Papierkörbe, Junk-Ordner und deren Unterordner aus – in der Liste, in der Zahl der ungelesenen und bei „Alle als gelesen markieren“.</li>
+<li><strong>Fehler:</strong> Eine gespeicherte Suche mit vielen Treffern hatte ihre Liste beim Anzeigen ohne Rücksicht auf die eingestellte Sortierung (Spalte, Richtung, älteste/neueste zuerst) gezeigt. <strong>Behoben:</strong> sortiert die Treffer und Unterhaltungen nach Spalte, Richtung, Gruppierung und „Neueste zuerst“ wie jede andere Liste; das Protokoll nennt dazu Anzahl und Sortierung.</li>
+<li><strong>Fehler:</strong> Die Messwerte in ? → Statistik hatten interne Namen getragen („Baum neu“ mehrfach, „Liste neu“ …) und waren schwer zu verstehen. <strong>Behoben:</strong> ordnet die Messwerte nach Bereichen (Oberfläche, Server und Netzwerk, Datenbank und Filter) mit verständlichen Namen; Teilschritte stehen eingerückt als „davon …“.</li>
+<li><strong>Neu:</strong> Fenster „Nachricht verfassen“: Hauptmenü mit allen Befehlen des Fensters (Datei, Bearbeiten, Gehe zu, Empfänger, Anhänge, Sicherheit, Extras); die neuen Befehle lassen sich im Tastatur-Manager belegen.</li>
+<li><strong>Neu:</strong> Suchfenster: „Suche zusammenstellen...“ (Alt+Z) – die Suchangaben (Wörter, Von, An, Betreff, gelesen/ungelesen, Anhang, markiert, beantwortet, Datum) über Felder wählen, mit Vorschau des Suchbegriffs.</li>
+<li><strong>Neu:</strong> Datei → Von Mail-Tool importieren: Konten und Ordner stehen in einem Baum mit Kästchen; ein Konto schaltet seine Ordner mit.</li>
+<li><strong>Neu:</strong> Datei → Mails aus Dateisystem importieren...: einen Ordner mit .eml-Dateien samt Unterordnern einlesen, die gefundenen Ordner mit der Zahl ihrer Nachrichten als Baum mit Kästchen auswählen und unter einem Ordner des Mail-Tools nachbauen – in den lokalen Ordnern oder in einem Konto (IMAP: Hochladen beim nächsten Abgleich). Schon vorhandene Nachrichten (gleiche Message-ID) werden übersprungen.</li>
+<li><strong>Neu:</strong> SQLite, Hunspell und 7-Zip liegen als eigene Bibliotheken bei (<code>sqlite\&lt;arch&gt;\sqlite3.dll</code>, <code>hunspell\&lt;arch&gt;\hunspell.dll</code>, <code>7zip\&lt;arch&gt;\7zip.dll</code>), jede mit ihren Lizenztexten in ihrem Ordner; im Hauptordner stehen nur noch LICENSE.txt und LICENSE_en.txt. Die alten Dateien LICENSE-7zip.txt, LICENSE-hunspell.txt und LICENSE-nvda.txt entfernt Mail-Tool beim Start. Fehlt eine Bibliothek, meldet Mail-Tool das; „Über“ zeigt, woher jede Bibliothek geladen wurde.</li>
+<li><strong>Neu:</strong> Ein Update-Paket ohne die Bibliotheken für das eigene Programm wird abgelehnt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.64.1</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-64-1/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-64-1/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Menü ? → Mailingliste – per Mail beitreten oder austreten, an die Liste schreiben, Gruppenseite im Browser öffnen</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Neu:</strong> Menü ? → Mailingliste…: Dialog zur Mailingliste von Mail-Tool (Google-Gruppe <code>mailtool@googlegroups.com</code>). „Beitreten“ und „Abmelden“ senden nach einer Rückfrage vom gewählten Konto eine Mail an <code>mailtool+subscribe@googlegroups.com</code> bzw. <code>mailtool+unsubscribe@googlegroups.com</code>; die Bestätigungsmail von Google muss beantwortet werden. Außerdem: Beitrag an die Liste schreiben und die Gruppenseite (https://groups.google.com/d/forum/mailtool) im Browser öffnen. Im Tastatur-Manager lässt sich dem Befehl ein Tastenkürzel geben.</li>
 </ul>
 ]]></description>

@@ -6,6 +6,29 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.65: Mails aus Dateien importieren, Menü im Schreibfenster, Suche zusammenstellen</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-65/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-65/</guid>
+<description><![CDATA[<p>Mail-Tool 0.65 ist da. Die wichtigsten Neuerungen im Überblick – alle Einzelheiten stehen im <a href="/changelogs/version-0-65/">Changelog zu Version 0.65</a>.</p>
+<h2 id="neu-mails-aus-dem-dateisystem-importieren">Neu: Mails aus dem Dateisystem importieren</h2>
+<p>Liegen Nachrichten als .eml-Dateien in einem Ordner, übernimmt sie <strong>Datei → Mails aus Dateisystem importieren…</strong>: Ordner wählen, einlesen, die gefundenen Ordner mit der Zahl ihrer Nachrichten als <strong>Baum mit Kästchen</strong> auswählen und unter „Lokale Ordner“ oder in einem Konto nachbauen. Bei IMAP-Konten lädt Mail-Tool beim nächsten Abgleich hoch. Nachrichten, die es schon gibt, werden übersprungen – ein abgebrochener Import lässt sich also einfach wiederholen. „Von Mail-Tool importieren“ zeigt Konten und Ordner jetzt ebenfalls als Baum mit Kästchen.</p>
+<h2 id="neu-hauptmenu-im-schreibfenster">Neu: Hauptmenü im Schreibfenster</h2>
+<p>Das Fenster „Nachricht verfassen“ hat ein <strong>Menü</strong> (F10 oder Alt) mit allen Befehlen: Datei, Bearbeiten, Gehe zu, Empfänger, Anhänge, Sicherheit und Extras. Hinter jedem Eintrag steht seine Taste. Die neuen Befehle lassen sich im Tastatur-Manager belegen.</p>
+<h2 id="neu-suche-zusammenstellen">Neu: Suche zusammenstellen</h2>
+<p>Im Suchfenster öffnet <strong>Alt+Z</strong> einen Dialog, in dem Sie Wörter, Absender, Empfänger, Betreff, gelesen/ungelesen, Anhang, markiert, beantwortet und Datum über Felder wählen. Eine Vorschau zeigt, was ins Suchfeld kommt.</p>
+<h2 id="behoben">Behoben</h2>
+<ul>
+<li>„Alle Konten“ zeigte und zählte auch Papierkörbe und Junk-Ordner mit; jetzt lässt es sie aus.</li>
+<li>Gespeicherte Suchen mit vielen Treffern folgen jetzt der eingestellten Sortierung.</li>
+<li>Die Statistik (? → Statistik) ordnet die Messwerte nach Bereichen und nennt sie verständlich.</li>
+</ul>
+<h2 id="bibliotheken-in-eigenen-ordnern">Bibliotheken in eigenen Ordnern</h2>
+<p>SQLite, Hunspell und 7-Zip liegen jetzt als eigene Bibliotheken in eigenen Ordnern bei, jeweils mit ihren Lizenztexten. Im Hauptordner bleiben nur <code>LICENSE.txt</code> und <code>LICENSE_en.txt</code>; die alten Lizenzdateien räumt Mail-Tool beim Start selbst weg. Ein Update-Paket ohne diese Bibliotheken lehnt Mail-Tool ab.</p>
+<p>Alle Funktionen im <a href="/handbuch/">Handbuch</a> und auf der Seite <a href="/features/">Funktionen</a>. Herunterladen können Sie Version 0.65 auf der <a href="/download/">Download-Seite</a>.</p>
+]]></description>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.64.1: Mailingliste (? > Mailingliste)</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-64-1/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-64-1/</guid>
@@ -40,7 +63,7 @@
 <li>Die <strong>Suche im Text</strong> liest in Abschnitten, damit die Datenbank beim gleichzeitigen Abruf nicht unnötig wächst.</li>
 </ul>
 <h2 id="neu-messwerte-in-der-statistik">Neu: Messwerte in der Statistik</h2>
-<p><strong>Extras → Statistik</strong> zeigt am Ende, wie lange typische Vorgänge seit dem Programmstart im Durchschnitt, am kürzesten und am längsten gedauert haben: Liste und Baum neu aufbauen, Abruf, Übertragen, Versand, Anmeldung und Abgleich je Ordner. Das hilft, wenn Sie einmal melden möchten, dass etwas langsam ist. Gesammelt wird auch bei ausgeschaltetem Protokoll.</p>
+<p><strong>? → Statistik</strong> zeigt am Ende, wie lange typische Vorgänge seit dem Programmstart im Durchschnitt, am kürzesten und am längsten gedauert haben: Liste und Baum neu aufbauen, Abruf, Übertragen, Versand, Anmeldung und Abgleich je Ordner. Das hilft, wenn Sie einmal melden möchten, dass etwas langsam ist. Gesammelt wird auch bei ausgeschaltetem Protokoll.</p>
 <p>Das Update kommt beim nächsten Start von selbst. Einzelheiten: <a href="/changelogs/version-0-64/">Version 0.64</a> · <a href="/changelogs/">alle Versionen</a></p>
 ]]></description>
 <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>

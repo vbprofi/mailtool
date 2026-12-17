@@ -102,12 +102,12 @@
 <h2>8. ENCRYPTION AND SECURITY</h2>
 <p>Functions such as TLS connections, password protection and OpenPGP encryption (via GnuPG) increase security but do not guarantee it. You are responsible for keeping your primary password, your passwords and your secret OpenPGP keys safe. The Publisher cannot recover a forgotten primary password.</p>
 <h2>9. THIRD-PARTY COMPONENTS</h2>
-<p>The Program contains or uses:</p>
+<p>The Program contains or uses the following libraries. From version 0.65 each is a separate DLL in its own subfolder next to the programs (&lt;folder&gt;\x64, \x86 or \arm64); its license texts are in the library's folder. The DLLs can be replaced with versions you build yourself.</p>
 <ul>
-<li>SQLite (public domain), <a href="https://sqlite.org">https://sqlite.org</a></li>
-<li>an excerpt of 7-Zip by Igor Pavlov under the GNU Lesser General Public License (LGPL), see LICENSE-7zip.txt; the source code is available at <a href="https://www.7-zip.org">https://www.7-zip.org</a> and from the Publisher on request</li>
-<li>Hunspell 1.7.6 (spell checking) under the Mozilla Public License 1.1 (alternatively GPL 2 or LGPL 2.1), see LICENSE-hunspell.txt; the source code is available at <a href="https://github.com/hunspell/hunspell">https://github.com/hunspell/hunspell</a> and from the Publisher on request</li>
-<li>if shipped in the nvda subfolder (from 0.40): the NVDA Controller Client (nvdaControllerClient.dll) by NV Access under the GNU Lesser General Public License 2.1 (license text in LICENSE-nvda.txt); the source code is available at <a href="https://github.com/nvaccess/nvda">https://github.com/nvaccess/nvda</a> and from the Publisher on request</li>
+<li>SQLite (public domain), folder sqlite (sqlite3.dll), notice in sqlite\LICENSE.txt; <a href="https://sqlite.org">https://sqlite.org</a></li>
+<li>an excerpt of 7-Zip by Igor Pavlov under the GNU Lesser General Public License (LGPL), folder 7zip (7zip.dll), license texts in 7zip\License.txt and 7zip\copying.txt; the source code is available at <a href="https://www.7-zip.org">https://www.7-zip.org</a> and from the Publisher on request</li>
+<li>Hunspell 1.7.6 (spell checking) under the Mozilla Public License 1.1 (alternatively GPL 2 or LGPL 2.1), folder hunspell (hunspell.dll), license texts in hunspell\COPYING.MPL, hunspell\COPYING.LESSER, hunspell\license.hunspell and hunspell\license.myspell; the source code is available at <a href="https://github.com/hunspell/hunspell">https://github.com/hunspell/hunspell</a> and from the Publisher on request</li>
+<li>if shipped (from 0.40): the NVDA Controller Client (nvdaControllerClient.dll) by NV Access under the GNU Lesser General Public License 2.1, folder nvda, license text in nvda\license.txt; the source code is available at <a href="https://github.com/nvaccess/nvda">https://github.com/nvaccess/nvda</a> and from the Publisher on request</li>
 <li>dictionaries for spell checking are not shipped but downloaded on request from addons.mozilla.org, addons.thunderbird.net or GitHub (LibreOffice, wooorm/dictionaries); each is subject to its own license, which is stored in the dictionary's folder</li>
 <li>GnuPG (GNU General Public License); it is not shipped but downloaded from gnupg.org on request and run as a separate program</li>
 </ul>
@@ -138,7 +138,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

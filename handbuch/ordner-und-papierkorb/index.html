@@ -90,11 +90,26 @@
 <li>Die <strong>Statistik</strong> (Extras) zählt im Papierkorb ab 0.21 auch die
     Papierkörbe der Konten mit.</li>
 <li>Ab 0.64 zeigt die Statistik am Ende die <strong>Messwerte seit dem
-    Programmstart</strong>: für jeden Messpunkt (z. B. „Liste neu“, „Baum neu“ und
-    seine Teile) und für Abruf, Übertragen, Versand, IMAP-Anmeldung,
-    Verbindungsaufbau und den Abgleich je IMAP-Ordner die durchschnittliche
-    Dauer, wie oft gemessen wurde sowie die kürzeste und die längste Dauer.
-    Gesammelt wird auch, wenn das Protokoll ausgeschaltet ist.</li>
+    Programmstart</strong>: die durchschnittliche Dauer, wie oft gemessen wurde
+    sowie die kürzeste und die längste Dauer. Gesammelt wird auch, wenn das
+    Protokoll ausgeschaltet ist. Ab 0.65 sind die Messwerte nach Bereichen
+    geordnet und verständlich benannt:<ul>
+<li><strong>Oberfläche:</strong> Nachrichtenliste laden, Ordnerbaum neu aufbauen
+    (insgesamt) mit seinen Teilen (eingerückt, „davon Dateiordner der Konten
+    prüfen“, „davon Konten, Ordner und Zahlen aus der Datenbank lesen“,
+    „davon Einträge in den Ordnerbaum einfügen“, „davon Nachrichtenliste und
+    Fenstertitel aktualisieren“), Nachricht öffnen, Suchen im Suchfenster,
+    gespeicherte Suche im Hintergrund</li>
+<li><strong>Server und Netzwerk:</strong> Abruf eines Kontos (insgesamt, mit Anmeldung)
+    und „davon einen IMAP-Ordner abgleichen“, Verbindung zum Server
+    aufbauen, Anmeldung am IMAP-Server, Ordnerliste holen, Änderungen
+    übertragen, Nachricht senden, Zugangsprüfungen</li>
+<li><strong>Datenbank und Filter:</strong> Datenbank öffnen (beim Programmstart), Filter
+    nach dem Abruf anwenden
+Ein Wert, der nur einmal gemessen wurde, steht als „328 ms, einmal
+gemessen“.</li>
+</ul>
+</li>
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
@@ -121,7 +136,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

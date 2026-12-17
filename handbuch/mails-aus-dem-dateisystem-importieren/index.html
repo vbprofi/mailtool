@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mails aus dem Dateisystem importieren (ab 0.65) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="mails-aus-dem-dateisystem-importieren">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Mails aus dem Dateisystem importieren (ab 0.65)</h1>
+<p>Im Menü <strong>Datei → Mails aus Dateisystem importieren...</strong> übernimmt Mail-Tool
+Nachrichten, die als <strong>.eml-Dateien</strong> in einem Ordner liegen – etwa aus
+einem anderen Programm gespeichert, aus Thunderbird exportiert oder aus einer
+Sicherung. Unterordner werden automatisch mit durchsucht; ihr Aufbau bleibt
+erhalten.</p>
+<ol>
+<li><strong>Ordner mit .eml-Dateien</strong>: den Ordner eintragen oder mit
+      <strong>Durchsuchen...</strong> wählen. <strong>Einlesen</strong> (Alt+E) durchsucht ihn samt allen
+      Unterordnern; das dauert bei sehr vielen Dateien einen Moment und lässt
+      sich abbrechen. Unter <strong>Ergebnis</strong> steht, wie viele .eml-Dateien in wie
+      vielen Ordnern gefunden wurden.</li>
+<li><strong>Gefundene Ordner</strong>: ein <strong>Baum</strong> wie bei „Von Mail-Tool importieren“.
+      Ganz oben steht der gewählte Ordner, darunter seine Unterordner – jeweils
+      mit der Zahl der Nachrichten, z. B. „2023 (2 Nachrichten, mit
+      Unterordnern 3)“. Ordner ohne .eml-Dateien (auch nicht in ihren
+      Unterordnern) erscheinen nicht. Pfeil hoch/runter wählt, Pfeil
+      rechts/links klappt auf und zu, die <strong>Leertaste</strong> wählt einen Ordner aus
+      oder ab – <strong>mit allen seinen Unterordnern</strong>. Danach lassen sich einzelne
+      Unterordner wieder an- oder abwählen. <strong>Alle auswählen</strong> und <strong>Keine
+      auswählen</strong> gibt es ebenfalls; daneben steht, wie viele Ordner und
+      Nachrichten ausgewählt sind.</li>
+<li><strong>Importieren nach</strong>: der Ordner im Mail-Tool, unter dem die Ordner
+      nachgebaut werden – „Lokale Ordner“ oder einer seiner Unterordner oder ein
+      Ordner eines Kontos (z. B. „Mein Konto / Posteingang“). Vorgeschlagen wird
+      das zuletzt benutzte Ziel, sonst der gerade gewählte Ordner, sonst
+      „Lokale Ordner“. Papierkörbe stehen nicht zur Wahl.</li>
+<li><strong>Gewählten Ordner selbst im Ziel anlegen</strong> (Vorgabe: an): Der oberste
+      Ordner (z. B. „Archiv“) wird im Ziel als eigener Ordner angelegt, seine
+      Unterordner darunter. Ausgeschaltet landen seine Nachrichten direkt im
+      Zielordner und seine Unterordner direkt darunter.</li>
+<li><strong>Nachrichten als gelesen markieren</strong> (Vorgabe: an). Dateien, die
+      Thunderbird mit seinem Status gespeichert hat (X-Mozilla-Status),
+      behalten ihren Stand „gelesen“ bzw. „beantwortet“.</li>
+<li><strong>Importieren</strong> (Alt+I) übernimmt die ausgewählten Ordner mit einem
+      Fortschrittsfenster (Abbrechen möglich; was bis dahin übernommen wurde,
+      bleibt). Danach zeigt Mail-Tool ein Ergebnis zum Nachlesen und wählt den
+      neuen Ordner im Baum.</li>
+</ol>
+<p>Gut zu wissen:</p>
+<ul>
+<li>Gibt es im Ziel schon einen Ordner gleichen Namens, wird er genutzt statt
+    ein zweiter angelegt. Nachrichten, deren Message-ID im Zielordner schon
+    vorkommt, werden übersprungen – derselbe Ordner lässt sich also gefahrlos
+    ein zweites Mal importieren, etwa nach einem Abbruch.</li>
+<li><strong>Ziel in einem IMAP-Konto:</strong> Mail-Tool fragt vorher nach. Die Ordner und
+    Nachrichten stehen sofort im Mail-Tool; beim nächsten Abgleich legt
+    Mail-Tool die Ordner auf dem Server an und lädt die Nachrichten hoch (wie
+    beim Kopieren aus einem anderen Konto). Bei vielen Nachrichten dauert das
+    eine Weile. Zeichen, die der Server in Ordnernamen nicht erlaubt (sein
+    Trennzeichen, z. B. „/“), werden durch „_“ ersetzt.</li>
+<li>In lokalen Ordnern gehören die Nachrichten (wie beim Mail-Tool-Import) zum
+    ersten Konto; ohne Mail-Konto ist kein Import möglich.</li>
+<li>Nicht übernommen werden leere oder nicht lesbare Dateien und Dateien über
+    64 MB; das Ergebnis nennt die ersten 20 davon mit Pfad.</li>
+<li>Verknüpfungen auf andere Ordner (Junctions, symbolische Links) werden nicht
+    verfolgt. Durchsucht werden höchstens 64 Ebenen und 50 000 Ordner.</li>
+<li>Eine einzelne .eml-Datei öffnet weiterhin <strong>Datei → Öffnen...</strong> (Strg+O).</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Vorheriges Kapitel: Übernahme aus einer anderen Mail-Tool-Instanz (ab 0.48)</a>
+<a rel="next" href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Nächstes Kapitel: Übernahme aus und nach Thunderbird</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

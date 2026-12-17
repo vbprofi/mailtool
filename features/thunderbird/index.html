@@ -60,9 +60,19 @@
 <p><strong>Datei → Nach Thunderbird exportieren</strong> schreibt Konten, Ordner, Nachrichten, Kennwörter, Schlüssel und Adressbücher in ein Thunderbird-Profil oder eine Sicherung. Sie gehen also kein Risiko ein: Ihre Daten bleiben nie in Mail-Tool gefangen. Der Export nach Thunderbird funktioniert sogar ohne Lizenz.</p>
 <h2 id="von-mail-tool-zu-mail-tool">Von Mail-Tool zu Mail-Tool</h2>
 <p>Neuer PC, zweiter USB-Stick oder eine weitere Installation? <strong>Datei → Von Mail-Tool importieren…</strong> übernimmt aus einer anderen Mail-Tool-Installation genau das, was Sie in einer Liste mit Kästchen auswählen: Konten mit allen Einstellungen, Ordner mit Nachrichten (samt gelesen, Stern und Schlagwörtern), Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender, Wiedervorlagen, Ansage-Einstellungen und den Lernstand des Junk-Filters. Vorher prüft Mail-Tool die Daten und sagt, was es gefunden hat – auch bei älteren Versionen. Die andere Installation bleibt unverändert, und der nächste Abruf lädt nichts doppelt.</p>
+<p>Seit Version 0.65 zeigt „Von Mail-Tool importieren“ alles als <strong>Baum mit Kästchen</strong>: Jedes Konto mit seinen Ordnern und Unterordnern, darunter „Lokale Ordner“ und „Weitere Daten“. Die Leertaste wählt aus oder ab, der Screenreader sagt „aktiviert“ bzw. „nicht aktiviert“; ein Konto schaltet seine Ordner mit.</p>
+<h2 id="mails-aus-dateien-ubernehmen">Mails aus Dateien übernehmen</h2>
+<p>Liegen Ihre Nachrichten als <strong>.eml-Dateien</strong> in einem Ordner – aus einem anderen Programm gespeichert, aus Thunderbird exportiert oder aus einer Sicherung –, hilft ab Version 0.65 <strong>Datei → Mails aus Dateisystem importieren…</strong>:</p>
+<ol>
+<li>Ordner wählen und <strong>Einlesen</strong> (<kbd>Alt</kbd>+<kbd>E</kbd>): Mail-Tool durchsucht ihn samt Unterordnern und nennt, wie viele Dateien in wie vielen Ordnern liegen.</li>
+<li>Im Baum die Ordner ankreuzen, die mitkommen sollen – jeweils mit der Zahl der Nachrichten. Ein Ordner nimmt seine Unterordner mit; einzelne lassen sich wieder abwählen.</li>
+<li>Ziel wählen: „Lokale Ordner“ oder ein Ordner eines Kontos. Bei IMAP-Konten legt Mail-Tool die Ordner beim nächsten Abgleich auf dem Server an und lädt die Nachrichten hoch.</li>
+<li><strong>Importieren</strong> (<kbd>Alt</kbd>+<kbd>I</kbd>): mit Fortschritt und abbrechbar. Thunderbird-Dateien behalten ihren Status „gelesen“ bzw. „beantwortet“.</li>
+</ol>
+<p>Der Ordneraufbau bleibt erhalten. Nachrichten, die es im Zielordner schon gibt (gleiche Message-ID), überspringt Mail-Tool – derselbe Ordner lässt sich also nach einem Abbruch gefahrlos noch einmal importieren.</p>
 <h2 id="doppelt-nicht-mit-mail-tool">Doppelt? Nicht mit Mail-Tool</h2>
 <p>Konten mit gleichem Server und Benutzer, Nachrichten mit gleicher Message-ID und Kontakte mit gleicher Adresse werden nicht doppelt angelegt. Beim Export sichert Mail-Tool die bisherigen Thunderbird-Einstellungen vorher.</p>
-<p>Mehr dazu: <a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a> · <a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Übernahme aus einer anderen Mail-Tool-Instanz</a></p>
+<p>Mehr dazu: <a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a> · <a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Übernahme aus einer anderen Mail-Tool-Instanz</a> · <a href="/handbuch/mails-aus-dem-dateisystem-importieren/">Mails aus dem Dateisystem importieren</a></p>
 
 <nav class="pager" aria-label="Weitere Einträge">
 <a rel="prev" href="/features/einrichtung/">Vorherige Funktion: Konto einrichten ohne Rätselraten</a>
@@ -88,7 +98,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

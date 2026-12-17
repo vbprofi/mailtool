@@ -62,10 +62,19 @@ README.md                     diese Beschreibung
 mailtool.ini                  Einstellungen der Anwendung, ab 0.25 auch die eigene
                               Tastenbelegung ([Tastatur]) und die Spalten der Liste
 LICENSE.txt, LICENSE_en.txt   Nutzungsbedingungen, Lizenz- und Haftungshinweise
-LICENSE-7zip.txt,             Lizenzen der Bestandteile Dritter
-LICENSE-hunspell.txt,
-LICENSE-nvda.txt
-nvda\x64\, x86\, arm64\        NVDA Controller Client (nvdaControllerClient.dll)
+                              (ab 0.65 die einzigen Lizenztexte im Hauptordner)
+sqlite\&lt;arch&gt;\sqlite3.dll      ab 0.65: Datenbank SQLite; Lizenzhinweis in
+                              sqlite\LICENSE.txt
+hunspell\&lt;arch&gt;\hunspell.dll   ab 0.65: Rechtschreibprüfung; Lizenztexte in
+                              hunspell\ (COPYING.MPL, COPYING.LESSER,
+                              license.hunspell, license.myspell)
+7zip\&lt;arch&gt;\7zip.dll           ab 0.65: Entpacken (Wörterbücher, Updates,
+                              GnuPG-Installer); Lizenztexte in 7zip\
+                              (License.txt, copying.txt)
+nvda\&lt;arch&gt;\                   NVDA Controller Client (nvdaControllerClient.dll);
+                              Lizenztext in nvda\license.txt
+                              (&lt;arch&gt; = x64, x86, arm64: je Programm der
+                              passende Ordner; alle gehören zum Programm)
 pgp\                          GnuPG für Windows (bin\gpg.exe ...), vom Programm
                               eingerichtet bzw. aktualisiert
 temp\                         zuletzt geladener GnuPG-Installer; update\ (Programm-
@@ -330,7 +339,7 @@ für Mailboxen ab dem nächsten Öffnen.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

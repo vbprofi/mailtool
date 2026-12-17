@@ -46,10 +46,10 @@
 <h1>Mail-Tool herunterladen</h1>
 
 <section class="download-box" aria-labelledby="dl-title">
-<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.64.1</h2>
+<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.65</h2>
 <p>Ein ZIP-Paket für alle Windows-Rechner – darin die Programme für 64-Bit-, 32-Bit- und ARM-Windows, die Anleitung und die Nutzungsbedingungen.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.64.1)</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.65)</a>
 </div>
 <p class="small">Der Link führt immer zur neuesten Version auf GitHub. Ältere Versionen und die SHA-256-Prüfsummen finden Sie auf der <a href="https://github.com/vbprofi/mailtool/releases">Release-Seite bei GitHub</a>.</p>
 </section>
@@ -71,14 +71,15 @@
 <li><code>mailtool.exe</code>, <code>mailtool_x86.exe</code>, <code>mailtool_arm64.exe</code> – das Programm für die jeweilige Windows-Art; alle drei nutzen dieselben Daten</li>
 <li><code>updater.exe</code> – installiert spätere Updates</li>
 <li>Ordner <code>nvda</code> – der NVDA Controller Client, damit NVDA die Ansagen von Mail-Tool direkt spricht (auch auf der Braillezeile)</li>
+<li>Ordner <code>sqlite</code>, <code>hunspell</code> und <code>7zip</code> – die Bibliotheken für Datenbank, Rechtschreibprüfung und Entpacken, je mit Unterordnern für 64-Bit, 32-Bit und ARM (ab 0.65)</li>
 <li><code>version.txt</code> – die Versionsnummer des Pakets</li>
 <li><code>README.md</code> – die vollständige Anleitung (auch hier als <a href="/handbuch/">Handbuch</a>)</li>
 <li><code>LICENSE.txt</code> und <code>LICENSE_en.txt</code> – die <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a> auf Deutsch und Englisch</li>
-<li><code>LICENSE-7zip.txt</code>, <code>LICENSE-hunspell.txt</code>, <code>LICENSE-nvda.txt</code> – Lizenzen der enthaltenen Fremdbestandteile</li>
+<li>Die Lizenztexte der Fremdbestandteile liegen seit 0.65 in den Ordnern der jeweiligen Bibliothek (z. B. <code>7zip</code>, <code>hunspell</code>, <code>nvda\license.txt</code>) statt im Hauptordner</li>
 </ul>
 <p>Wie es nach dem Herunterladen weitergeht, steht Schritt für Schritt unter <a href="/installation/">Installation und erster Start</a>.</p>
 
-<h2>Alle Funktionen von Mail-Tool 0.64.1</h2>
+<h2>Alle Funktionen von Mail-Tool 0.65</h2>
 
 <h3>Bedienung und Barrierefreiheit</h3>
 <ul>
@@ -125,6 +126,7 @@
 <li>Kopfzeilen dauerhaft ein- und ausblendbar (Strg+H)</li>
 <li>Antworten, allen antworten, an Mailingliste antworten, weiterleiten mit Anhängen, Entwürfe</li>
 <li><a href="/features/kommandozeile/">Senden-Fenster über die Kommandozeile</a> oder eine <code>mailto:</code>-Adresse öffnen – mit Empfängern, Betreff, Text und Anhängen, z. B. aus Batch-Dateien oder anderen Programmen</li>
+<li>Hauptmenü im Schreibfenster (<kbd>F10</kbd>) mit allen Befehlen: Datei, Bearbeiten, Gehe zu, Empfänger, Anhänge, Sicherheit, Extras</li>
 <li>Zeilenumbruch beim Schreiben mit einstellbarer Zeilenlänge und Schreibmaschinen-Glocke am Zeilenende</li>
 <li>„Als neue Mail bearbeiten“: eine Nachricht mit Empfängern, Text und Anhängen als Vorlage für eine neue nehmen</li>
 <li>Nach dem Senden einer Antwort schließt der Viewer der beantworteten Nachricht von selbst (abschaltbar)</li>
@@ -146,7 +148,8 @@
 <li><a href="/handbuch/erinnerungen-und-wiedervorlage/">Wiedervorlage</a>: eine Nachricht zu einem Zeitpunkt wieder vorlegen lassen</li>
 <li>Nachrichtenfilter mit Bedingungen (auch beliebige Kopfzeilen, Datum, Stern; auch für neue Nachrichten in anderen Ordnern) und Aktionen (auch weiterleiten als Anlage oder im Text und automatisch antworten), lernender Junk-Filter</li>
 <li>Suche in Betreff, Absender, Empfänger und Text, mit Angaben wie <code>von:anna</code>, <code>hat:anhang</code> oder <code>ist:ungelesen</code>; läuft im Hintergrund, mit Suchindex für den Nachrichtentext; alle Treffer ohne Höchstzahl; gespeicherte Suchen stehen als Ordner im Baum und lassen sich umbenennen</li>
-<li>„Alle Konten“ zeigt alle Nachrichten aller Konten, „Lokale Ordner“ alle Nachrichten seiner Unterordner</li>
+<li>Suchfenster mit „Suche zusammenstellen“: Suchangaben über Felder wählen, statt sie von Hand zu tippen</li>
+<li>„Alle Konten“ zeigt alle Nachrichten aller Konten (ohne Papierkörbe und Junk-Ordner), „Lokale Ordner“ alle Nachrichten seiner Unterordner</li>
 <li><a href="/handbuch/adressbuch/">Adressbuch</a> mit mehreren Adressbüchern, Verteilerlisten, Import und Export (vCard, CSV)</li>
 </ul>
 
@@ -169,14 +172,18 @@
 <li><a href="/handbuch/instanzpruefung-und-mehrere-mail-tools/">Instanzprüfung</a>: zwei Mail-Tools mit demselben Datenordner sind ausgeschlossen; auf Wunsch laufen mehrere Mail-Tools aus verschiedenen Ordnern parallel</li>
 <li>drei Arten der Ablage: Einzeldateien, SQLite oder mbox wie Thunderbird – jederzeit umstellbar, auch für die lokalen Ordner</li>
 <li>„Datenbanken bereinigen“: prüft und verdichtet alle Datenbanken und mbox-Dateien und zeigt, wie viel Platz frei wurde</li>
-<li><a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Von Mail-Tool importieren</a>: Konten, Nachrichten, Zugangsdaten, Adressbücher, Schlüssel, Filter, Kalender und mehr aus einer anderen Mail-Tool-Installation übernehmen, z. B. vom USB-Stick oder alten PC</li>
+<li><a href="/handbuch/mails-aus-dem-dateisystem-importieren/">Mails aus dem Dateisystem importieren</a>: Ordner mit .eml-Dateien samt Unterordnern als Baum mit Kästchen wählen und in lokalen Ordnern oder einem Konto nachbauen</li>
+<li><a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Von Mail-Tool importieren</a> (als Baum mit Kästchen): Konten, Nachrichten, Zugangsdaten, Adressbücher, Schlüssel, Filter, Kalender und mehr aus einer anderen Mail-Tool-Installation übernehmen, z. B. vom USB-Stick oder alten PC</li>
 <li><a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a>: Konten, Ordner, Nachrichten, Kennwörter, OpenPGP-Schlüssel und Adressbücher</li>
 <li>automatische <a href="/handbuch/programm-updates/">Programm-Updates</a> mit Prüfsumme und Sicherung der alten Version</li>
 </ul>
 
-<h2>Neu in Version 0.64.1</h2>
+<h2>Neu in Version 0.65</h2>
 <ul>
-<li><strong>Neu:</strong> Menü ? → Mailingliste…: Dialog zur Mailingliste von Mail-Tool (Google-Gruppe <code>mailtool@googlegroups.com</code>). „Beitreten“ und „Abmelden“ senden nach einer Rückfrage vom gewählten Konto eine Mail an <code>mailtool+subscribe@googlegroups.com</code> bzw. <code>mailtool+unsubscribe@googlegroups.com</code>; die Bestätigungsmail von Google muss beantwortet werden. Außerdem: Beitrag an die Liste schreiben und die Gruppenseite (https://groups.google.com/d/forum/mailtool) im Browser öffnen. Im Tastatur-Manager lässt sich dem Befehl ein Tastenkürzel geben.</li>
+<li>Neu: Mails aus dem Dateisystem importieren – Ordner mit .eml-Dateien samt Unterordnern als Baum mit Kästchen wählen und im Mail-Tool nachbauen</li>
+<li>Neu: Schreibfenster mit Hauptmenü (F10), Suchfenster mit „Suche zusammenstellen“ (Alt+Z), „Von Mail-Tool importieren“ als Baum mit Kästchen</li>
+<li>Behoben: „Alle Konten“ zählt keine Papierkörbe und Junk-Ordner mehr; gespeicherte Suchen folgen der gewählten Sortierung; Statistik mit verständlichen Namen</li>
+<li>SQLite, Hunspell und 7-Zip als eigene Bibliotheken in eigenen Ordnern, Lizenztexte dort statt im Hauptordner</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Versionen im Changelog</a></p>
@@ -199,7 +206,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.64.1 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
