@@ -6,6 +6,17 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.64.1: Mailingliste (? > Mailingliste)</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-64-1/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-64-1/</guid>
+<description><![CDATA[<p>Mail-Tool 0.64.1 ist da. Diese Version hat einen neuen Menüpunkt erhalten.</p>
+<ul>
+<li>Neu: Menü ? → Mailingliste… Per Mail beitreten oder austreten (Mail-Tool versendet nach einer Rückfrage an mailtool+subscribe@googlegroups.com bzw. mailtool+unsubscribe@googlegroups.com eine E-Mail). Aber auch an die Liste schreiben oder die Gruppenseite im Browser öffnen ist über diesen neuen Menüeintrag möglich. Auch über den Tastatur-Manager ist es möglich diesem neuen Menüpunkt eine Tastenkombination zuzuweisen.</li>
+</ul>
+]]></description>
+<pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.64: Outlook.com startet ohne Fehlermeldung</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-64/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-64/</guid>
