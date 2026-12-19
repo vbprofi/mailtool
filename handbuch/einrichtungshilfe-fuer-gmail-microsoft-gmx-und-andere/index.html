@@ -208,6 +208,33 @@ Abtippen ab.</p>
     angebunden (etwa n Sekunden)“.</li>
 </ul>
 </li>
+<li><strong>Push-Sitzung vor Ablauf des Zugriffs-Tokens erneuern (ab 0.66):</strong>
+    Microsoft beendet eine Sitzung, sobald das Zugriffs-Token abläuft, mit
+    dem sie angemeldet wurde (etwa stündlich, „BYE Session invalidated -
+    AccessTokenExpired“). Danach scheitern neue Anmeldungen oft minutenlang
+    mit „not connected“. Mail-Tool<ul>
+<li>holt etwa 15 Minuten vor Ablauf ein neues Zugriffs-Token,</li>
+<li>meldet ab etwa 10 Minuten vor Ablauf mit dem neuen Token eine zweite
+    Push-Sitzung an, <strong>während die bisherige noch läuft</strong>, und meldet die
+    bisherige erst ab, wenn die neue steht. Lehnt Microsoft die neue
+    Sitzung ab („not connected“), läuft die bisherige einfach weiter, und
+    Push versucht es jede Minute erneut, bis 30 Sekunden vor Ablauf. So
+    gibt es beim Wechsel keine Lücke, keine Warnung und keine Pause,</li>
+<li>wartet, falls Microsoft die Sitzung doch beendet (kein Versuch hat
+    geklappt, oder nach dem Ruhezustand), 90 Sekunden und meldet sich dann
+    neu an; scheitert das
+    mit „not connected“, versucht es Push alle 30 Sekunden still erneut
+    (höchstens 8 Minuten),</li>
+<li>lässt Abrufe im Hintergrund in dieser Zeit still warten (keine
+    Fehlermeldung, keine Ansage „Abruf fehlgeschlagen“, keine längere
+    Pause); F5 versucht es trotzdem,</li>
+<li>holt nach dem Wiederanmelden Nachrichten nach, die in der Zwischenzeit
+    eingegangen sind.
+Im Protokoll des Kontos steht dazu „Zugriffs-Token der Sitzung gilt bis
+…“, „neue Sitzung wird angemeldet, die bisherige läuft weiter“ und „neue
+Sitzung übernommen, die bisherige ist abgemeldet“.</li>
+</ul>
+</li>
 <li>Fällt ein automatischer Abruf in eine Pause, steht das als Hinweis in
     der Statuszeile („pausiert – Abruf um … erneut“), nicht als Fehler, und
     der Abruf folgt nach der Pause von selbst.</li>
@@ -296,7 +323,7 @@ Abtippen ab.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.65 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.66 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

@@ -6,6 +6,20 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.66</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-66/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-66/</guid>
+<description><![CDATA[<ul>
+<li><strong>Fehler:</strong> Microsoft (Outlook.com) hatte die Push-Sitzung etwa stündlich beendet, weil das Zugriffs-Token abgelaufen war, mit dem sie angemeldet wurde („AccessTokenExpired“); danach waren neue Anmeldungen minutenlang mit „not connected“ gescheitert, was „Abruf fehlgeschlagen“, Fehler im Protokoll und lange Pausen verursacht hat. Das Erneuern vor Ablauf aus 0.64 hatte nicht gegriffen, weil Abrufe die angemeldete Push-Verbindung mitbenutzen und so nie ein neues Token anfordern. <strong>Behoben:</strong> holt vor Ablauf ein neues Token und meldet damit eine neue Sitzung an, während die bisherige noch läuft; erst wenn die neue steht, wird die bisherige abgemeldet (ein Abmelden mit sofortiger Neuanmeldung hatte im Test oft minutenlang „not connected“ verursacht). Lehnt Microsoft die neue Sitzung ab, läuft die bisherige weiter und Push versucht es jede Minute erneut; endet sie trotzdem, meldet sich Push nach 90 Sekunden still neu an, Abrufe im Hintergrund warten so lange ohne Fehlermeldung, und danach werden inzwischen eingegangene Nachrichten nachgeholt.</li>
+<li><strong>Neu:</strong> Viewer: Die Anhänge stehen in den Kopfdaten untereinander, je mit Dateigröße („Anhänge: 3“, darunter „Rechnung.pdf (117,2 KB)“ …).</li>
+<li><strong>Neu:</strong> Viewer: Text aufbereiten (Extras → Einstellungen → Lesen, Vorgabe an) – in der Text-Ansicht werden hart umbrochene, zerteilte Links wieder zu einem anklickbaren Link zusammengefügt, Outlooks doppelte Links („Adresse <Adresse>“) auf einen gekürzt und mehrere Leerzeilen zu einer zusammengefasst. Die Umbruchbreite erkennt Mail-Tool je Nachricht selbst; normaler Text, Zitate und Schlüsselblöcke bleiben unverändert.</li>
+<li><strong>Neu:</strong> Viewer: Beim Öffnen einer Nachricht wird der Absenderstatus angesagt („Absender: vom Anbieter bestätigt (DMARC)“); neue Ansage „Absenderstatus beim Öffnen“, im Dialog „Ansagen“ einstellbar.</li>
+<li><strong>Neu:</strong> Viewer: In der Anhangsliste lassen sich mehrere Anhänge wählen (Umschalt+Pfeiltasten, Strg+Leertaste); Strg+C kopiert sie als Dateien, die sich im Explorer, auf dem Desktop oder in einem anderen Programm mit Strg+V einfügen lassen. Auch im Menü Anhänge und im Kontextmenü als „Kopieren“; Ansage-Ereignis „Anhänge kopiert“.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.65</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-65/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-65/</guid>

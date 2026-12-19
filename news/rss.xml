@@ -6,6 +6,21 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.66: Mail-Tool 0.66.0: Microsoft-Sitzung vor Token-Ablauf erneuern, Viewer: Anhaenge, Text aufbereiten, Absenderstatus</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-66/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-66/</guid>
+<description><![CDATA[<p>Version 0.66 ist mit diesen Änderungen erschienen:</p>
+<ul>
+<li>Bug: Microsoft (Outlook.com) hatte die Push-Sitzung etwa stündlich beendet, weil das Zugriffs-Token abgelaufen war („AccessTokenExpired“); danach scheiterten neue Anmeldungen minutenlang mit „not connected“ – mit „Abruf fehlgeschlagen“, Fehlern im Protokoll und langen Pausen. Fix: Push holt jetzt vor Ablauf ein neues Token und meldet damit eine neue Sitzung an, während die bisherige noch läuft; erst wenn die neue steht, wird die bisherige abgemeldet. Lehnt Microsoft die neue Sitzung ab, läuft die bisherige weiter und Push versucht es jede Minute erneut. So gibt es beim Wechsel keine Lücke, keine Warnung und keine Pause. Endet die Sitzung trotzdem, meldet sich Push nach 90 Sekunden still neu an, Abrufe im Hintergrund warten so lange ohne Fehlermeldung, und inzwischen eingegangene Nachrichten werden nachgeholt.</li>
+<li>Neu: Im Viewer stehen die Anhänge in den Kopfdaten untereinander, je mit Dateigröße.</li>
+<li>Neu: Text aufbereiten im Viewer (Einstellungen → Lesen, Vorgabe an): In der Text-Ansicht werden hart umbrochene, zerteilte Links wieder zu einem anklickbaren Link zusammengefügt, Outlooks doppelte Links („Adresse <Adresse>“) auf einen gekürzt und mehrere Leerzeilen zu einer zusammengefasst. Die Umbruchbreite erkennt Mail-Tool je Nachricht selbst.</li>
+<li>Neu: Beim Öffnen einer Nachricht im Viewer wird der Absenderstatus angesagt (z. B. „Absender: vom Anbieter bestätigt (DMARC)“), einstellbar im Dialog „Ansagen“ („Absenderstatus beim Öffnen“).</li>
+<li>Neu: In der Anhangsliste des Viewers lassen sich mehrere Anhänge wählen (Umschalt+Pfeiltasten, Strg+Leertaste); Strg+C kopiert sie als Dateien, die sich im Explorer, auf dem Desktop oder in einem anderen Programm mit Strg+V einfügen lassen (auch im Menü Anhänge und im Kontextmenü).</li>
+</ul>
+]]></description>
+<pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.65: Mails aus Dateien importieren, Menü im Schreibfenster, Suche zusammenstellen</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-65/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-65/</guid>
