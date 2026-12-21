@@ -198,7 +198,8 @@ Abtippen ab.</p>
 <li>holt kurz vor Ablauf ein neues im Hintergrund und benutzt das alte,
     bis das neue so weit ist,</li>
 <li>wartet bei „not connected“ kurz nach dem Start bzw. mit frischem
-    Token einmal 20 Sekunden und versucht es neu – ohne Fehlermeldung,
+    Token 20 Sekunden (ab 0.67 in Stufen bis zu 6 Minuten, siehe unten)
+    und versucht es neu – ohne Fehlermeldung,
     ohne Ansage „Abruf fehlgeschlagen“ und ohne längere Pause; F5 wartet
     in dieser Zeit mit, statt zu scheitern,</li>
 <li>weckt ein Postfach, das länger als 5 Minuten ohne Sitzung war, gleich
@@ -233,6 +234,41 @@ Abtippen ab.</p>
 Im Protokoll des Kontos steht dazu „Zugriffs-Token der Sitzung gilt bis
 …“, „neue Sitzung wird angemeldet, die bisherige läuft weiter“ und „neue
 Sitzung übernommen, die bisherige ist abgemeldet“.</li>
+</ul>
+</li>
+<li><strong>Wie Microsoft sich verhält und wie Mail-Tool darauf reagiert (ab
+    0.67):</strong> Die Antwort „User is authenticated but not connected“ heißt:
+    Die Anmeldung selbst ist in Ordnung, aber Microsoft hat das Postfach
+    für diese Anmeldung noch nicht angebunden. Die Protokolle zeigen drei
+    Lagen, in denen das regelmäßig passiert, und Mail-Tool richtet sich
+    danach:<ul>
+<li><strong>Neues Zugriffs-Token:</strong> Für eine neue Sitzung nimmt Microsoft ein
+    neues Token erst nach einer Weile an (mit 30 Sekunden alten Tokens
+    scheiterte jede neue Sitzung, mit 90 Sekunden meist nicht). Mail-Tool
+    holt das Token für die nächste Push-Sitzung deshalb wirklich etwa
+    15 Minuten vorher (bis 0.66 kam es erst 10 Minuten vorher) und
+    versucht die neue Sitzung erst, wenn es alt genug ist. Wie alt es
+    sein muss, lernt Mail-Tool je Postfach: Vorgabe 5 Minuten; lehnt
+    Microsoft ab, beim nächsten Mal länger (bis 15 Minuten), klappt der
+    erste Versuch, beim nächsten Mal etwas kürzer (nicht unter
+    2 Minuten).</li>
+<li><strong>Ende der letzten Sitzung:</strong> Direkt nach dem Abmelden bzw. nach dem
+    Sitzungsende durch Microsoft scheitern neue Anmeldungen oft minutenlang.
+    Mail-Tool meldet die neue Push-Sitzung deshalb immer an, bevor es die
+    alte abmeldet (seit 0.66).</li>
+<li><strong>Start nach langer Pause:</strong> Ein „kaltes“ Postfach braucht nach dem
+    ersten Kontakt 20 Sekunden bis einige Minuten. Mail-Tool wartet in
+    Stufen (20, 30, 45, 60, 90, 120 Sekunden, bis zu 6 Minuten) und
+    versucht es dann neu, ohne Warnung und ohne Pause für alle
+    Verbindungen. Nur die Push-Verbindung versucht es; der gleichzeitige
+    Abruf wartet still („Outlook-Postfach wird angebunden – Abruf um …“)
+    und benutzt danach die Push-Verbindung mit. Bis 0.66 meldete sich der
+    Abruf gleich hinterher an – das führte zu Warnung, Pause und
+    „Abruf fehlgeschlagen“.
+Erst wenn „not connected“ außerhalb dieser Lagen kommt oder länger als
+6 Minuten dauert, gilt es als Störung (Warnung im Protokoll, Pause für
+alle Verbindungen wie bisher). Eingeplante Ablehnungen stehen im
+Protokoll als „eingeplante Ablehnung“ statt „Fehler“.</li>
 </ul>
 </li>
 <li>Fällt ein automatischer Abruf in eine Pause, steht das als Hinweis in
@@ -323,7 +359,7 @@ Sitzung übernommen, die bisherige ist abgemeldet“.</li>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.66 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.67 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

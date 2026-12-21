@@ -46,10 +46,10 @@
 <h1>Mail-Tool herunterladen</h1>
 
 <section class="download-box" aria-labelledby="dl-title">
-<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.66</h2>
+<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.67</h2>
 <p>Ein ZIP-Paket für alle Windows-Rechner – darin die Programme für 64-Bit-, 32-Bit- und ARM-Windows, die Anleitung und die Nutzungsbedingungen.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.66)</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.67)</a>
 </div>
 <p class="small">Der Link führt immer zur neuesten Version auf GitHub. Ältere Versionen und die SHA-256-Prüfsummen finden Sie auf der <a href="https://github.com/vbprofi/mailtool/releases">Release-Seite bei GitHub</a>.</p>
 </section>
@@ -79,7 +79,7 @@
 </ul>
 <p>Wie es nach dem Herunterladen weitergeht, steht Schritt für Schritt unter <a href="/installation/">Installation und erster Start</a>.</p>
 
-<h2>Alle Funktionen von Mail-Tool 0.66</h2>
+<h2>Alle Funktionen von Mail-Tool 0.67</h2>
 
 <h3>Bedienung und Barrierefreiheit</h3>
 <ul>
@@ -178,13 +178,13 @@
 <li>automatische <a href="/handbuch/programm-updates/">Programm-Updates</a> mit Prüfsumme und Sicherung der alten Version</li>
 </ul>
 
-<h2>Neu in Version 0.66</h2>
+<h2>Neu in Version 0.67</h2>
 <ul>
-<li><strong>Fehler:</strong> Microsoft (Outlook.com) hatte die Push-Sitzung etwa stündlich beendet, weil das Zugriffs-Token abgelaufen war, mit dem sie angemeldet wurde („AccessTokenExpired“); danach waren neue Anmeldungen minutenlang mit „not connected“ gescheitert, was „Abruf fehlgeschlagen“, Fehler im Protokoll und lange Pausen verursacht hat. Das Erneuern vor Ablauf aus 0.64 hatte nicht gegriffen, weil Abrufe die angemeldete Push-Verbindung mitbenutzen und so nie ein neues Token anfordern. <strong>Behoben:</strong> holt vor Ablauf ein neues Token und meldet damit eine neue Sitzung an, während die bisherige noch läuft; erst wenn die neue steht, wird die bisherige abgemeldet (ein Abmelden mit sofortiger Neuanmeldung hatte im Test oft minutenlang „not connected“ verursacht). Lehnt Microsoft die neue Sitzung ab, läuft die bisherige weiter und Push versucht es jede Minute erneut; endet sie trotzdem, meldet sich Push nach 90 Sekunden still neu an, Abrufe im Hintergrund warten so lange ohne Fehlermeldung, und danach werden inzwischen eingegangene Nachrichten nachgeholt.</li>
-<li><strong>Neu:</strong> Viewer: Die Anhänge stehen in den Kopfdaten untereinander, je mit Dateigröße („Anhänge: 3“, darunter „Rechnung.pdf (117,2 KB)“ …).</li>
-<li><strong>Neu:</strong> Viewer: Text aufbereiten (Extras → Einstellungen → Lesen, Vorgabe an) – in der Text-Ansicht werden hart umbrochene, zerteilte Links wieder zu einem anklickbaren Link zusammengefügt, Outlooks doppelte Links („Adresse <Adresse>“) auf einen gekürzt und mehrere Leerzeilen zu einer zusammengefasst. Die Umbruchbreite erkennt Mail-Tool je Nachricht selbst; normaler Text, Zitate und Schlüsselblöcke bleiben unverändert.</li>
-<li><strong>Neu:</strong> Viewer: Beim Öffnen einer Nachricht wird der Absenderstatus angesagt („Absender: vom Anbieter bestätigt (DMARC)“); neue Ansage „Absenderstatus beim Öffnen“, im Dialog „Ansagen“ einstellbar.</li>
-<li><strong>Neu:</strong> Viewer: In der Anhangsliste lassen sich mehrere Anhänge wählen (Umschalt+Pfeiltasten, Strg+Leertaste); Strg+C kopiert sie als Dateien, die sich im Explorer, auf dem Desktop oder in einem anderen Programm mit Strg+V einfügen lassen. Auch im Menü Anhänge und im Kontextmenü als „Kopieren“; Ansage-Ereignis „Anhänge kopiert“.</li>
+<li><strong>Neu:</strong> Konten: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen – Rechtsklick auf das Konto im Baum bzw. Menü Konten → „Automatisches Abrufen pausieren“ (Haken = pausiert, im Baum „(Abruf pausiert)“). Es ist derselbe Schalter wie „Dieses Konto automatisch abrufen“ in den Konto-Einstellungen; neue Ansagen „Abrufen pausiert“ und „Abrufen fortgesetzt“.</li>
+<li><strong>Fehler:</strong> Microsoft: Das Token für die nächste Push-Sitzung wurde erst 10 Minuten vor Ablauf geholt und war beim ersten Versuch nur 30 Sekunden alt, was regelmäßig „not connected“ beim Sitzungswechsel verursacht hat. <strong>Behoben:</strong> holt das Token wirklich vorher, versucht die neue Sitzung erst, wenn das Token alt genug ist, und lernt je Postfach, wie alt es sein muss.</li>
+<li><strong>Fehler:</strong> Microsoft: Beim Start nach langer Pause hatte sich der Abruf wenige Sekunden nach dem ersten „not connected“ der Push-Verbindung selbst angemeldet, was Warnung, eine Pause für alle Verbindungen und „Abruf fehlgeschlagen“ verursacht hat; außerdem gab es nur einen Aufwärmversuch nach 20 Sekunden. <strong>Behoben:</strong> Nur die Push-Verbindung bindet das Postfach an, in Stufen bis zu 6 Minuten und ohne Warnung; der Abruf wartet still und nutzt danach die Push-Verbindung mit.</li>
+<li><strong>Neu:</strong> Protokoll: Eingeplante Ablehnungen von Microsoft stehen als „eingeplante Ablehnung“ statt „Fehler“ im Protokoll des Kontos.</li>
+<li>Bibliotheken aktualisiert: NVDA Controller Client 2026.3.2 → 2026.3.3.</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Versionen im Changelog</a></p>
@@ -207,7 +207,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.66 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.67 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

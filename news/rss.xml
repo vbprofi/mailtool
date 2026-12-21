@@ -6,6 +6,21 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.67: Bug fixes</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-67/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-67/</guid>
+<description><![CDATA[<p>Version 0.67 ist mit diesen Änderungen erschienen:</p>
+<ul>
+<li>Neu: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen – Rechtsklick auf das Konto im Baum bzw. Menü Konten → „Automatisches Abrufen pausieren“ (Haken = pausiert, im Baum „(Abruf pausiert)“); F5 ruft weiter ab.</li>
+<li>Bug: Microsoft (Outlook.com) – das Token für die nächste Push-Sitzung war beim ersten Versuch nur 30 Sekunden alt, Microsoft lehnte die neue Sitzung deshalb regelmäßig ab. Fix: Das Token wird wirklich vorher geholt, die neue Sitzung erst mit einem ausreichend alten Token versucht; wie alt es sein muss, lernt Mail-Tool je Postfach.</li>
+<li>Bug: Microsoft – beim Start nach langer Pause meldete sich der Abruf gleich nach dem ersten „not connected“ selbst an (Warnung, Pause, „Abruf fehlgeschlagen“). Fix: Nur die Push-Verbindung bindet das Postfach an, in Stufen bis zu 6 Minuten und ohne Warnung; der Abruf wartet still.</li>
+<li>Neu: Eingeplante Ablehnungen von Microsoft stehen als „eingeplante Ablehnung“ statt „Fehler“ im Protokoll.</li>
+<li>Bibliotheken aktualisiert: NVDA Controller Client 2026.3.2 → 2026.3.3.</li>
+</ul>
+]]></description>
+<pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.66: Microsoft-Sitzung vor Token-Ablauf erneuern, Viewer: Anhaenge, Text aufbereiten, Absenderstatus</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-66/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-66/</guid>

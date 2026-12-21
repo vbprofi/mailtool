@@ -6,6 +6,20 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.67</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-67/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-67/</guid>
+<description><![CDATA[<ul>
+<li><strong>Neu:</strong> Konten: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen – Rechtsklick auf das Konto im Baum bzw. Menü Konten → „Automatisches Abrufen pausieren“ (Haken = pausiert, im Baum „(Abruf pausiert)“). Es ist derselbe Schalter wie „Dieses Konto automatisch abrufen“ in den Konto-Einstellungen; neue Ansagen „Abrufen pausiert“ und „Abrufen fortgesetzt“.</li>
+<li><strong>Fehler:</strong> Microsoft: Das Token für die nächste Push-Sitzung wurde erst 10 Minuten vor Ablauf geholt und war beim ersten Versuch nur 30 Sekunden alt, was regelmäßig „not connected“ beim Sitzungswechsel verursacht hat. <strong>Behoben:</strong> holt das Token wirklich vorher, versucht die neue Sitzung erst, wenn das Token alt genug ist, und lernt je Postfach, wie alt es sein muss.</li>
+<li><strong>Fehler:</strong> Microsoft: Beim Start nach langer Pause hatte sich der Abruf wenige Sekunden nach dem ersten „not connected“ der Push-Verbindung selbst angemeldet, was Warnung, eine Pause für alle Verbindungen und „Abruf fehlgeschlagen“ verursacht hat; außerdem gab es nur einen Aufwärmversuch nach 20 Sekunden. <strong>Behoben:</strong> Nur die Push-Verbindung bindet das Postfach an, in Stufen bis zu 6 Minuten und ohne Warnung; der Abruf wartet still und nutzt danach die Push-Verbindung mit.</li>
+<li><strong>Neu:</strong> Protokoll: Eingeplante Ablehnungen von Microsoft stehen als „eingeplante Ablehnung“ statt „Fehler“ im Protokoll des Kontos.</li>
+<li>Bibliotheken aktualisiert: NVDA Controller Client 2026.3.2 → 2026.3.3.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.66</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-66/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-66/</guid>
