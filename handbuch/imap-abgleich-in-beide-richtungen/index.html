@@ -66,6 +66,14 @@
     des Servers mit Kontrollkästchen; Standardordner sind immer abonniert.</li>
 <li>IMAP4rev1 und IMAP4rev2 werden automatisch gewählt; die Konto-Eigenschaften
     (Alt+Eingabe) zeigen die gewählte Version.</li>
+<li><strong>Speicher in den Konto-Eigenschaften (ab 0.68):</strong> „Belegter Speicher
+    (Nachrichten)“ – Summe der Nachrichtengrößen mit Anzahl und Ordnern –,
+    „Ablage auf dem Datenträger“ (Größe des Kontoordners) und „Speicherplatz
+    auf dem Server“, z. B. „2,3 GB von 15 GB belegt (15 %), 12,7 GB frei –
+    Stand …“. Den Speicherplatz meldet der Server über die IMAP-Erweiterung
+    QUOTA; Mail-Tool fragt ihn beim Abruf ab (höchstens alle 30 Minuten). Ohne
+    diese Erweiterung steht „vom Server nicht gemeldet“, vor dem ersten Abruf
+    „noch nicht ermittelt“, bei POP3 „nicht verfügbar“.</li>
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
@@ -92,7 +100,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.67 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

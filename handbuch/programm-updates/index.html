@@ -81,6 +81,16 @@
     nach OK bekommt das Fenster von Mail-Tool den Fokus.</li>
 <li><strong>Sicherheit:</strong> nur verschlüsselte Verbindungen; ohne passende Prüfsumme
     wird nichts installiert („Integritätsprüfung fehlgeschlagen“).</li>
+<li><strong>Signatur (ab 0.68):</strong> Ist die installierte Version digital signiert
+    (<code>sign.cmd</code>, auch mit dem eigenen Testzertifikat aus <code>create_cert.cmd</code>),
+    müssen alle Programme im Update mit <strong>demselben Zertifikat</strong> signiert sein;
+    mitgelieferte Bibliotheken ebenso, sofern die installierten signiert sind.
+    Ist eine Datei nicht, anders oder ungültig signiert, wird das Update nicht
+    eingespielt, und die Meldung nennt Datei und Zertifikat. Wer das
+    Zertifikat bewusst wechselt, spielt diese eine Version von Hand ein oder
+    setzt <code>UpdateSameSigner=0</code> im Abschnitt <code>[Mail-Tool]</code> der <code>mailtool.ini</code>.
+    Eine nicht signierte Installation nimmt weiterhin jedes Update mit
+    passender Prüfsumme an.</li>
 <li><strong>Sicherung:</strong> Die bisherigen Dateien liegen in <code>temp\backup\&lt;Zeitstempel&gt;</code>
     (die zwei neuesten Sicherungen bleiben). Geht beim Ersetzen etwas schief,
     stellt der Updater die alte Version wieder her und startet sie.</li>
@@ -121,7 +131,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.67 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

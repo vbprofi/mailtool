@@ -46,6 +46,14 @@
 <article class="post">
 <p class="crumbs"><a href="/changelogs/">Changelog</a></p>
 <h1>Version 0.66</h1>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Microsoft (Outlook.com): die Push-Sitzung wird vor Ablauf des Tokens nahtlos erneuert – kein stündliches „Abruf fehlgeschlagen“ mehr</li>
+<li>Viewer: Anhänge untereinander mit Größe, mehrere Anhänge wählen und als Dateien kopieren</li>
+<li>Viewer: „Text aufbereiten“ fügt zerteilte Links wieder zusammen und räumt doppelte Links und Leerzeilen auf</li>
+<li>Beim Öffnen wird der Absenderstatus angesagt („vom Anbieter bestätigt“)</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
 <ul>
 <li><strong>Fehler:</strong> Microsoft (Outlook.com) hatte die Push-Sitzung etwa stündlich beendet, weil das Zugriffs-Token abgelaufen war, mit dem sie angemeldet wurde („AccessTokenExpired“); danach waren neue Anmeldungen minutenlang mit „not connected“ gescheitert, was „Abruf fehlgeschlagen“, Fehler im Protokoll und lange Pausen verursacht hat. Das Erneuern vor Ablauf aus 0.64 hatte nicht gegriffen, weil Abrufe die angemeldete Push-Verbindung mitbenutzen und so nie ein neues Token anfordern. <strong>Behoben:</strong> holt vor Ablauf ein neues Token und meldet damit eine neue Sitzung an, während die bisherige noch läuft; erst wenn die neue steht, wird die bisherige abgemeldet (ein Abmelden mit sofortiger Neuanmeldung hatte im Test oft minutenlang „not connected“ verursacht). Lehnt Microsoft die neue Sitzung ab, läuft die bisherige weiter und Push versucht es jede Minute erneut; endet sie trotzdem, meldet sich Push nach 90 Sekunden still neu an, Abrufe im Hintergrund warten so lange ohne Fehlermeldung, und danach werden inzwischen eingegangene Nachrichten nachgeholt.</li>
 <li><strong>Neu:</strong> Viewer: Die Anhänge stehen in den Kopfdaten untereinander, je mit Dateigröße („Anhänge: 3“, darunter „Rechnung.pdf (117,2 KB)“ …).</li>

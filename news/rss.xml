@@ -6,6 +6,34 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.68: Ansagen auf Knopfdruck, eigene Zeilenansage-Vorlage, mehr Sicherheit</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-68/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-68/</guid>
+<description><![CDATA[<p>Mail-Tool 0.68 ist da. Im Mittelpunkt stehen neue Ansagen auf Tastendruck, ein eigenes Protokoll für den Konto-Assistenten und mehrere Sicherheitsverbesserungen.</p>
+<h2 id="neu-ansagen-auf-knopfdruck">Neu: Ansagen auf Knopfdruck</h2>
+<ul>
+<li><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>U</kbd> sagt die Ungelesenen und die Zahl der Mails im gewählten Konto oder Ordner samt Unterordnern an – zum Beispiel „2 ungelesene von 5000 Mails in Posteingang“.</li>
+<li><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>P</kbd> nennt die Größe der markierten Nachricht und den belegten Speicher („20 KB Mail, 20 MB mit 412 Mails in Posteingang“). Bei einem Konto kommt der Speicherplatz auf dem Server dazu („… auf dem Server 2,3 GB von 3 GB Speicherplatz belegt“), sofern der Server ihn meldet.</li>
+<li>Beide Befehle stehen unter Extras → Ansagen und im Tastatur-Manager; den Wortlaut ändern Sie im Ansage-Dialog.</li>
+</ul>
+<p>Im Handbuch sind die Tasten jetzt in zwei Gruppen geteilt: Die Tabellen der Fenster enthalten die <strong>Befehle zum Ausführen</strong>, die <strong>Ansagen auf Knopfdruck</strong> haben eine eigene Tabelle unter <a href="/handbuch/tastaturbedienung/#ansagen-auf-knopfdruck">Tastaturbedienung</a>.</p>
+<h2 id="neu-zeilenansage-mit-eigener-vorlage">Neu: Zeilenansage mit eigener Vorlage</h2>
+<p>Bei der eigenen Zeilenansage in der Nachrichtenliste öffnet „Zeilenansage zusammenstellen…“ den Dialog „Zeilenansage“. Neben den Teilen und ihrer Reihenfolge lässt sich jetzt eine eigene Vorlage mit Platzhaltern schreiben – etwa <code>{betreff}</code>, <code>{von}</code>, <code>{datum}</code>, <code>{ungelesen}</code> oder <code>{anhangnamen}</code>. Text in eckigen Klammern erscheint nur, wenn der Wert vorhanden ist.</p>
+<h2 id="neu-speicher-in-den-konto-eigenschaften">Neu: Speicher in den Konto-Eigenschaften</h2>
+<p>Die Eigenschaften eines Kontos zeigen den belegten Speicher der Nachrichten, die Größe der Ablage auf dem Datenträger und den Speicherplatz auf dem Server. Den fragt Mail-Tool beim IMAP-Abruf ab, höchstens alle 30 Minuten.</p>
+<h2 id="neu-protokoll-des-konto-assistenten">Neu: Protokoll des Konto-Assistenten</h2>
+<p>Jede Ausführung des Assistenten schreibt ein eigenes Protokoll nach <code>data\protocols\kontoassistent_&lt;Datum&gt;_&lt;Uhrzeit&gt;.log</code> – auch ohne Debug-Protokoll. Es enthält Seiten, Schaltflächen und Eingaben, die Einrichtungshilfe, die Anmeldung im Browser und den Dialog mit den Servern bei „Zugangsdaten prüfen“. Kennwörter und Anmeldedaten bleiben verborgen. Abschaltbar mit <code>WizardLog=0</code> in der mailtool.ini.</p>
+<h2 id="sicherer">Sicherer</h2>
+<ul>
+<li>Befehle an IMAP, POP3 oder SMTP mit einem Zeilenumbruch sendet Mail-Tool nicht mehr, sondern meldet einen Protokollfehler.</li>
+<li>Der Text einer IMAP-Antwort ist auf 64 MB begrenzt; ein bösartiger Server kann den Speicher nicht mehr füllen.</li>
+<li>Ist Ihre Installation signiert, müssen alle Programme in einem Update mit demselben Zertifikat signiert sein. Sonst wird nichts eingespielt.</li>
+</ul>
+<p>Alle Einzelheiten im <a href="/changelogs/version-0-68/">Changelog zu Version 0.68</a>.</p>
+]]></description>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.67: Bug fixes</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-67/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-67/</guid>

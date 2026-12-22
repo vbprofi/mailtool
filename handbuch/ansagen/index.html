@@ -100,7 +100,11 @@ wechselt; ab 0.43 steht „Allgemein“ vorn und hat beim Öffnen den Fokus).</p
 <li><em>Eigene Zeilenansage in der Nachrichtenliste (Versuch)</em>: gibt jeder
     Listenzeile einen eigenen Namen (Status, Betreff, von, Datum, Anhang).
     Ob JAWS bzw. NVDA ihn nutzen, hängt vom Screenreader ab; zuverlässig ist
-    Strg+Umschalt+N.</li>
+    Strg+Umschalt+N. Ab 0.68 lässt sich die Ansage gleich daneben mit
+    <strong>„Zeilenansage zusammenstellen...“</strong> (Alt+I) einstellen – die
+    Schaltfläche ist nur bei eingeschaltetem Kontrollfeld bedienbar und öffnet
+    den Dialog „Zeilenansage“ (siehe unten); übernommen wird mit OK bzw.
+    „Übernehmen“ des Ansage-Dialogs.</li>
 <li><em>Namen der Bereiche ansagen</em> (ab 0.43, Standard an): Aus nimmt dem
     Ordnerbaum und der Nachrichtenliste ihre Namen („Konten und Ordner“,
     „Nachrichten, 718“). Der Screenreader sagt sie dann beim Wechsel mit
@@ -126,6 +130,27 @@ markierte Nachricht („Treffen am Montag, von Anna Muster, heute 11:20, mit
 Anhang“; „an“ nur, wenn es nicht die eigene Adresse ist, das Konto nur unter
 „Alle Konten“), Alt+1 bis Alt+5 eine Kopfzeile. Alle Tasten lassen sich im
 Tastatur-Manager ändern.</p>
+<p><strong>Anzahl und Größe auf Knopfdruck (ab 0.68).</strong> Beide Ansagen beziehen sich
+auf den im Baum gewählten Knoten – ein Ordner zählt mit allen
+Unterordnern, ein Konto mit allen Ordnern, „Alle Konten“ alle Nachrichten
+außerhalb des Papierkorbs, eine gespeicherte Suche ihre Treffer:</p>
+<ul>
+<li><strong>Strg+Umschalt+U</strong> (Extras → Ansagen → „Ungelesene und Anzahl
+    ansagen“): z. B. „2 ungelesene von 5000 Mails in Posteingang, mit
+    3 Unterordnern“.</li>
+<li><strong>Strg+Umschalt+P</strong> („Größe und Speicherplatz ansagen“): Größe der
+    markierten Nachricht und Summe der Nachrichten, z. B. „20 KB Mail, 20 MB
+    mit 412 Mails in Posteingang“. Bei einem gewählten Konto kommt der
+    Speicherplatz auf dem Server dazu: „2,2 GB mit 999 Mails in Arbeit, auf dem
+    Server 2,3 GB von 3 GB Speicherplatz belegt, 0,7 GB frei“.</li>
+</ul>
+<p>Wortlaut und Ausführlichkeit lassen sich wie bei jeder Ansage unter
+Extras → Ansagen → Einstellungen (Gruppe „Ordner“) ändern; Platzhalter
+<code>{ungelesen}</code>, <code>{anzahl}</code>, <code>{ordner}</code>, <code>{unterordner}</code> bzw. <code>{mail}</code>,
+<code>{groesse}</code>, <code>{anzahl}</code>, <code>{ordner}</code>, <code>{belegt}</code>, <code>{gesamt}</code>, <code>{frei}</code>,
+<code>{prozent}</code>. Den Speicherplatz auf dem Server fragt Mail-Tool beim Abruf ab
+(IMAP-Erweiterung QUOTA, höchstens alle 30 Minuten, z. B. Gmail); meldet der
+Server keinen, entfällt dieser Teil.</p>
 <p><strong>Zeilenansage einstellen</strong> (ab 0.41, Extras → Ansagen → Zeilenansage...):
 welche Teile Strg+Umschalt+N (und die eigene Zeilenansage) in welcher
 Reihenfolge nennt – Status, Betreff, Absender, Empfänger, Datum, Anhang,
@@ -133,6 +158,77 @@ Größe, Konto, Ordner –, auf Wunsch mit Namen („Betreff: ..., Von: ...“).
 Leertaste schaltet einen Teil ein und aus, „Nach oben“ und „Nach unten“
 ändern die Reihenfolge; darunter steht ein Beispiel mit der markierten
 Nachricht.</p>
+<p><strong>Eigene Vorlage</strong> (ab 0.68, im selben Dialog): Mit <em>Eigene Vorlage statt
+der Teile verwenden</em> (Alt+V) bestimmt ein frei geschriebener Text die
+Ansage. Platzhalter in geschweiften Klammern werden durch die Werte der
+Nachricht ersetzt; das Feld <em>Platzhalter</em> (Alt+P) mit <em>Einfügen</em> (Alt+E)
+setzt einen an der Schreibmarke ein, das Beispiel darunter zeigt sofort
+das Ergebnis.</p>
+<table>
+<thead>
+<tr>
+<th>Platzhalter</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{betreff}</code></td>
+<td>Betreff</td>
+</tr>
+<tr>
+<td><code>{von}</code>, <code>{von_adresse}</code></td>
+<td>Absender (Name bzw. Mailadresse)</td>
+</tr>
+<tr>
+<td><code>{an}</code></td>
+<td>Empfänger, nur wenn nicht an die eigene Adresse</td>
+</tr>
+<tr>
+<td><code>{an_alle}</code></td>
+<td>alle Empfänger</td>
+</tr>
+<tr>
+<td><code>{datum}</code></td>
+<td>„heute 11:20“, „gestern 18:05“ ...</td>
+</tr>
+<tr>
+<td><code>{zeit}</code></td>
+<td>Datum und Uhrzeit vollständig</td>
+</tr>
+<tr>
+<td><code>{status}</code></td>
+<td>Status wie in der Spalte</td>
+</tr>
+<tr>
+<td><code>{ungelesen}</code>, <code>{beantwortet}</code>, <code>{stern}</code>, <code>{junk}</code></td>
+<td>das Wort, wenn es zutrifft, sonst leer</td>
+</tr>
+<tr>
+<td><code>{schlagwoerter}</code>, <code>{wiedervorlage}</code></td>
+<td>Schlagwörter bzw. Wiedervorlage</td>
+</tr>
+<tr>
+<td><code>{anhaenge}</code>, <code>{anhangnamen}</code></td>
+<td>Zahl bzw. Namen der Anhänge</td>
+</tr>
+<tr>
+<td><code>{groesse}</code>, <code>{konto}</code>, <code>{ordner}</code></td>
+<td>Größe, Konto, Ordner</td>
+</tr>
+</tbody>
+</table>
+<p>Text in eckigen Klammern wird nur gesprochen, wenn jeder Platzhalter darin
+einen Wert hat: <code>[, von {von}]</code> entfällt ohne Absender.
+<code>{anhaenge|Anhang|Anhänge}</code> wählt Einzahl oder Mehrzahl. Leere Teile,
+doppelte Kommas und Leerzeichen fallen weg. Beispiel (Vorgabe beim ersten
+Einschalten):</p>
+<pre><code>[{ungelesen}, ]{betreff}[, von {von}][, an {an}][, {datum}][, {anhaenge} {anhaenge|Anhang|Anhänge}]
+</code></pre>
+<p>ergibt „ungelesen, Angebot, von Anna, heute 10:15, 2 Anhänge“. „Standard“
+setzt bei eingeschalteter Vorlage die Vorgabe-Vorlage wieder ein. Die
+Vorlage gilt für Strg+Umschalt+N, die eigene Zeilenansage und die Suche in
+der Liste.</p>
 <p><strong>NVDA direkt ansprechen:</strong> Dafür braucht Mail-Tool den „NVDA Controller
 Client“ (nvdaControllerClient.dll) im Unterordner <code>nvda\x64</code> (bzw. <code>x86</code>,
 <code>arm64</code>) des Programmordners; ab 0.44 auch direkt im Programmordner oder
@@ -164,7 +260,7 @@ Klangschema. Bei NVDA: NVDA+Strg+P (Objektdarstellung) in einem
 Konfigurationsprofil für Mail-Tool.</p>
 
 <nav class="pager" aria-label="Weitere Einträge">
-<a rel="prev" href="/handbuch/debug-protokoll/">Vorheriges Kapitel: Debug-Protokoll</a>
+<a rel="prev" href="/handbuch/protokoll-des-konto-assistenten/">Vorheriges Kapitel: Protokoll des Konto-Assistenten (ab 0.68)</a>
 <a rel="next" href="/handbuch/senden-postausgang-spaeter-senden-anlagen-erinnerung/">Nächstes Kapitel: Senden: Postausgang, später senden, Anlagen-Erinnerung (ab 0.40)</a>
 </nav>
 </article>
@@ -187,7 +283,7 @@ Konfigurationsprofil für Mail-Tool.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.67 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

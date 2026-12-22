@@ -6,10 +6,43 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.68</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-68/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-68/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Ansagen auf Knopfdruck – Strg+Umschalt+U nennt die Ungelesenen und die Zahl der Mails, Strg+Umschalt+P die Größe der Nachricht, den belegten Speicher und den Speicherplatz auf dem Server</li>
+<li>Neu: Zeilenansage mit eigener Vorlage und Platzhaltern; Konto-Eigenschaften zeigen Speicher und Serverplatz</li>
+<li>Neu: Das Konto-Assistent-Protokoll steht in einer eigenen Datei – auch ohne Debug-Protokoll</li>
+<li>Sicherer: Befehle mit Zeilenumbruch an den Server werden nicht gesendet, IMAP-Antworten sind auf 64 MB begrenzt, Updates müssen mit demselben Zertifikat signiert sein</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Konto-Assistent: Jede Ausführung schreibt ein eigenes Protokoll <code>data\protocols\kontoassistent_JJJJ-MM-TT_HH-MM-SS.log</code> – auch ohne Debug-Protokoll. Es enthält Seiten, Schaltflächen und Eingaben (Kennwortfelder nur „gesetzt“/„leer“), die Einrichtungshilfe für Gmail, Microsoft, GMX usw. mit geöffneten Seiten, Anmeldung im Browser und App-Passwort, die Überwachung der Zwischenablage (nur ob etwas erkannt wurde, nie der Inhalt), Verbindungen und den kompletten Dialog mit den Servern bei „Zugangsdaten prüfen“ (Anmeldedaten verborgen) sowie das Ergebnis. Abschaltbar mit <code>WizardLog=0</code> in der mailtool.ini.</li>
+<li><strong>Neu:</strong> Ansagen: Bei eingeschalteter „Eigener Zeilenansage in der Nachrichtenliste“ öffnet „Zeilenansage zusammenstellen...“ (Extras → Ansagen → Einstellungen) den Dialog „Zeilenansage“. Dort lässt sich neben Teilen und Reihenfolge jetzt auch eine eigene Vorlage mit Platzhaltern schreiben (<code>{betreff}</code>, <code>{von}</code>, <code>{datum}</code>, <code>{ungelesen}</code>, <code>{anhangnamen}</code> …, Text in [ ] nur bei vorhandenem Wert), mit Liste zum Einfügen und Beispiel.</li>
+<li><strong>Fehler:</strong> Sicherheit: Ein Befehl an IMAP, POP3 oder SMTP konnte einen Zeilenumbruch enthalten (z. B. ein Ordnername vom Server oder eine Adresse), was das Einschleusen weiterer Befehle und bei einem eingefügten Kennwort mit Zeilenumbruch dessen zweiten Teil unverdeckt im Protokoll verursacht hätte. <strong>Behoben:</strong> sendet solche Befehle nicht und meldet einen Protokollfehler.</li>
+<li><strong>Fehler:</strong> Sicherheit: Ein bösartiger IMAP-Server konnte eine Antwort aus sehr vielen Teilen schicken, deren Text zusammen nicht begrenzt war, was einen Speicherüberlauf (mehrere GB) verursachen konnte. <strong>Behoben:</strong> begrenzt den Text einer Antwort auf 64 MB und bricht sonst mit „zu groß“ ab.</li>
+<li><strong>Fehler:</strong> Sicherheit: Das Update hatte nur Größe und SHA-256-Prüfsumme aus der Release-Angabe geprüft; wer das Release hätte ändern können, hätte eine fremde Programmdatei unterschieben können. <strong>Behoben:</strong> Ist die installierte Version signiert, müssen alle Programme im Update mit demselben Zertifikat signiert sein (auch mit dem eigenen Testzertifikat); sonst wird nichts eingespielt (abschaltbar mit <code>UpdateSameSigner=0</code>).</li>
+<li><strong>Neu:</strong> Ansagen auf Knopfdruck: Strg+Umschalt+U sagt Ungelesene und Anzahl im gewählten Konto bzw. Ordner samt Unterordnern an („2 ungelesene von 5000 Mails in Posteingang“), Strg+Umschalt+P die Größe der markierten Nachricht und den belegten Speicher („20 KB Mail, 20 MB mit 412 Mails in Posteingang“), beim Konto auch den Speicherplatz auf dem Server („… auf dem Server 2,3 GB von 3 GB Speicherplatz belegt“). Beide in Extras → Ansagen und im Tastatur-Manager, Wortlaut im Ansage-Dialog änderbar.</li>
+<li><strong>Neu:</strong> Konto-Eigenschaften: belegter Speicher der Nachrichten, Größe der Ablage auf dem Datenträger und Speicherplatz auf dem Server (belegt, Grenze, frei, Stand). Den Speicherplatz fragt Mail-Tool beim IMAP-Abruf ab (Erweiterung QUOTA, höchstens alle 30 Minuten).</li>
+<li><strong>Neu:</strong> Anmeldung im Browser: Die Einträge des Wartens auf die Rückleitung und des Token-Tauschs stehen jetzt im Protokoll des Vorgangs (Konto bzw. Assistent) statt im allgemeinen Protokoll.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.67</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-67/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-67/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen (Rechtsklick auf das Konto)</li>
+<li>Microsoft: Token wird rechtzeitig geholt, neue Sitzungen erst mit ausreichend altem Token – weniger „not connected“</li>
+<li>Beim Start nach langer Pause bindet nur die Push-Verbindung das Postfach an, ohne Warnung und Fehlermeldung</li>
+<li>NVDA Controller Client 2026.3.3</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Neu:</strong> Konten: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen – Rechtsklick auf das Konto im Baum bzw. Menü Konten → „Automatisches Abrufen pausieren“ (Haken = pausiert, im Baum „(Abruf pausiert)“). Es ist derselbe Schalter wie „Dieses Konto automatisch abrufen“ in den Konto-Einstellungen; neue Ansagen „Abrufen pausiert“ und „Abrufen fortgesetzt“.</li>
 <li><strong>Fehler:</strong> Microsoft: Das Token für die nächste Push-Sitzung wurde erst 10 Minuten vor Ablauf geholt und war beim ersten Versuch nur 30 Sekunden alt, was regelmäßig „not connected“ beim Sitzungswechsel verursacht hat. <strong>Behoben:</strong> holt das Token wirklich vorher, versucht die neue Sitzung erst, wenn das Token alt genug ist, und lernt je Postfach, wie alt es sein muss.</li>
 <li><strong>Fehler:</strong> Microsoft: Beim Start nach langer Pause hatte sich der Abruf wenige Sekunden nach dem ersten „not connected“ der Push-Verbindung selbst angemeldet, was Warnung, eine Pause für alle Verbindungen und „Abruf fehlgeschlagen“ verursacht hat; außerdem gab es nur einen Aufwärmversuch nach 20 Sekunden. <strong>Behoben:</strong> Nur die Push-Verbindung bindet das Postfach an, in Stufen bis zu 6 Minuten und ohne Warnung; der Abruf wartet still und nutzt danach die Push-Verbindung mit.</li>
@@ -23,7 +56,15 @@
 <title>Version 0.66</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-66/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-66/</guid>
-<description><![CDATA[<ul>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Microsoft (Outlook.com): die Push-Sitzung wird vor Ablauf des Tokens nahtlos erneuert – kein stündliches „Abruf fehlgeschlagen“ mehr</li>
+<li>Viewer: Anhänge untereinander mit Größe, mehrere Anhänge wählen und als Dateien kopieren</li>
+<li>Viewer: „Text aufbereiten“ fügt zerteilte Links wieder zusammen und räumt doppelte Links und Leerzeilen auf</li>
+<li>Beim Öffnen wird der Absenderstatus angesagt („vom Anbieter bestätigt“)</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
 <li><strong>Fehler:</strong> Microsoft (Outlook.com) hatte die Push-Sitzung etwa stündlich beendet, weil das Zugriffs-Token abgelaufen war, mit dem sie angemeldet wurde („AccessTokenExpired“); danach waren neue Anmeldungen minutenlang mit „not connected“ gescheitert, was „Abruf fehlgeschlagen“, Fehler im Protokoll und lange Pausen verursacht hat. Das Erneuern vor Ablauf aus 0.64 hatte nicht gegriffen, weil Abrufe die angemeldete Push-Verbindung mitbenutzen und so nie ein neues Token anfordern. <strong>Behoben:</strong> holt vor Ablauf ein neues Token und meldet damit eine neue Sitzung an, während die bisherige noch läuft; erst wenn die neue steht, wird die bisherige abgemeldet (ein Abmelden mit sofortiger Neuanmeldung hatte im Test oft minutenlang „not connected“ verursacht). Lehnt Microsoft die neue Sitzung ab, läuft die bisherige weiter und Push versucht es jede Minute erneut; endet sie trotzdem, meldet sich Push nach 90 Sekunden still neu an, Abrufe im Hintergrund warten so lange ohne Fehlermeldung, und danach werden inzwischen eingegangene Nachrichten nachgeholt.</li>
 <li><strong>Neu:</strong> Viewer: Die Anhänge stehen in den Kopfdaten untereinander, je mit Dateigröße („Anhänge: 3“, darunter „Rechnung.pdf (117,2 KB)“ …).</li>
 <li><strong>Neu:</strong> Viewer: Text aufbereiten (Extras → Einstellungen → Lesen, Vorgabe an) – in der Text-Ansicht werden hart umbrochene, zerteilte Links wieder zu einem anklickbaren Link zusammengefügt, Outlooks doppelte Links („Adresse <Adresse>“) auf einen gekürzt und mehrere Leerzeilen zu einer zusammengefasst. Die Umbruchbreite erkennt Mail-Tool je Nachricht selbst; normaler Text, Zitate und Schlüsselblöcke bleiben unverändert.</li>

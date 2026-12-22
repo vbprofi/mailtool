@@ -44,17 +44,21 @@
 <main id="inhalt" tabindex="-1">
 <div class="wrap">
 <h1>Changelog – alle Versionen</h1>
-<p>Hier steht, was sich in jeder Version von Mail-Tool geändert hat – die neueste Version zuerst. Die aktuelle Version ist <strong>0.67</strong>. Mail-Tool meldet neue Versionen beim Start von selbst und installiert sie auf Wunsch.</p>
+<p>Hier steht, was sich in jeder Version von Mail-Tool geändert hat – die neueste Version zuerst. Die aktuelle Version ist <strong>0.68</strong>. Mail-Tool meldet neue Versionen beim Start von selbst und installiert sie auf Wunsch.</p>
 <p>Unter jeder Version steht hier eine Kurzfassung. Auf der Seite der Version folgt nach „Kurz gesagt“ die ausführliche Liste. Deren Einträge sind gekennzeichnet mit <strong>Neu:</strong> (neue Funktion), <strong>Fehler:</strong> (was nicht stimmte) und <strong>Behoben:</strong> (wie es jetzt funktioniert).</p>
 
 <div class="list list-changelogs">
 <article class="item">
+<h2><a href="/changelogs/version-0-68/">Version 0.68</a></h2>
+<p class="summary">Neu: Ansagen auf Knopfdruck – Strg+Umschalt+U nennt die Ungelesenen und die Zahl der Mails, Strg+Umschalt+P die Größe der Nachricht, den belegten Speicher und den Speicherplatz auf dem Server · Neu: Zeilenansage mit eigener Vorlage und Platzhaltern; Konto-Eigenschaften zeigen Speicher und Serverplatz · Neu: Das Konto-Assistent-Protokoll steht in einer eigenen Datei – auch ohne Debug-Protokoll · Sicherer: Befehle mit Zeilenumbruch an den Server werden nicht gesendet, IMAP-Antworten sind auf 64 MB begrenzt, Updates müssen mit demselben Zertifikat signiert sein</p>
+</article>
+<article class="item">
 <h2><a href="/changelogs/version-0-67/">Version 0.67</a></h2>
-<p class="summary">Neu: Konten: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen – Rechtsklick auf das Konto im Baum bzw. Menü Konten → „Automatisches Abrufen …</p>
+<p class="summary">Neu: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen (Rechtsklick auf das Konto) · Microsoft: Token wird rechtzeitig geholt, neue Sitzungen erst mit ausreichend altem Token – weniger „not connected“ · Beim Start nach langer Pause bindet nur die Push-Verbindung das Postfach an, ohne Warnung und Fehlermeldung · NVDA Controller Client 2026.3.3</p>
 </article>
 <article class="item">
 <h2><a href="/changelogs/version-0-66/">Version 0.66</a></h2>
-<p class="summary">Fehler: Microsoft (Outlook.com) hatte die Push-Sitzung etwa stündlich beendet, weil das Zugriffs-Token abgelaufen war, mit dem sie angemeldet wurde („AccessTokenExpired“); danach waren neue Anmeldungen minutenlang …</p>
+<p class="summary">Microsoft (Outlook.com): die Push-Sitzung wird vor Ablauf des Tokens nahtlos erneuert – kein stündliches „Abruf fehlgeschlagen“ mehr · Viewer: Anhänge untereinander mit Größe, mehrere Anhänge wählen und als Dateien kopieren · Viewer: „Text aufbereiten“ fügt zerteilte Links wieder zusammen und räumt doppelte Links und Leerzeilen auf · Beim Öffnen wird der Absenderstatus angesagt („vom Anbieter bestätigt“)</p>
 </article>
 <article class="item">
 <h2><a href="/changelogs/version-0-65/">Version 0.65</a></h2>
@@ -322,7 +326,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.67 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

@@ -71,8 +71,20 @@
 <li><strong>Ruhiger Start (ab Version 0.64):</strong> Microsoft braucht nach einer Anmeldung etwa 20 Sekunden, bis das Postfach angebunden ist. Mail-Tool wartet das still ab, statt „Abruf fehlgeschlagen“ zu melden. Die Statuszeile sagt „Outlook-Postfach wird angebunden“, und <kbd>F5</kbd> wartet in dieser Zeit mit. Das Zugriffs-Token bleibt verschlüsselt über einen Neustart erhalten, und ein länger ruhendes Postfach weckt Mail-Tool schon beim Start.</li>
 <li><strong>Pause ist kein Fehler:</strong> Fällt ein automatischer Abruf in eine Pause, steht in der Statuszeile „pausiert – Abruf um … erneut“, ohne Fehleransage. Der Abruf folgt danach von selbst.</li>
 <li><strong>Kein Stau:</strong> Ist ein Postfach gerade belegt, stellt Mail-Tool den Abruf ab Version 0.62 nach höchstens 30 Sekunden zurück und versucht es eine Minute später erneut – andere Konten warten nicht mehr mit.</li>
-<li><strong>Konten → Outlook.com-Postfach prüfen…</strong> prüft über die schon angemeldete Verbindung (ohne zusätzliche Anmeldung) und nennt die Schritte, die bei Microsoft helfen können. Ab Version 0.64 hebt eine gelungene Prüfung eine laufende Pause sofort auf.</li>
+<li>
+<p><strong>Konten → Outlook.com-Postfach prüfen…</strong> prüft über die schon angemeldete Verbindung (ohne zusätzliche Anmeldung) und nennt die Schritte, die bei Microsoft helfen können. Ab Version 0.64 hebt eine gelungene Prüfung eine laufende Pause sofort auf.</p>
+</li>
+<li>
+<p><strong>Sitzungswechsel ohne Unterbrechung (ab Version 0.66):</strong> Microsoft beendet die Push-Sitzung etwa stündlich, weil das Zugriffs-Token abläuft. Mail-Tool holt deshalb vorher ein neues Token und meldet damit eine neue Sitzung an, während die alte noch läuft. Erst wenn die neue steht, wird die alte abgemeldet. Lehnt Microsoft die neue Sitzung ab, läuft die alte weiter, und Mail-Tool versucht es jede Minute erneut.</p>
+</li>
+<li><strong>Das Token wird rechtzeitig geholt (ab Version 0.67):</strong> Mail-Tool versucht eine neue Sitzung erst, wenn das Token alt genug ist, und lernt je Postfach, wie alt es sein muss. Beim Start nach langer Pause bindet nur die Push-Verbindung das Postfach an, in Stufen bis zu 6 Minuten und ohne Warnung. Der Abruf wartet still und nutzt danach die Push-Verbindung mit. Eingeplante Ablehnungen von Microsoft stehen im Protokoll als „eingeplante Ablehnung“, nicht als Fehler.</li>
 </ul>
+<h2 id="konten-pausieren">Konten pausieren</h2>
+<p>Ab Version 0.67 lässt sich das automatische Abrufen einzelner Konten anhalten: Rechtsklick auf das Konto im Baum oder <strong>Konten → Automatisches Abrufen pausieren</strong>. Ein Haken zeigt die Pause, im Baum steht „(Abruf pausiert)“. Dieselbe Wahl heißt in den Konto-Einstellungen „Dieses Konto automatisch abrufen“. Mit <kbd>F5</kbd> rufen Sie das Konto trotzdem von Hand ab. Mail-Tool sagt „Abrufen pausiert“ und „Abrufen fortgesetzt“ an.</p>
+<h2 id="speicher-und-serverplatz-im-blick">Speicher und Serverplatz im Blick</h2>
+<p>Die <strong>Eigenschaften</strong> eines Kontos (<kbd>Alt</kbd>+<kbd>Eingabe</kbd>) nennen seit Version 0.68 den belegten Speicher der Nachrichten, die Größe der Ablage auf dem Datenträger und – bei IMAP-Konten, deren Server das meldet – den Speicherplatz auf dem Server: belegt, Grenze, frei und Stand. Auf Tastendruck sagt <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>P</kbd> dasselbe an (siehe <a href="/features/ansagen/">Ansagen</a>).</p>
+<h2 id="hilfe-bei-einrichtungsproblemen-das-protokoll-des-assistenten">Hilfe bei Einrichtungsproblemen: das Protokoll des Assistenten</h2>
+<p>Klappt die Einrichtung eines Kontos nicht, hilft ab Version 0.68 eine eigene Protokolldatei: Jede Ausführung des Konto-Assistenten schreibt <code>data\protocols\kontoassistent_&lt;Datum&gt;_&lt;Uhrzeit&gt;.log</code> – auch ohne eingeschaltetes Debug-Protokoll. Darin stehen die besuchten Seiten, Schaltflächen und Eingaben, die Schritte der Einrichtungshilfe (geöffnete Seiten, Anmeldung im Browser, App-Passwort), die Verbindungen und der Dialog mit den Servern bei „Zugangsdaten prüfen“. Kennwörter und Anmeldedaten bleiben verborgen: Bei Kennwortfeldern steht nur „gesetzt“ oder „leer“, von der Zwischenablage nur, ob etwas erkannt wurde. Wer um Hilfe bittet, kann die Datei beilegen. Abschalten lässt sich das Protokoll mit <code>WizardLog=0</code> in der mailtool.ini.</p>
 <h2 id="wenn-der-server-auflegt">Wenn der Server auflegt</h2>
 <p>Beendet ein Server die Verbindung von sich aus, sagt Mail-Tool ab Version 0.63 genau das – „Der Server hat die Verbindung beendet“ – und nennt den letzten Befehl und die Abschiedszeile des Servers. Bricht eine Verbindung mitten im Abruf ab, versucht Mail-Tool es einmal mit neuer Verbindung. Kommt ein Server mit dem schnellen Abgleich (QRESYNC) nicht zurecht, gleicht Mail-Tool dieses Konto von selbst eine Weile ohne ihn ab.</p>
 <p>Schritt für Schritt: <a href="/anleitungen/gmail-app-passwort/">Anleitung: Gmail-Konto einrichten mit App-Passwort</a></p>
@@ -102,7 +114,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.67 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
