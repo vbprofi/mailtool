@@ -46,10 +46,10 @@
 <h1>Mail-Tool herunterladen</h1>
 
 <section class="download-box" aria-labelledby="dl-title">
-<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.68</h2>
+<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.69</h2>
 <p>Ein ZIP-Paket für alle Windows-Rechner – darin die Programme für 64-Bit-, 32-Bit- und ARM-Windows, die Anleitung und die Nutzungsbedingungen.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.68)</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.69)</a>
 </div>
 <p class="small">Der Link führt immer zur neuesten Version auf GitHub. Ältere Versionen und die SHA-256-Prüfsummen finden Sie auf der <a href="https://github.com/vbprofi/mailtool/releases">Release-Seite bei GitHub</a>.</p>
 </section>
@@ -79,7 +79,7 @@
 </ul>
 <p>Wie es nach dem Herunterladen weitergeht, steht Schritt für Schritt unter <a href="/installation/">Installation und erster Start</a>.</p>
 
-<h2>Alle Funktionen von Mail-Tool 0.68</h2>
+<h2>Alle Funktionen von Mail-Tool 0.69</h2>
 
 <h3>Bedienung und Barrierefreiheit</h3>
 <ul>
@@ -89,6 +89,7 @@
 <li><a href="/features/ansagen/">Ansagen auf Knopfdruck</a>: Ansage-Verlauf (<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>H</kbd>), letzte Ansage wiederholen, Status und markierte Nachricht ansagen, einzelne Kopfzeilen mit <kbd>Alt</kbd>+<kbd>1</kbd> bis <kbd>Alt</kbd>+<kbd>5</kbd>, Ungelesene und Anzahl (<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>U</kbd>) sowie Größe und Speicherplatz (<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>P</kbd>)</li>
 <li>Zeilenansage frei einstellbar, auch mit eigener Vorlage und Platzhaltern; Absenderstatus wird beim Öffnen einer Nachricht angesagt</li>
 <li>Menü Bearbeiten: <a href="/handbuch/bearbeiten-und-suchen/">Rückgängig und Wiederherstellen</a> für Löschen, Verschieben, Markieren und mehr; Nachrichten ausschneiden, kopieren und einfügen</li>
+<li><a href="/features/ordnung/">Leertaste springt zur nächsten ungelesenen Nachricht</a> – über Ordner und Konten hinweg, mit Ansage von Ordner und Konto; Junk und Papierkörbe werden übersprungen</li>
 <li>Aufbau wie Thunderbird: Ordnerbaum, Nachrichtenliste, Viewer, Schreibfenster, Kontextmenüs (Umschalt+F10 / Kontextmenütaste)</li>
 <li><a href="/handbuch/tastatur-manager/">Tastatur-Manager</a>: jede Tastenkombination frei belegbar, bis zu zwei pro Befehl</li>
 <li><a href="/handbuch/spalten-und-sortierung/">Spalten und Sortierung</a> der Nachrichtenliste frei wählbar; Menü <strong>Ansicht → Sortieren nach</strong> mit Datum (gesendet), Datum (abgeholt / Eingang), gelesen/ungelesen, Betreff, Von, An, Konto und Anhang</li>
@@ -173,6 +174,8 @@
 <ul>
 <li>portabel: alles im Programmordner, passt auf einen USB-Stick</li>
 <li><a href="/anleitungen/datensicherung/">Datensicherung</a> mit einem Befehl, auch während Mail-Tool läuft; zurückholen über „Von Mail-Tool importieren“</li>
+<li>flüssig auch bei sehr großen Ordnern: die Liste lädt nur, was sie zeigt (mit 153.000 Nachrichten: „Alle Konten“ in 0,8 statt 2,7 Sekunden, Ordnerbaum beim Start in etwa 0,1 statt 1,3 Sekunden)</li>
+<li>geschützt gegen präparierte Nachrichten und Kalendereinladungen, die das Programm lahmlegen sollen; Windows-Programme starten nur mit vollem Pfad</li>
 <li>schnell auch bei großen Postfächern: zwei Abruf-Threads, eigener Thread für den Versand, IMAP QRESYNC, schonendes Schreiben auf USB-Sticks</li>
 <li>Postausgang übersteht einen Absturz: wartende Nachrichten landen beim nächsten Start in den Entwürfen</li>
 <li><a href="/handbuch/instanzpruefung-und-mehrere-mail-tools/">Instanzprüfung</a>: zwei Mail-Tools mit demselben Datenordner sind ausgeschlossen; auf Wunsch laufen mehrere Mail-Tools aus verschiedenen Ordnern parallel</li>
@@ -184,12 +187,12 @@
 <li>automatische <a href="/handbuch/programm-updates/">Programm-Updates</a> mit Prüfsumme, Sicherung der alten Version und – bei signierter Installation – Prüfung, dass das Update mit demselben Zertifikat signiert ist</li>
 </ul>
 
-<h2>Neu in Version 0.68</h2>
+<h2>Neu in Version 0.69</h2>
 <ul>
-<li>Neu: Ansagen auf Knopfdruck – Strg+Umschalt+U nennt die Ungelesenen und die Zahl der Mails, Strg+Umschalt+P die Größe der Nachricht, den belegten Speicher und den Speicherplatz auf dem Server</li>
-<li>Neu: Zeilenansage mit eigener Vorlage und Platzhaltern; Konto-Eigenschaften zeigen Speicher und Serverplatz</li>
-<li>Neu: Das Konto-Assistent-Protokoll steht in einer eigenen Datei – auch ohne Debug-Protokoll</li>
-<li>Sicherer: Befehle mit Zeilenumbruch an den Server werden nicht gesendet, IMAP-Antworten sind auf 64 MB begrenzt, Updates müssen mit demselben Zertifikat signiert sein</li>
+<li>Neu: Die Leertaste springt zur nächsten ungelesenen Nachricht – über Ordner und Konten hinweg, mit Ansage von Ordner und Konto; „Keine ungelesenen Nachrichten“, wenn alles gelesen ist</li>
+<li>Sicherheit: Präparierte Nachrichten und Kalendereinladungen können Mail-Tool nicht mehr minutenlang hängen lassen; Windows-Programme starten nur noch mit vollem Pfad; Reste im Temp-Ordner räumt Mail-Tool nach einem Absturz auf</li>
+<li>Deutlich schneller bei sehr großen Ordnern (153.000 Nachrichten): „Alle Konten“ öffnen 2,7 s → 0,8 s, Ordnerbaum beim Start 1,3 s → etwa 0,1 s; Löschen und Verschieben ohne Neuladen</li>
+<li>Die Liste rollt immer zur Zeile mit dem Fokus; Ansagen für Sommerzeit-Nachrichten im Winter zeigen die richtige Uhrzeit</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Versionen im Changelog</a></p>
@@ -212,7 +215,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

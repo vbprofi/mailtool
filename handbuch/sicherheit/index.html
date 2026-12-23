@@ -149,9 +149,14 @@ Datenbanken. Mail-Tool schützt ihn mit den üblichen Mitteln von Windows:</p>
     Namen); Anhänge werden nie automatisch geöffnet.</li>
 <li>Kopfzeilen ausgehender Nachrichten werden gegen eingeschleuste
     Zeilenumbrüche geschützt.</li>
+<li>Präparierte Nachrichten und Einladungen, die Programme durch endloses
+    Rechnen aufhalten sollen, liest Mail-Tool in begrenzter Zeit (ab 0.69).</li>
+<li>Reste geöffneter Anhänge und kopierter Nachrichten im Temp-Ordner entfernt
+    Mail-Tool beim Beenden bzw. beim nächsten Start (ab 0.69).</li>
 <li>SQLite im defensiven Modus, ausschließlich vorbereitete Anweisungen.</li>
 <li>Die Programme nutzen Stack-Schutz, ASLR und DEP; DLLs werden nur aus dem
-    Systemverzeichnis geladen.</li>
+    Systemverzeichnis geladen. Programme von Windows (Editor,
+    Zertifikatsverwaltung) startet Mail-Tool nur mit vollem Pfad (ab 0.69).</li>
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
@@ -178,7 +183,7 @@ Datenbanken. Mail-Tool schützt ihn mit den üblichen Mitteln von Windows:</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

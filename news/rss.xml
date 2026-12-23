@@ -6,6 +6,67 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.69: Leertaste springt zur nächsten ungelesenen Nachricht</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-69/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-69/</guid>
+<description><![CDATA[<p>Mail-Tool 0.69 ist da. Die wichtigste Neuerung passt unter einen Finger: die Leertaste.</p>
+<h2 id="leertaste-in-der-nachrichtenliste">Leertaste in der Nachrichtenliste</h2>
+<ul>
+<li><strong>Im Ordner:</strong> Von einer gelesenen Nachricht aus geht es zur ersten ungelesenen, dann mit jedem Druck zur nächsten.</li>
+<li><strong>Darüber hinaus:</strong> Danach geht es weiter im nächsten Ordner und im nächsten Konto mit ungelesenen Nachrichten. Ordner und Konto werden angesagt.</li>
+<li><strong>Alles gelesen:</strong> Die Ansage lautet „Keine ungelesenen Nachrichten“.</li>
+<li><strong>Junk und Papierkörbe</strong> werden übersprungen. Liegt dort noch Ungelesenes, nennt die ausführliche Ansage die Zahl.</li>
+<li><strong>Gelesen-Status:</strong> Das Springen allein markiert nichts als gelesen.</li>
+<li><strong>Anpassen:</strong> Der Befehl steht auch im Menü „Nachricht“, die Taste lässt sich im Tastatur-Manager ändern.</li>
+</ul>
+<p>Mehr im Handbuch unter <a href="/handbuch/zur-naechsten-ungelesenen-nachricht/">Zur nächsten ungelesenen Nachricht</a>.</p>
+<h2 id="sicherheit-gefunden-und-behoben">Sicherheit: gefunden und behoben</h2>
+<ul>
+<li><strong>Präparierte Mails und Kalendereinladungen</strong> konnten das Programm lange hängen lassen. Das war von außen auslösbar und damit der wichtigste Fund.</li>
+<li><strong>Editor und Zertifikatsverwaltung</strong> wurden ohne festen Pfad gestartet. Ein untergeschobenes Programm im Ordner einer geöffneten .eml-Datei hätte dadurch starten können.</li>
+<li><strong>Beschädigte oder fremde Datenbanken</strong> konnten beim Import einen Absturz auslösen.</li>
+<li><strong>Geöffnete Anhänge</strong> blieben nach einem Absturz im Temp-Ordner liegen. Sie werden jetzt beim nächsten Start entfernt, sobald sie älter als ein Tag sind.</li>
+<li><strong>Gesperrte Anhangstypen:</strong> Die Liste der Dateiarten, die sich nicht direkt öffnen lassen, ist erweitert.</li>
+</ul>
+<h2 id="geschwindigkeit">Geschwindigkeit</h2>
+<table>
+<thead>
+<tr>
+<th>Vorgang</th>
+<th>v0.68</th>
+<th>v0.69</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„Alle Konten“ öffnen</td>
+<td>2,7 s</td>
+<td>0,8 s</td>
+</tr>
+<tr>
+<td>Ordnerbaum beim Start</td>
+<td>1,3 s</td>
+<td>etwa 0,1 s</td>
+</tr>
+</tbody>
+</table>
+<p>Gemessen mit 153.000 Nachrichten unter Windows.</p>
+<ul>
+<li>Gelöschte und verschobene Nachrichten verschwinden direkt aus der Liste, ohne dass der Ordner neu lädt.</li>
+<li>Das Stocken etwa 20 Sekunden nach dem Start ist deutlich kürzer.</li>
+<li>Ordner mit mehr als 3000 Nachrichten laden beim Durchgehen mit den Pfeiltasten erst nach einer kurzen Pause, mit Tab oder Eingabe sofort.</li>
+</ul>
+<h2 id="behoben">behoben</h2>
+<ul>
+<li>Die Zahl der Ungelesenen bei reduzierten Unterhaltungen blieb nach dem Lesen stehen.</li>
+<li>Die Uhrzeit von Sommer-Mails war in der Ansage im Winter um eine Stunde falsch.</li>
+<li>In großen Ordnern rollte die Liste nicht bis zur gewählten Nachricht.</li>
+</ul>
+<p>Alle Einzelheiten im <a href="/changelogs/version-0-69/">Changelog zu Version 0.69</a>.</p>
+]]></description>
+<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.68: Ansagen auf Knopfdruck, eigene Zeilenansage-Vorlage, mehr Sicherheit</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-68/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-68/</guid>

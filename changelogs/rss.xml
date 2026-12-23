@@ -6,6 +6,38 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.69</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-69/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-69/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Die Leertaste springt zur nächsten ungelesenen Nachricht – über Ordner und Konten hinweg, mit Ansage von Ordner und Konto; „Keine ungelesenen Nachrichten“, wenn alles gelesen ist</li>
+<li>Sicherheit: Präparierte Nachrichten und Kalendereinladungen können Mail-Tool nicht mehr minutenlang hängen lassen; Windows-Programme starten nur noch mit vollem Pfad; Reste im Temp-Ordner räumt Mail-Tool nach einem Absturz auf</li>
+<li>Deutlich schneller bei sehr großen Ordnern (153.000 Nachrichten): „Alle Konten“ öffnen 2,7 s → 0,8 s, Ordnerbaum beim Start 1,3 s → etwa 0,1 s; Löschen und Verschieben ohne Neuladen</li>
+<li>Die Liste rollt immer zur Zeile mit dem Fokus; Ansagen für Sommerzeit-Nachrichten im Winter zeigen die richtige Uhrzeit</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Nachrichtenliste: Die <strong>Leertaste</strong> springt zur nächsten ungelesenen Nachricht – von einer gelesenen aus zuerst zur ersten ungelesenen des Ordners, mit jedem weiteren Druck zur nächsten, danach in den nächsten Ordner und ins nächste Konto mit ungelesenen Nachrichten. Ordner und Konto werden angesagt. Ist alles gelesen, heißt es „Keine ungelesenen Nachrichten“. Junk und Papierkörbe werden übersprungen. Auch im Menü Nachricht, die Taste ist im Tastatur-Manager änderbar.</li>
+<li><strong>Neu:</strong> Ansagen: „Nächste ungelesene: anderer Ordner“, „Keine ungelesenen Nachrichten“, „Keine weitere ungelesene Nachricht“ und „Alle ungelesenen durchlaufen, wieder von vorn“ (Gruppe „Ordner“).</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine präparierte Nachricht (hunderttausende Kennungen in „References“, nie beendete kodierte Wörter im Betreff oder sehr viele Kopfzeilen ohne Doppelpunkt) hatte eine mit der Größe quadratisch wachsende Rechenzeit, was ein minutenlanges Hängen beim Abruf bzw. Öffnen verursacht hat. <strong>Behoben:</strong> liest solche Nachrichten in Sekundenbruchteilen.</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine präparierte Einladung (Kalenderdatei mit sehr vielen Ausnahmen, wiederholten Monatsangaben oder Zeitumstellungen) hatte dasselbe Hängen verursacht. <strong>Behoben:</strong> rechnet jede Umstellung nur einmal und wertet höchstens 20 000 Ausnahmen je Serie aus.</li>
+<li><strong>Fehler:</strong> Sicherheit: Beim Öffnen einer .eml-Datei hatte Mail-Tool deren Ordner (z. B. Downloads) als Arbeitsverzeichnis behalten und den Editor bzw. die Zertifikatsverwaltung von Windows ohne Pfad gestartet, was den Start eines dort untergeschobenen Programms gleichen Namens hätte verursachen können. <strong>Behoben:</strong> wechselt beim Start in den eigenen Ordner und startet Windows-Programme nur mit vollem Pfad.</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine falsche Längenangabe in einer beschädigten oder fremden Datenbank (Import) hatte beim Lesen der mbox-Ablage einen Absturz wegen fehlendem Speicher verursacht. <strong>Behoben:</strong> fordert nie mehr an, als die Datei enthält, und findet die Nachricht über ihre Kennung.</li>
+<li><strong>Fehler:</strong> Sicherheit: Nach einem Absturz waren geöffnete Anhänge und Arbeitskopien des Imports im Temp-Ordner liegen geblieben. <strong>Behoben:</strong> entfernt solche Reste beim nächsten Start (Anhänge und kopierte Nachrichten nach einem Tag).</li>
+<li><strong>Neu:</strong> Sicherheit: Die Liste der Anhänge, die sich nicht direkt öffnen lassen, kennt weitere Dateiarten (Excel- und PowerPoint-Add-Ins, Datenabfragen, Datenträgerabbilder wie .wim, PowerShell-Sitzungen). Beim Import begrenzt Mail-Tool die Rechenzeit für fremde Hauptpasswörter und Thunderbird-Schlüssel.</li>
+<li><strong>Fehler:</strong> Die Oberfläche hatte bei sehr großen Ordnern gestockt: beim Wählen von „Alle Konten“, beim Start, nach jedem Löschen und Verschieben sowie bei jeder gelesenen Nachricht. <strong>Behoben:</strong> lädt nur, was die Liste zeigt, nimmt gelöschte und verschobene Nachrichten einfach aus der Liste, sortiert schneller und liest die Zahlen der Konten aus den fertigen Zählern (im Test mit 150 000 Nachrichten 3- bis 5-mal schneller).</li>
+<li><strong>Fehler:</strong> Das Gehen mit den Pfeiltasten durch den Baum hatte jeden Ordner sofort ganz geladen, was bei großen Ordnern Verzögerungen verursacht hat. <strong>Behoben:</strong> lädt Ordner mit mehr als 3000 Nachrichten erst nach einer kurzen Pause (0,2 Sekunden) oder sofort bei Tab und Eingabe.</li>
+<li><strong>Fehler:</strong> Etwa 20 Sekunden nach dem Start hatte eine Prüfung der Ablage die Oberfläche bei großen Beständen bis zu 3 Sekunden angehalten. <strong>Behoben:</strong> liest nur noch die nötigen Angaben.</li>
+<li><strong>Fehler:</strong> Während eines Abrufs hatte die angezeigte Liste sich alle 2 Sekunden neu geladen, auch wenn das selbst lange dauerte. <strong>Behoben:</strong> passt den Abstand an ihre Ladezeit an (höchstens 30 Sekunden); am Ende des Abrufs ist sie immer aktuell.</li>
+<li><strong>Fehler:</strong> Beim Wechsel in einen sehr großen Ordner hatte die Liste nicht bis zur gewählten Nachricht gerollt; der Fokus stand richtig, zu sehen war aber der Anfang. <strong>Behoben:</strong> rollt immer zur Zeile mit dem Fokus.</li>
+<li><strong>Fehler:</strong> Bei einer reduzierten Unterhaltung war die Zahl „ungelesen“ nach dem Lesen stehen geblieben. <strong>Behoben:</strong> zählt nach jeder Änderung neu.</li>
+<li><strong>Fehler:</strong> Nachrichten aus der Sommerzeit hatten im Winter in der Ansage („gestern, 14 Uhr“) eine um eine Stunde falsche Uhrzeit. <strong>Behoben:</strong> rechnet mit der Zeit, die an dem Tag galt.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.68</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-68/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-68/</guid>

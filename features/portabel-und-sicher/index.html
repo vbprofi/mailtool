@@ -49,6 +49,36 @@
 <h2 id="ein-ordner-fur-alles">Ein Ordner für alles</h2>
 <p>Mail-Tool braucht keine Installation. Programm, Einstellungen, Nachrichten und Adressbuch liegen in einem Ordner – passt auf jeden USB-Stick und lässt sich mit einer einfachen Kopie sichern.</p>
 <p><strong>Bibliotheken in eigenen Ordnern:</strong> Ab Version 0.65 liegen SQLite, Hunspell (Rechtschreibung) und 7-Zip als eigene Bibliotheken bei (<code>sqlite</code>, <code>hunspell</code>, <code>7zip</code>, je mit einem Unterordner für 64-Bit, 32-Bit und ARM). Die Lizenztexte stehen im jeweiligen Ordner; im Hauptordner bleiben nur <code>LICENSE.txt</code> und <code>LICENSE_en.txt</code>. Die alten Dateien <code>LICENSE-7zip.txt</code>, <code>LICENSE-hunspell.txt</code> und <code>LICENSE-nvda.txt</code> räumt Mail-Tool beim Start selbst weg. Fehlt eine Bibliothek, meldet das Programm das; ein Update-Paket ohne die Bibliotheken für das eigene Programm lehnt es ab. „Über“ zeigt, woher jede Bibliothek geladen wurde.</p>
+<h2 id="flussig-auch-bei-150-000-nachrichten">Flüssig auch bei 150 000 Nachrichten</h2>
+<p>Version 0.69 hat die Oberfläche bei sehr großen Ordnern beschleunigt. Gemessen mit 153.000 Nachrichten:</p>
+<table>
+<thead>
+<tr>
+<th>Vorgang</th>
+<th>v0.68</th>
+<th>v0.69</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„Alle Konten“ öffnen</td>
+<td>2,7 s</td>
+<td>0,8 s</td>
+</tr>
+<tr>
+<td>Ordnerbaum beim Start</td>
+<td>1,3 s</td>
+<td>etwa 0,1 s</td>
+</tr>
+</tbody>
+</table>
+<p>Gemessen mit 153.000 Nachrichten unter Linux/Wine; unter Windows können die Werte abweichen.</p>
+<ul>
+<li>Gelöschte und verschobene Nachrichten verschwinden direkt aus der Liste, ohne dass der Ordner neu lädt.</li>
+<li>Das Stocken etwa 20 Sekunden nach dem Start ist deutlich kürzer.</li>
+<li>Ordner mit mehr als 3000 Nachrichten laden beim Durchgehen mit den Pfeiltasten erst nach einer kurzen Pause (0,2 Sekunden), mit Tab oder Eingabe sofort.</li>
+<li>Während eines Abrufs lädt sich die Liste nur so oft neu, wie es ihre Ladezeit erlaubt; am Ende ist sie aktuell. Die Liste rollt immer zur Zeile mit dem Fokus.</li>
+</ul>
 <h2 id="drei-arten-der-ablage">Drei Arten der Ablage</h2>
 <ul>
 <li><strong>mbox wie Thunderbird:</strong> die schnellste Ablage, gerade bei vielen Nachrichten.</li>
@@ -67,6 +97,10 @@
 <li><strong>Zertifikate</strong> werden geprüft; bei Problemen erklärt ein Dialog den Grund. „Ablehnen“ ist voreingestellt.</li>
 <li><strong>Kennwörter</strong> schützt Windows – oder ein <strong>Hauptpasswort</strong> mit AES-256, ideal für den USB-Stick.</li>
 <li>Den <strong>Datenordner</strong> auf der Festplatte schützt Mail-Tool mit Windows-Zugriffsrechten, sodass andere Benutzer des PCs Ihre Nachrichten nicht öffnen können; wahlweise verschlüsselt Windows ihn zusätzlich (EFS).</li>
+<li><strong>Präparierte Nachrichten</strong> (hunderttausende Kennungen in „References“, nie beendete kodierte Wörter im Betreff, sehr viele Kopfzeilen) und <strong>Kalendereinladungen</strong> mit extrem vielen Ausnahmen oder Zeitumstellungen lassen Mail-Tool ab Version 0.69 nicht mehr minutenlang hängen: Es liest sie in Sekundenbruchteilen und wertet höchstens 20 000 Ausnahmen je Serie aus.</li>
+<li><strong>Programmstart nur mit vollem Pfad:</strong> Mail-Tool wechselt beim Start in den eigenen Ordner und startet Windows-Programme (Editor, Zertifikatsverwaltung) ausschließlich mit vollem Pfad – ein untergeschobenes Programm im Download-Ordner, aus dem eine .eml-Datei geöffnet wurde, kommt nicht zum Zug (ab Version 0.69).</li>
+<li><strong>Aufräumen nach Abstürzen:</strong> Geöffnete Anhänge und Arbeitskopien des Imports im Temp-Ordner entfernt Mail-Tool beim nächsten Start (Anhänge und kopierte Nachrichten nach einem Tag). Die Liste der Anhänge, die sich nicht direkt öffnen lassen, kennt weitere Dateiarten, etwa Excel- und PowerPoint-Add-Ins, Datenabfragen, Datenträgerabbilder und PowerShell-Sitzungen.</li>
+<li><strong>Beschädigte Datenbanken</strong> (Import) können die mbox-Ablage nicht mehr zum Absturz bringen; die Rechenzeit für fremde Hauptpasswörter und Thunderbird-Schlüssel ist begrenzt.</li>
 <li><strong>Befehle an den Server</strong> mit Zeilenumbruch (etwa ein Ordnername vom Server) sendet Mail-Tool ab Version 0.68 nicht, damit sich keine weiteren Befehle einschleusen lassen. Der Text einer IMAP-Antwort ist auf 64 MB begrenzt, ein bösartiger Server kann den Speicher nicht mehr füllen.</li>
 <li><strong>HTML-Mails</strong> werden bereinigt: keine Skripte, keine nachgeladenen Bilder, keine Zählpixel.</li>
 <li><strong>Updates</strong> werden per Prüfsumme kontrolliert. Ist Ihre Version digital signiert, muss ab Version 0.68 auch das Update mit demselben Zertifikat signiert sein – eine untergeschobene Programmdatei wird nicht eingespielt. Die alte Version wird gesichert und bei Problemen wiederhergestellt.</li>
@@ -96,7 +130,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

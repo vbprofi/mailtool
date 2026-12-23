@@ -46,6 +46,17 @@
 <article class="post">
 <p class="crumbs"><a href="/features/">Funktionen</a></p>
 <h1>Ordnung im Postfach</h1>
+<h2 id="zur-nachsten-ungelesenen-nachricht-auf-knopfdruck">Zur nächsten ungelesenen Nachricht – auf Knopfdruck</h2>
+<p>In der Nachrichtenliste springt seit Version 0.69 die <strong>Leertaste</strong> zur nächsten ungelesenen Nachricht – ohne Suchen, ohne Ordner zu wechseln:</p>
+<ul>
+<li>Auf einer gelesenen Nachricht geht es zuerst zur obersten ungelesenen des Ordners, mit jedem weiteren Druck zur nächsten darunter.</li>
+<li>Gibt es im Ordner keine mehr, öffnet Mail-Tool den <strong>nächsten Ordner mit ungelesenen Nachrichten</strong> und nach dem letzten Ordner das <strong>nächste Konto</strong>. Ordner und Konto werden angesagt, dann die Nachricht.</li>
+<li>Das Springen markiert nichts als gelesen. Sind alle ungelesenen besucht, sagt Mail-Tool „Alle ungelesenen durchlaufen, wieder von vorn“; ist alles gelesen, „Keine ungelesenen Nachrichten“.</li>
+<li>Junk-Ordner und Papierkörbe werden übersprungen; liegt dort noch Ungelesenes, nennt die ausführliche Ansage die Zahl.</li>
+<li>Liegt in Junk und Papierkorb noch Ungelesenes, nennt die ausführliche Ansage die Zahl.</li>
+<li>Bei gruppierten Unterhaltungen klappt der Sprung die Unterhaltung auf, in der die Nachricht steckt.</li>
+</ul>
+<p>Die Taste steht auch im Menü <strong>Nachricht → Nächste ungelesene Nachricht</strong> und lässt sich im Tastatur-Manager ändern. Wer in der Liste durch Tippen sucht, kann ein Leerzeichen trotzdem tippen: Kurz nach einem Buchstaben (1,5 Sekunden) gehört es noch zum Suchwort. Mehr im Handbuch: <a href="/handbuch/zur-naechsten-ungelesenen-nachricht/">Zur nächsten ungelesenen Nachricht</a>.</p>
 <h2 id="unterhaltungen">Unterhaltungen</h2>
 <p><strong>Ansicht → Nach Unterhaltungen gruppieren</strong> fasst wie Thunderbird zusammen, was aufeinander antwortet. Jede Unterhaltung ist zunächst eine Zeile; <kbd>Pfeil rechts</kbd> erweitert sie, <kbd>Pfeil links</kbd> springt zur Nachricht, auf die geantwortet wurde. Der Screenreader nennt Anzahl, ungelesene Nachrichten und Ebene. <kbd>Entf</kbd> auf der ersten Zeile löscht die ganze Unterhaltung, auch aufgeklappt; eine einzelne Antwort löschen Sie auf ihrer eigenen Zeile.</p>
 <h2 id="stern-und-schlagworter">Stern und Schlagwörter</h2>
@@ -103,7 +114,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.68 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
