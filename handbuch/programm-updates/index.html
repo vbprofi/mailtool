@@ -90,7 +90,10 @@
     Zertifikat bewusst wechselt, spielt diese eine Version von Hand ein oder
     setzt <code>UpdateSameSigner=0</code> im Abschnitt <code>[Mail-Tool]</code> der <code>mailtool.ini</code>.
     Eine nicht signierte Installation nimmt weiterhin jedes Update mit
-    passender Prüfsumme an.</li>
+    passender Prüfsumme an. Ab 0.70 gilt das für jede Programmdatei im Paket,
+    nicht nur für die bekannten; Skripte und unbekannte Programme lehnt eine
+    signierte Version ab. Die Bibliothek für NVDA muss von NV Access signiert
+    oder unverändert sein.</li>
 <li><strong>Sicherung:</strong> Die bisherigen Dateien liegen in <code>temp\backup\&lt;Zeitstempel&gt;</code>
     (die zwei neuesten Sicherungen bleiben). Geht beim Ersetzen etwas schief,
     stellt der Updater die alte Version wieder her und startet sie.</li>
@@ -131,7 +134,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

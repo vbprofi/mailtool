@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Senden an: Dateien aus dem Explorer (ab 0.70) – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="senden-an-dateien-aus-dem-explorer">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/" aria-current="page">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
+<h1>Senden an: Dateien aus dem Explorer (ab 0.70)</h1>
+<p>Unter <strong>Extras → In Windows einbinden...</strong> gibt es zwei Kontrollkästchen.
+Sie sind unabhängig voneinander und am Anfang beide aus:</p>
+<ul>
+<li><strong>Eintrag „Mail-Tool“ im Menü „Senden an“ des Explorers:</strong> legt eine
+    Verknüpfung in den Ordner „Senden an“ Ihres Benutzerkontos.</li>
+<li><strong>Mail-Tool für „Senden an, E-Mail-Empfänger“ und für „Senden“ in anderen
+    Programmen verwenden (MAPI):</strong> stellt Mail-Tool als Mailprogramm für diese
+    Windows-Funktion ein. Mail-Tool prüft danach, ob Windows es wirklich
+    aufruft, und sagt das Ergebnis. Nutzt Windows den Eintrag Ihres
+    Benutzerkontos nicht, bietet Mail-Tool an, ihn für alle Benutzer
+    anzulegen (dafür fragt Windows nach Administratorrechten). Das geht nur,
+    wenn der Ordner von Mail-Tool geschützt ist, also nur Administratoren ihn
+    ändern dürfen – sonst könnte ein anderer Benutzer dort fremde Programme
+    ablegen, die dann bei allen laufen. Mail-Tool nennt sonst den Ordner, an
+    dem es liegt; der Eintrag für Ihr Benutzerkonto bleibt.</li>
+</ul>
+<p>So geht es dann: Dateien im Explorer markieren, Umschalt+F10 drücken,
+„Senden an“ wählen, dann „Mail-Tool“ oder „E-Mail-Empfänger“. Unter
+Windows 11 steht „Senden an“ hinter „Weitere Optionen anzeigen“;
+Umschalt+F10 öffnet dieses vollständige Menü direkt. Es öffnet sich ein
+Senden-Fenster mit den Dateien als Anhang, der Fokus steht im Feld „An“.
+Läuft Mail-Tool noch nicht, startet es dabei.</p>
+<ul>
+<li>Mail-Tool <strong>sendet nichts von selbst</strong>, auch dann nicht, wenn ein anderes
+    Programm das verlangt. Andere Programme können über MAPI weder
+    Nachrichten noch Adressen auslesen und keinen Absender festlegen.</li>
+<li>Bei sehr vielen Dateien auf einmal ist „E-Mail-Empfänger“ oder die
+    Zwischenablage besser: Die Verknüpfung bekommt die Namen als Befehlszeile,
+    und deren Länge begrenzt Windows.</li>
+<li>Beim Abschalten stellt Mail-Tool das vorher eingestellte Mailprogramm
+    wieder ein. Bitte <strong>beide Kästchen abschalten, bevor Sie Mail-Tool
+    löschen</strong>. Wird der Programmordner verschoben, stellt Mail-Tool die
+    Einträge beim nächsten Start um.</li>
+<li>64-Bit- und 32-Bit-Programme laden je eine eigene kleine Datei
+    (<code>mapi\AMD64\mtmapi.dll</code>, <code>mapi\x86\mtmapi.dll</code>, auf ARM-Geräten
+    <code>mapi\ARM64\mtmapi.dll</code>). Fehlt sie, ist das zweite Kästchen gesperrt.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/handbuch/schreiben/">Vorheriges Kapitel: Schreiben</a>
+<a rel="next" href="/handbuch/aufruf-ueber-die-kommandozeile/">Nächstes Kapitel: Aufruf über die Kommandozeile (ab 0.52)</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -94,6 +94,10 @@ stattdessen bzw. zusätzlich ein <strong>Senden-Fenster</strong> mit diesen Inha
 <td>leeres Senden-Fenster</td>
 </tr>
 <tr>
+<td><code>--senden-an datei ...</code></td>
+<td>alle folgenden Angaben sind Dateien, die als Anhang in ein Senden-Fenster kommen, auch <code>.eml</code> (ab 0.70)</td>
+</tr>
+<tr>
 <td><code>/?</code> oder <code>--hilfe</code></td>
 <td>zeigt diese Übersicht in einer Meldung</td>
 </tr>
@@ -116,7 +120,8 @@ stattdessen bzw. zusätzlich ein <strong>Senden-Fenster</strong> mit diesen Inha
 <li>Eine <strong>mailto:-Adresse</strong> öffnet ebenfalls ein Senden-Fenster, z. B.
     <code>mailtool.exe "mailto:anna@example.org?subject=Hallo&amp;body=Text"</code>
     (An, Kopie, Blindkopie, Betreff und Text; Anhänge aus <code>mailto:</code> übernimmt
-    Mail-Tool aus Sicherheitsgründen nicht).</li>
+    Mail-Tool aus Sicherheitsgründen nicht; ab 0.70 auch <code>--anhang</code> und
+    <code>--textdatei</code> nicht, wenn sie zusammen mit einer <code>mailto:</code>-Adresse stehen).</li>
 <li>Die Signatur des Kontos steht wie gewohnt unter dem Text. Der Fokus steht
     im ersten noch leeren Feld (An, sonst Betreff), sind beide ausgefüllt, im
     Nachrichtentext.</li>
@@ -132,7 +137,7 @@ stattdessen bzw. zusätzlich ein <strong>Senden-Fenster</strong> mit diesen Inha
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
-<a rel="prev" href="/handbuch/schreiben/">Vorheriges Kapitel: Schreiben</a>
+<a rel="prev" href="/handbuch/senden-an-dateien-aus-dem-explorer/">Vorheriges Kapitel: Senden an: Dateien aus dem Explorer (ab 0.70)</a>
 <a rel="next" href="/handbuch/rechtschreibung-und-woerterbuecher/">Nächstes Kapitel: Rechtschreibung und Wörterbücher (ab 0.20)</a>
 </nav>
 </article>
@@ -155,7 +160,7 @@ stattdessen bzw. zusätzlich ein <strong>Senden-Fenster</strong> mit diesen Inha
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

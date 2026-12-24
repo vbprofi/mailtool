@@ -6,6 +6,41 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.70</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-70/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-70/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Dateien im Explorer markieren, „Senden an → Mail-Tool“ (oder „E-Mail-Empfänger“) – und sie liegen als Anhang in einem neuen Senden-Fenster; einzuschalten unter Extras → In Windows einbinden…</li>
+<li>Neu: Strg+V fügt im Explorer kopierte Dateien als Anhang ein, Entf entfernt den gewählten Anhang, die Anhangsliste hat ein Kontextmenü</li>
+<li>Neu: Die Leertaste springt auch im Baum zur nächsten ungelesenen Nachricht; „Im Papierkorb ohne Nachfrage löschen“ als Einstellung</li>
+<li>Sicherheit: Updates prüfen jede Programmdatei im Paket auf den Herausgeber, präparierte mailto:-Adressen können keine Dateien mehr anhängen, riskante Teile von SQLite sind abgeschaltet</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Explorer: Markierte Dateien lassen sich über <strong>„Senden an“</strong> direkt als Anhang in ein neues Senden-Fenster bringen. Einzuschalten unter <strong>Extras → In Windows einbinden...</strong>: als eigener Eintrag „Mail-Tool“ und als Mailprogramm für den Windows-Eintrag „E-Mail-Empfänger“ und für „Senden“ in anderen Programmen (MAPI).</li>
+<li><strong>Neu:</strong> Senden-Fenster: Im Explorer kopierte Dateien fügt <strong>Strg+V</strong> in der Anhangsliste als Anhang ein, in den Eingabefeldern ebenso, wenn die Zwischenablage nur Dateien enthält. Auch im Menü Anhänge.</li>
+<li><strong>Neu:</strong> Senden-Fenster: Die <strong>Entfernen-Taste</strong> entfernt den gewählten Anhang; danach ist der nächste gewählt. Die Anhangsliste hat ein Kontextmenü.</li>
+<li><strong>Neu:</strong> Einstellungen, Seite Wartung: <strong>„Im Papierkorb ohne Nachfrage löschen und leeren“</strong>. Gilt für einzelne Nachrichten und Ordner im Papierkorb, „Papierkorb leeren“ und „Alle Papierkörbe leeren“ (Vorgabe: aus).</li>
+<li><strong>Neu:</strong> Baum: Die <strong>Leertaste</strong> springt auch von hier zur nächsten ungelesenen Nachricht. Ist alles gelesen, erweitert sie das Konto bzw. den Ordner und setzt den Fokus in der Liste auf die zuletzt gewählte Nachricht.</li>
+<li><strong>Neu:</strong> „Über Mail-Tool“ (F1): nennt Version und Pfad der MAPI-Bibliothek <code>mtmapi.dll</code> (passend zur laufenden EXE) und ob Mail-Tool in Windows eingebunden ist, für Ihr Benutzerkonto oder für alle Benutzer.</li>
+<li><strong>Neu:</strong> Ansagen: „Anlagen hinzugefügt“ und „Anlage entfernt“ (Gruppe „Schreiben“).</li>
+<li><strong>Neu:</strong> Kommandozeile: <code>--senden-an</code> hängt alle folgenden Dateien an; die Grenze liegt jetzt bei 1000 statt 100 Dateien.</li>
+<li><strong>Fehler:</strong> Ließen sich mehrere Dateien nicht anhängen, hatte jede eine eigene Meldung verursacht, die den Grund offen ließ. <strong>Behoben:</strong> nennt alle in einer Meldung mit Grund (Ordner, zu groß, nicht lesbar).</li>
+<li><strong>Fehler:</strong> Eine Datei, die gerade in einem anderen Programm zum Bearbeiten offen war (z. B. in Word), hatte sich nicht anhängen lassen. <strong>Behoben:</strong> liest auch solche Dateien, in der zuletzt gespeicherten Fassung.</li>
+<li><strong>Fehler:</strong> Beim Start mit einer gespeicherten Suche in der Liste hatte deren Ergebnis den Fokus aus einem gerade geöffneten Senden-Fenster oder Viewer zurück in die Liste geholt. <strong>Behoben:</strong> lässt den Fokus im neuen Fenster.</li>
+<li><strong>Fehler:</strong> Wer Dateien an Mail-Tool übergab, während es gerade startete oder beschäftigt war, hatte die Meldung „läuft bereits“ bekommen, und die Dateien gingen verloren. <strong>Behoben:</strong> wartet bis zu 20 Sekunden, bis das laufende Programm sie übernimmt.</li>
+<li><strong>Fehler:</strong> Sicherheit: Der Eintrag als Mailprogramm „für alle Benutzer“ hatte auch auf einen Ordner zeigen können, den gewöhnliche Benutzer ändern dürfen, was fremden Programmcode bei anderen Benutzern und Administratoren hätte verursachen können. <strong>Behoben:</strong> trägt sich für alle Benutzer nur ein, wenn der Ordner geschützt ist, nennt sonst den Grund und weist im Dialog auf einen solchen Eintrag hin.</li>
+<li><strong>Fehler:</strong> Sicherheit: Updates einer signierten Version hatten nur eine feste Liste von Dateien auf den Herausgeber geprüft; eine zusätzliche oder ausgetauschte Programmdatei hätte ungeprüft bleiben können. <strong>Behoben:</strong> prüft jede Programmdatei im Paket und lehnt fremde Programme und Skripte ab.</li>
+<li><strong>Fehler:</strong> Sicherheit: SQLite 3.55.0 hat bekannte Lücken in der Volltextsuche, die eine präparierte Datenbank beim Import oder Einspielen einer Sicherung hätte ausnutzen können. <strong>Behoben:</strong> schaltet diesen Teil für alle Datenbanken außer dem eigenen Suchindex ab; bei Dateien von Thunderbird und bei Importen auch Sichten und Trigger.</li>
+<li><strong>Fehler:</strong> Sicherheit: Hatte eine weitergeleitete Nachricht schon mehr als 25 MB Anlagen, war die Größengrenze für weitere wirkungslos gewesen. <strong>Behoben:</strong> hält die Grenze immer ein.</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine präparierte <code>mailto:</code>-Adresse mit Anführungszeichen hatte weitere Angaben wie <code>--anhang</code> einschleusen und so eine Datei dieses Rechners anhängen können. <strong>Behoben:</strong> übernimmt zusammen mit <code>mailto:</code> keine Dateien und meldet sie. Gerätenamen wie CON oder NUL gelten nicht mehr als Datei.</li>
+<li><strong>Fehler:</strong> Sicherheit: Kopien der Anlagen aus „E-Mail-Empfänger“ waren im Temp-Ordner liegen geblieben, wenn das Senden-Fenster nicht zustande kam. <strong>Behoben:</strong> entfernt sie in diesen Fällen sofort, begrenzt Größe und Zahl und entschärft irreführende Dateinamen (umgekehrte Schreibrichtung, Gerätenamen).</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.69</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-69/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-69/</guid>

@@ -6,6 +6,45 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.70: Senden an aus dem Explorer, Dateien einfügen, Leertaste auch im Baum</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-70/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-70/</guid>
+<description><![CDATA[<p>Mail-Tool 0.70 ist da. Dateien lassen sich jetzt so schnell verschicken wie nie: markieren, „Senden an“, fertig.</p>
+<h2 id="neu-senden-an-dateien-aus-dem-explorer">Neu: Senden an – Dateien aus dem Explorer</h2>
+<p>Dateien im Explorer markieren, <kbd>Umschalt</kbd>+<kbd>F10</kbd>, „Senden an“, „Mail-Tool“ oder „E-Mail-Empfänger“: Es öffnet sich ein Senden-Fenster mit den Dateien als Anhang, der Fokus steht im Feld „An“. Läuft Mail-Tool noch nicht, startet es dabei.</p>
+<p>Einzuschalten unter <strong>Extras → In Windows einbinden…</strong> mit zwei unabhängigen Kontrollkästchen:</p>
+<ul>
+<li><strong>Eintrag „Mail-Tool“ im Menü „Senden an“</strong> des Explorers.</li>
+<li><strong>Mail-Tool als Mailprogramm</strong> für „E-Mail-Empfänger“ und für „Senden“ in anderen Programmen (MAPI). Mail-Tool prüft danach, ob Windows es wirklich aufruft, und sagt das Ergebnis.</li>
+</ul>
+<p>Mail-Tool sendet dabei nichts von selbst. Beim Abschalten stellt es das vorher eingestellte Mailprogramm wieder ein – bitte beide Kästchen abschalten, bevor Sie Mail-Tool löschen. „Über Mail-Tool“ (<kbd>F1</kbd>) nennt jetzt Version und Pfad der MAPI-Bibliothek <code>mtmapi.dll</code> und ob Mail-Tool in Windows eingebunden ist. Alles im Handbuch unter <a href="/handbuch/senden-an-dateien-aus-dem-explorer/">Senden an: Dateien aus dem Explorer</a>.</p>
+<h2 id="neu-anhange-bequemer-verwalten">Neu: Anhänge bequemer verwalten</h2>
+<ul>
+<li><kbd>Strg</kbd>+<kbd>V</kbd> fügt im Explorer kopierte Dateien in der Anhangsliste als Anhang ein, in den Eingabefeldern ebenso, wenn die Zwischenablage nur Dateien enthält – auch im Menü Anhänge.</li>
+<li><kbd>Entf</kbd> entfernt den gewählten Anhang; danach ist der nächste gewählt. Die Anhangsliste hat ein Kontextmenü.</li>
+<li>Mail-Tool sagt „Anlagen hinzugefügt“ und „Anlage entfernt“ an.</li>
+<li>Klappt etwas nicht, nennt eine einzige Meldung alle Dateien mit Grund (Ordner, zu groß, nicht lesbar). Eine Datei, die gerade in Word offen ist, hängt Mail-Tool in der zuletzt gespeicherten Fassung an.</li>
+<li>Auf der Kommandozeile hängt <code>--senden-an</code> alle folgenden Dateien an; die Grenze liegt bei 1000 statt 100 Dateien. Übergibt man Dateien, während Mail-Tool startet oder beschäftigt ist, wartet es bis zu 20 Sekunden, statt „läuft bereits“ zu melden und sie zu verlieren.</li>
+</ul>
+<h2 id="neu-leertaste-auch-im-baum">Neu: Leertaste auch im Baum</h2>
+<p>Die Leertaste springt jetzt auch im Ordnerbaum zur nächsten ungelesenen Nachricht. Ist alles gelesen, erweitert sie das Konto bzw. den Ordner und setzt den Fokus in der Liste auf die zuletzt gewählte Nachricht.</p>
+<h2 id="neu-papierkorb-ohne-nachfrage">Neu: Papierkorb ohne Nachfrage</h2>
+<p>Unter Extras → Einstellungen → Wartung gibt es „Im Papierkorb ohne Nachfrage löschen und leeren“ (Vorgabe: aus). Es gilt für einzelne Nachrichten und Ordner im Papierkorb, „Papierkorb leeren“ und „Alle Papierkörbe leeren“.</p>
+<h2 id="sicherer">Sicherer</h2>
+<ul>
+<li><strong>Updates:</strong> Bei einer signierten Version prüft Mail-Tool jede Programmdatei im Paket auf den Herausgeber und lehnt fremde Programme und Skripte ab – bisher nur eine feste Liste.</li>
+<li><strong>Mailprogramm für alle Benutzer:</strong> Mail-Tool trägt sich nur ein, wenn der Programmordner geschützt ist; sonst nennt es den Grund.</li>
+<li><strong>SQLite:</strong> Die Volltextsuche von SQLite 3.55.0 hat bekannte Lücken. Mail-Tool schaltet sie für alle Datenbanken außer dem eigenen Suchindex ab; bei Thunderbird-Dateien und Importen auch Sichten und Trigger.</li>
+<li><strong>mailto:</strong> Eine präparierte Adresse konnte über Anführungszeichen <code>--anhang</code> einschleusen und eine Datei Ihres Rechners anhängen. Mail-Tool übernimmt zusammen mit <code>mailto:</code> keine Dateien mehr.</li>
+<li><strong>Anlagen:</strong> Die 25-MB-Grenze gilt auch bei weitergeleiteten Nachrichten mit vielen Anlagen; Kopien aus „E-Mail-Empfänger“ räumt Mail-Tool sofort weg, wenn das Fenster nicht zustande kommt, und entschärft irreführende Dateinamen.</li>
+</ul>
+<h2 id="behoben">Behoben</h2>
+<p>Beim Start mit einer gespeicherten Suche holte deren Ergebnis den Fokus aus einem gerade geöffneten Senden-Fenster oder Viewer zurück in die Liste. Jetzt bleibt der Fokus im neuen Fenster.</p>
+<p>Alle Einzelheiten im <a href="/changelogs/version-0-70/">Changelog zu Version 0.70</a>.</p>
+]]></description>
+<pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.69: Leertaste springt zur nächsten ungelesenen Nachricht</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-69/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-69/</guid>

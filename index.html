@@ -48,7 +48,7 @@
 <h1 id="hero-title">E-Mail, die mit Ihrem Screenreader spricht – statt gegen ihn zu arbeiten.</h1>
 <p class="lead">Mail-Tool ist ein E-Mail-Programm für Windows, das von Anfang an für die Bedienung mit NVDA, JAWS und der Windows-Sprachausgabe gebaut wurde. Jede Funktion ist mit der Tastatur erreichbar, jedes Feld hat eine Beschriftung und jede Meldung wird angesagt.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a>
 <a class="button secondary" href="/installation/">So gelingt der erste Start</a>
 </div>
 <p class="small">Für Windows 10 und 11 (64 Bit, 32 Bit und ARM) · 14 Tage kostenlos mit allen Funktionen testen · portabel, ohne Installation</p>
@@ -67,7 +67,7 @@
 </li>
 <li>
 <h3>Leertaste: weiter zur nächsten ungelesenen Mail</h3>
-<p>Ein Druck auf die Leertaste in der Nachrichtenliste – und Mail-Tool springt zur nächsten ungelesenen Nachricht. Ist der Ordner durch, geht es im nächsten Ordner und Konto weiter; Ordner und Konto werden angesagt. Kein Suchen, kein Durchklicken. <a href="/features/ordnung/">So funktioniert es</a></p>
+<p>Ein Druck auf die Leertaste in Nachrichtenliste oder Ordnerbaum – und Mail-Tool springt zur nächsten ungelesenen Nachricht. Ist der Ordner durch, geht es im nächsten Ordner und Konto weiter; Ordner und Konto werden angesagt. Kein Suchen, kein Durchklicken. <a href="/features/ordnung/">So funktioniert es</a></p>
 </li>
 <li>
 <h3>Mail-Tool sagt selbst an</h3>
@@ -102,6 +102,10 @@
 <p>Auch das Schreibfenster hat ein Hauptmenü (F10) mit allen Befehlen – Empfänger, Anhänge, Sicherheit, Rechtschreibung. Mailingliste und Hilfe gibt es unter ? im Hauptfenster.</p>
 </li>
 <li>
+<h3>Dateien per „Senden an“ verschicken</h3>
+<p>Dateien im Explorer markieren, Umschalt+F10, „Senden an“, „Mail-Tool“ – schon liegen sie als Anhang in einem neuen Senden-Fenster. Auch Strg+V aus der Zwischenablage und Entf zum Entfernen funktionieren, mit Ansage. <a href="/handbuch/senden-an-dateien-aus-dem-explorer/">So geht es</a></p>
+</li>
+<li>
 <h3>Mail aus jedem Programm</h3>
 <p>Ein Aufruf wie <code>mailtool.exe --an … --betreff … --anhang …</code> oder ein mailto:-Link öffnet ein fertig ausgefülltes Senden-Fenster. <a href="/features/kommandozeile/">So geht es</a></p>
 </li>
@@ -120,13 +124,13 @@
 <li><strong>Updates ohne Aufwand.</strong> Mail-Tool meldet sich, wenn es eine neue Version gibt, und installiert sie auf Wunsch selbst – Ihre Daten bleiben dabei unberührt. Bei signierten Installationen prüft es, dass das Update vom selben Herausgeber stammt.</li>
 </ul>
 
-<h2>Neu in Version 0.69</h2>
+<h2>Neu in Version 0.70</h2>
 <div class="card">
 <ul>
-<li>Neu: Die Leertaste springt zur nächsten ungelesenen Nachricht – über Ordner und Konten hinweg, mit Ansage von Ordner und Konto; „Keine ungelesenen Nachrichten“, wenn alles gelesen ist</li>
-<li>Sicherheit: Präparierte Nachrichten und Kalendereinladungen können Mail-Tool nicht mehr minutenlang hängen lassen; Windows-Programme starten nur noch mit vollem Pfad; Reste im Temp-Ordner räumt Mail-Tool nach einem Absturz auf</li>
-<li>Deutlich schneller bei sehr großen Ordnern (153.000 Nachrichten): „Alle Konten“ öffnen 2,7 s → 0,8 s, Ordnerbaum beim Start 1,3 s → etwa 0,1 s; Löschen und Verschieben ohne Neuladen</li>
-<li>Die Liste rollt immer zur Zeile mit dem Fokus; Ansagen für Sommerzeit-Nachrichten im Winter zeigen die richtige Uhrzeit</li>
+<li>Neu: Dateien im Explorer markieren, „Senden an → Mail-Tool“ (oder „E-Mail-Empfänger“) – und sie liegen als Anhang in einem neuen Senden-Fenster; einzuschalten unter Extras → In Windows einbinden…</li>
+<li>Neu: Strg+V fügt im Explorer kopierte Dateien als Anhang ein, Entf entfernt den gewählten Anhang, die Anhangsliste hat ein Kontextmenü</li>
+<li>Neu: Die Leertaste springt auch im Baum zur nächsten ungelesenen Nachricht; „Im Papierkorb ohne Nachfrage löschen“ als Einstellung</li>
+<li>Sicherheit: Updates prüfen jede Programmdatei im Paket auf den Herausgeber, präparierte mailto:-Adressen können keine Dateien mehr anhängen, riskante Teile von SQLite sind abgeschaltet</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Änderungen aller Versionen</a></p>
@@ -134,6 +138,11 @@
 
 <h2>Neuigkeiten</h2>
 <div class="list">
+<article class="item">
+<h3><a href="/news/version-0-70/">Mail-Tool 0.70: Senden an aus dem Explorer, Dateien einfügen, Leertaste auch im Baum</a></h3>
+<p class="meta"><time datetime="2026-12-24">24.12.2026</time></p>
+<p class="summary">Mail-Tool 0.70 ist da. Dateien lassen sich jetzt so schnell verschicken wie nie: markieren, „Senden an“, fertig. Neu: Senden an – Dateien aus dem Explorer …</p>
+</article>
 <article class="item">
 <h3><a href="/news/version-0-69/">Mail-Tool 0.69: Leertaste springt zur nächsten ungelesenen Nachricht</a></h3>
 <p class="meta"><time datetime="2026-12-23">23.12.2026</time></p>
@@ -143,11 +152,6 @@
 <h3><a href="/news/version-0-68/">Mail-Tool 0.68: Ansagen auf Knopfdruck, eigene Zeilenansage-Vorlage, mehr Sicherheit</a></h3>
 <p class="meta"><time datetime="2026-12-22">22.12.2026</time></p>
 <p class="summary">Mail-Tool 0.68 ist da. Im Mittelpunkt stehen neue Ansagen auf Tastendruck, ein eigenes Protokoll für den Konto-Assistenten und mehrere Sicherheitsverbesserungen. Neu: Ansagen auf Knopfdruck Strg …</p>
-</article>
-<article class="item">
-<h3><a href="/news/version-0-67/">Mail-Tool 0.67: Bug fixes</a></h3>
-<p class="meta"><time datetime="2026-12-21">21.12.2026</time></p>
-<p class="summary">Version 0.67 ist mit diesen Änderungen erschienen: Neu: Das automatische Abrufen einzelner Konten lässt sich pausieren und fortsetzen – Rechtsklick auf das Konto im Baum …</p>
 </article>
 
 </div>
@@ -179,7 +183,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.69 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
