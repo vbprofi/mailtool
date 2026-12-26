@@ -6,6 +6,45 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.71: Umzug von Thunderbird komplett – mit Filtern, Kalendern und allen Adressbüchern</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-71/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-71/</guid>
+<description><![CDATA[<p>Mail-Tool 0.71 ist da. Wer von Thunderbird kommt, nimmt jetzt wirklich alles mit: nicht nur Mails und Konten, sondern auch Filter, Kalender und Adressbücher aus dem Netz. Und wer will, sieht vorher genau, was mitkommt.</p>
+<h2 id="neu-erst-ansehen-dann-wahlen">Neu: Erst ansehen, dann wählen</h2>
+<p>Beim Import aus Thunderbird und beim Export dorthin zeigt Mail-Tool einen <strong>Baum mit Kästchen</strong>. Er listet alles Gefundene mit der Anzahl in Klammern: Konten, Ordner, Kennwörter, Adressbücher, Filter (einzeln), Kalender und Schlüssel. Pfeiltasten gehen durch den Baum, die Leertaste wählt aus oder ab. Dasselbe gilt für „Von Mail-Tool importieren“ und für die Datensicherung.</p>
+<h2 id="neu-filter-und-kalender-aus-thunderbird">Neu: Filter und Kalender aus Thunderbird</h2>
+<ul>
+<li><strong>Nachrichtenfilter</strong> kommen mit Bedingungen, Aktionen, Zielordner, Reihenfolge und Zustand, je Konto. Filter, die Mail-Tool nicht vollständig abbilden kann, die Nachrichten weiterleiten oder in Thunderbird nur für die Lokalen Ordner galten, sind danach ausgeschaltet; das Ergebnis nennt Filter und Grund.</li>
+<li><strong>Kalender und Termine</strong> kommen mit Serien, verschobenen und abgesagten Einzelterminen, Erinnerungen, Ort, Beschreibung, Teilnehmern und eigener Antwort – auch Termine von iCloud, Google und anderen Kalendern aus dem Netz, die Thunderbird auf dem Rechner gespeichert hat.</li>
+<li><strong>Alle Adressbücher</strong>, auch die aus dem Netz (iCloud, Google, CardDAV), mit ihren Gruppen als Listen. Weitere Mailadressen, Telefonnummern, Anschriften und der Geburtstag stehen in den Notizen.</li>
+</ul>
+<p>Auch der Weg zurück ist offen: <strong>Nach Thunderbird exportieren</strong> schreibt jetzt Filter und Kalender mit. Zur ZIP-Sicherung kommt eine Kalenderdatei (.ics), weil Thunderbird Termine nicht aus der ZIP-Datei liest.</p>
+<h2 id="neu-von-mail-tool-importieren-und-datensicherung">Neu: Von Mail-Tool importieren und Datensicherung</h2>
+<ul>
+<li>Beim Import aus einer anderen Mail-Tool-Installation lässt sich <strong>jeder Filter einzeln</strong> wählen, dazu gespeicherte Suchen, Wörterbücher, weitere Absender sowie Programmeinstellungen und Tastenbelegung (sie gelten nach dem nächsten Start).</li>
+<li>Die <strong>Datensicherung</strong> wählt per Baum, was gesichert wird, prüft die gesicherten Datenbanken und legt <code>LIESMICH-Sicherung.txt</code> mit dem Inhalt bei.</li>
+<li>Der CSV-Import im Adressbuch liest auch Dateien aus <strong>Google Kontakte</strong>; aus vCard-Dateien von iCloud und Google kommen alle Angaben mit.</li>
+</ul>
+<h2 id="behoben">Behoben</h2>
+<ul>
+<li>Zwei Personen mit derselben Mailadresse (etwa ein Ehepaar) zählte der Import als eine – der zweite Kontakt ging verloren. Jetzt werden beide angelegt.</li>
+<li>Beim Import einer .ics-Datei fehlten verschobene Einzeltermine einer Serie, und nach 500 Terminen war ohne Hinweis Schluss. Jetzt kommen verschobene und abgesagte Einzeltermine mit, bis zu 20 000 Termine.</li>
+<li>Die Ansicht „alle kommenden Termine“ kürzte bei sehr vielen Terminen vor dem Sortieren und ließ Lücken in der Liste; jetzt wird zuerst sortiert.</li>
+<li>Ein Filter, dessen Zielordner gelöscht war, verschob Nachrichten in diesen Ordner und machte sie unsichtbar. Jetzt bleibt die Nachricht, wo sie ist, und das Protokoll bekommt einen Hinweis.</li>
+<li>Beim Import aus Mail-Tool ging bei Filtern „auch in anderen Ordnern“ verloren; die Filter liefen dann nur im Posteingang.</li>
+<li>Beim Export nach Thunderbird waren „Gesendet“ und „Entwürfe“ eines IMAP-Kontos mit Leerzeichen oder Umlauten im Namen falsch angegeben.</li>
+</ul>
+<h2 id="sicherer">Sicherer</h2>
+<ul>
+<li>Ein präpariertes Thunderbird-Profil oder eine solche Sicherung konnte beim Import auf Netzwerkpfade zeigen und die Windows-Anmeldung an einen fremden Server schicken. Mail-Tool liest feste Pfade nur noch auf Laufwerken dieses Rechners oder auf derselben Freigabe wie das Profil.</li>
+<li>Eine präparierte Sicherung konnte als Signaturdatei jede Textdatei des Rechners angeben, deren Inhalt dann mit jeder Nachricht verschickt worden wäre. Aus einer Sicherung liest Mail-Tool nur noch deren eigenen Inhalt.</li>
+<li>Dateinamen von Adressbüchern führen nicht mehr aus dem Profilordner hinaus; sehr lange Terminserien halten die Oberfläche nicht mehr an; ein Zeilenumbruch im Kontonamen kann beim Export keine eigenen Zeilen in Thunderbirds Einstellungen schreiben; Fenster mit Baum nehmen nur noch eigene Einträge aus Fensternachrichten an.</li>
+</ul>
+<p>Alle Einzelheiten im <a href="/changelogs/version-0-71/">Changelog zu Version 0.71</a> und im Handbuch unter <a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a>.</p>
+]]></description>
+<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.70: Senden an aus dem Explorer, Dateien einfügen, Leertaste auch im Baum</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-70/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-70/</guid>

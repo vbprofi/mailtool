@@ -48,6 +48,7 @@
 <h1>Übernahme aus und nach Thunderbird</h1>
 <nav class="chapter-toc" aria-labelledby="kapitel-inhalt"><h2 id="kapitel-inhalt">Inhalt dieses Kapitels</h2><ul>
 <li><a href="#quelle-bzw-ziel">Quelle bzw. Ziel</a></li>
+<li><a href="#auswahl-im-baum-ab-071">Auswahl im Baum (ab 0.71)</a></li>
 <li><a href="#was-ubernommen-wird">Was übernommen wird</a></li>
 <li><a href="#thunderbird-versionen">Thunderbird-Versionen</a></li>
 <li><a href="#hinweise">Hinweise</a></li>
@@ -55,9 +56,11 @@
 <p>Im Menü <strong>Datei</strong>:</p>
 <ul>
 <li><strong>Aus Thunderbird importieren...</strong> übernimmt Konten, Ordner, Nachrichten,
-    Kennwörter, OpenPGP-Schlüssel und Adressbücher aus Thunderbird.</li>
+    Kennwörter, OpenPGP-Schlüssel, Adressbücher und ab 0.71 auch
+    Nachrichtenfilter und Kalender aus Thunderbird.</li>
 <li><strong>Nach Thunderbird exportieren...</strong> schreibt sie in ein Thunderbird-Profil
-    oder in eine Sicherung, die Thunderbird einlesen kann.</li>
+    oder in eine Sicherung, die Thunderbird einlesen kann, ab 0.71 ebenfalls mit
+    Filtern und Kalender.</li>
 </ul>
 <p>Gibt es beim ersten Start noch kein Konto, findet Mail-Tool aber ein
 Thunderbird-Profil, bietet es die Übernahme gleich an.</p>
@@ -78,9 +81,28 @@ Thunderbird-Profil, bietet es die Übernahme gleich an.</p>
 </ul>
 <p>Mit den Kästchen lässt sich der Umfang wählen: <strong>Konten und Einstellungen</strong>,
 <strong>Ordner und Nachrichten</strong>, <strong>Kennwörter</strong>, <strong>OpenPGP-Schlüssel</strong>,
-<strong>Adressbücher (Kontakte und Mailinglisten)</strong>. Vor dem
-Start zeigt eine Rückfrage, was gefunden wurde; danach läuft die Übernahme
-mit Fortschrittsanzeige und „Abbrechen“. Zum Schluss steht das Ergebnis Zeile
+<strong>Adressbücher (Kontakte und Mailinglisten)</strong>, <strong>Nachrichtenfilter</strong> und
+<strong>Kalender und Termine</strong>. <strong>Weiter...</strong> liest die Quelle und öffnet die
+Auswahl.</p>
+<h2 id="auswahl-im-baum-ab-071">Auswahl im Baum (ab 0.71)</h2>
+<p>Ein <strong>Baum</strong> mit Kästchen zeigt alles Gefundene, die <strong>Anzahl steht in
+Klammern</strong>:</p>
+<ul>
+<li>jedes <strong>Konto</strong> mit seinen Ordnern (Nachrichten), Kennwörtern und jedem
+    einzelnen Nachrichtenfilter,</li>
+<li><strong>Lokale Ordner</strong> mit Unterordnern,</li>
+<li>jedes <strong>Adressbuch</strong> (Kontakte und Listen), auch iCloud und Google,</li>
+<li>jeder <strong>Kalender</strong> (Termine), dazu OpenPGP-Schlüssel.</li>
+</ul>
+<p>Pfeil hoch/runter geht durch den Baum, Pfeil rechts/links klappt auf und zu,
+die <strong>Leertaste</strong> wählt aus oder ab; was darunter liegt, folgt. Wer einen
+Ordner auswählt, wählt sein Konto und die Ordner darüber mit aus. Am Anfang
+ist alles ausgewählt. <strong>Alle auswählen</strong> und <strong>Keine auswählen</strong> helfen bei
+wenigen Einträgen. Filter sind zugeklappt, damit der Baum kurz bleibt.</p>
+<p>Das Zählen der Nachrichten dauert bei sehr großen Profilen etwas. „Abbrechen“
+überspringt nur das Zählen; im Baum steht dann die Größe statt der Anzahl.</p>
+<p><strong>Importieren</strong> bzw. <strong>Exportieren</strong> startet die Übernahme mit
+Fortschrittsanzeige und „Abbrechen“. Zum Schluss steht das Ergebnis Zeile
 für Zeile in einem Textfeld (mit dem Screenreader lesbar).</p>
 <h2 id="was-ubernommen-wird">Was übernommen wird</h2>
 <ul>
@@ -127,16 +149,87 @@ für Zeile in einem Textfeld (mit dem Screenreader lesbar).</p>
 <li>Thunderbird ab Version 78 (Adressbücher als <code>.sqlite</code>-Dateien), auch
     über eine Sicherung (ZIP). Ältere Adressbücher (<code>.mab</code>, bis Thunderbird
     68) und Netzwerk-Adressbücher (LDAP) nennt das Ergebnis, übernimmt sie
-    aber nicht; von CardDAV-Adressbüchern wird die Kopie auf dem Rechner
-    gelesen.</li>
+    aber nicht.</li>
+<li><strong>iCloud, Google und andere Adressbücher aus dem Netz</strong> (CardDAV, in
+    Thunderbird unter „Neues Adressbuch“ eingerichtet): Mail-Tool liest die
+    Kopie, die Thunderbird auf dem Rechner hält, also den zuletzt geladenen
+    Stand. Danach gibt es keinen Abgleich mehr mit iCloud oder Google.
+    Gruppen werden zu Listen (ab 0.71).</li>
+<li>Ein Kontakt hat im Mail-Tool zwei Mailadressen, drei Telefonnummern, eine
+    Anschrift und eine Webseite. Alles Weitere und der Geburtstag stehen ab
+    0.71 in den Notizen.</li>
+<li>Adressbücher der Erweiterung <strong>CardBook</strong> liest Mail-Tool nicht; das
+    Ergebnis weist darauf hin. Bitte dort als vCard-Datei exportieren und im
+    Adressbuch über Datei → Importieren einlesen.</li>
+</ul>
+</li>
+<li><strong>Nachrichtenfilter</strong> (ab 0.71) von IMAP- und POP3-Konten und
+    den Lokalen Ordnern, zu finden unter Extras → Filter:<ul>
+<li>Übernommen werden Name, Reihenfolge, ein- oder ausgeschaltet, Konto,
+    „alle“ oder „mindestens eine Bedingung“, automatisch und von Hand.</li>
+<li>Bedingungen: Betreff, Von, An, Kopie, alle Adressen, Text, beliebige
+    Kopfzeilen, Datum, Größe, Alter, Anhänge, Junk, gelesen, Stern,
+    Schlagwörter 1 bis 5, „ist im Adressbuch“ (gilt im Mail-Tool für alle
+    Adressbücher), „Alle Nachrichten“.</li>
+<li>Aktionen: verschieben, kopieren (fehlende Ordner entstehen), löschen, als
+    gelesen oder ungelesen markieren, Stern, Schlagwörter 1 bis 5, Junk,
+    weiterleiten, Filterausführung beenden.</li>
+<li>Zielordner auf einem <strong>IMAP-Server</strong> kennt das Mail-Tool erst nach dem
+    ersten Abgleich. Bis dahin steht beim Filter „Ordner noch nicht vom
+    Server geladen“, und er läuft nicht; danach findet er seinen Ordner von
+    selbst.</li>
+<li><strong>Ausgeschaltet</strong> kommen Filter an, bei denen ein Teil nicht möglich ist
+    (z. B. Suchmuster, Priorität, eigene Schlagwörter, Antwort mit Vorlage,
+    Erweiterungen), die Nachrichten weiterleiten oder die in Thunderbird nur
+    für die Lokalen Ordner galten. So trifft kein Filter mehr Nachrichten als
+    vorher, und nichts geht ungeprüft nach draußen. Das Ergebnis nennt jeden
+    dieser Filter mit Grund. Bitte prüfen und mit der Leertaste einschalten.</li>
+<li>Virtuelle Ordner (gespeicherte Suchen) nennt das Ergebnis nur.</li>
+<li>Laufen Thunderbird und Mail-Tool für dasselbe Konto weiter nebeneinander,
+    wenden beide ihre Filter an.</li>
+<li><strong>Export:</strong> Die Filter kommen in Thunderbird zu den vorhandenen dazu, auch
+    bei Konten, die es dort schon gibt; gleichnamige bleiben, wie sie sind.
+    Ein Filter für „alle Konten“ steht danach bei jedem Konto. Was Thunderbird
+    nicht kennt, steht mit Grund im Ergebnis, der Filter ist dann
+    ausgeschaltet; ebenso jeder, der Nachrichten weiterleitet.</li>
+</ul>
+</li>
+<li><strong>Kalender und Termine</strong> (ab 0.71): alle eingeschalteten
+    Kalender, die eigenen und die aus dem Netz (iCloud, Google, CalDAV,
+    abonnierte .ics-Kalender).<ul>
+<li>Übernommen werden Titel, Zeit, ganztägig, Ort, Beschreibung mit Webadresse,
+    Serien mit Ausnahmen, Erinnerung, Status, Organisator, Teilnehmer und die
+    eigene Antwort. Ein verschobener Einzeltermin einer Serie wird ein eigener
+    Termin, der ursprüngliche Tag entfällt.</li>
+<li>Mail-Tool hat einen einzigen Kalender: Alle Termine kommen dorthin.</li>
+<li>Kalender aus dem Netz sind auf dem Stand, den Thunderbird zuletzt geladen
+    hat. Hat Thunderbird nichts gespeichert, sagt das Ergebnis, wie man die
+    „Offline-Unterstützung“ einschaltet. Einen Abgleich mit iCloud oder Google
+    gibt es danach nicht.</li>
+<li>Aufgaben und in Thunderbird ausgeschaltete Kalender nennt das Ergebnis,
+    übernimmt sie aber nicht.</li>
+<li>Für vergangene Termine kommt keine Erinnerung nach.</li>
+<li><strong>Export:</strong> Die Termine kommen in Thunderbird in einen eigenen Kalender
+    „Mail-Tool“. Was dort schon in einem anderen Kalender steht, wird nicht
+    doppelt angelegt; ein weiterer Export bringt den Kalender auf den neuen
+    Stand.</li>
+<li>Bei der <strong>Sicherung (ZIP)</strong> liest Thunderbird den Kalender nicht mit ein.
+    Mail-Tool legt deshalb die Datei <code>&lt;Name&gt;-Kalender.ics</code> daneben. Bitte nach
+    dem Import in Thunderbird über <strong>Termine und Aufgaben → Importieren</strong>
+    einlesen.</li>
 </ul>
 </li>
 </ul>
 <p>Vorhandenes bleibt unverändert: Konten mit gleichem Server und Benutzer
 werden nicht doppelt angelegt, schon vorhandene Nachrichten (gleiche
-Message-ID im selben Ordner) nicht doppelt gespeichert. Beim Export in ein
+Message-ID im selben Ordner) nicht doppelt gespeichert. Einen Filter gleichen
+Namens im selben Konto lässt ein weiterer Import, wie er ist; Termine mit
+gleicher Kennung bringt er auf den neuen Stand, Ihre Erinnerung bleibt dabei
+erhalten. Beim Export in ein
 vorhandenes Profil sichert Mail-Tool die bisherigen Einstellungen als
-<code>prefs-vor-mailtool-&lt;Datum&gt;.js</code> im Profilordner.</p>
+<code>prefs-vor-mailtool-&lt;Datum&gt;.js</code> im Profilordner, ab 0.71 ebenso die
+bisherigen Filter (<code>msgFilterRules-vor-mailtool-&lt;Datum&gt;.dat</code> im Ordner des
+Kontos) und Kalender (<code>calendar-data\local-vor-mailtool-&lt;Datum&gt;.sqlite</code>).</p>
 <h2 id="thunderbird-versionen">Thunderbird-Versionen</h2>
 <ul>
 <li><strong>bis 57</strong>: Kennwörter in <code>key3.db</code> mit <code>signons.sqlite</code> bzw.
@@ -207,7 +300,7 @@ vorhandenes Profil sichert Mail-Tool die bisherigen Einstellungen als
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

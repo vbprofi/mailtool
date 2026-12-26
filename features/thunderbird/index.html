@@ -53,14 +53,21 @@
 <li><strong>Ordner und Nachrichten</strong> samt Unterordnern und dem Status gelesen und beantwortet</li>
 <li><strong>Kennwörter</strong> – auch mit Thunderbird-Hauptpasswort</li>
 <li><strong>OpenPGP-Schlüssel</strong> mit der Akzeptanz fremder Schlüssel</li>
-<li><strong>Adressbücher</strong> mit Kontakten und Mailinglisten</li>
+<li><strong>Adressbücher</strong> mit Kontakten und Mailinglisten – ab Version 0.71 alle, auch die aus dem Netz (iCloud, Google, CardDAV), mit ihren Gruppen als Listen</li>
+<li><strong>Nachrichtenfilter</strong> (ab 0.71) mit Bedingungen, Aktionen, Zielordner, Reihenfolge und Zustand, je Konto</li>
+<li><strong>Kalender und Termine</strong> (ab 0.71) samt Serien, verschobenen und abgesagten Einzelterminen, Erinnerungen, Teilnehmern und eigener Antwort – auch Kalender von iCloud, Google und anderen aus dem Netz, soweit Thunderbird sie auf dem Rechner gespeichert hat</li>
 </ul>
+<h2 id="erst-ansehen-dann-wahlen">Erst ansehen, dann wählen</h2>
+<p>Vor dem Import und vor dem Export zeigt Mail-Tool seit Version 0.71 einen <strong>Baum mit Kästchen</strong>. Er listet alles Gefundene mit der <strong>Anzahl in Klammern</strong>: Konten mit Ordnern, Kennwörtern und jedem Filter einzeln, Lokale Ordner, Adressbücher, Kalender und Schlüssel. Pfeiltasten gehen durch den Baum, rechts und links klappen auf und zu, die Leertaste wählt aus oder ab, der Screenreader sagt jeweils „aktiviert“ oder „nicht aktiviert“. So nehmen Sie genau das mit, was Sie wollen – und sehen vorher, wie viel es ist.</p>
+<p><strong>Filter, die sich nicht eins zu eins übertragen lassen</strong>, die Nachrichten weiterleiten oder in Thunderbird nur für die Lokalen Ordner galten, kommen ausgeschaltet an; das Ergebnis nennt Filter und Grund. Nichts läuft also heimlich anders als früher.</p>
 <p>Mail-Tool findet installierte Thunderbird-Profile und Thunderbird Portable selbst – auch auf USB-Sticks. Ebenso liest es eine Thunderbird-Sicherung als ZIP-Datei. Unterstützt werden Profile von sehr alten Versionen (mit Enigmail) bis zu den aktuellen.</p>
 <h2 id="in-beide-richtungen">In beide Richtungen</h2>
-<p><strong>Datei → Nach Thunderbird exportieren</strong> schreibt Konten, Ordner, Nachrichten, Kennwörter, Schlüssel und Adressbücher in ein Thunderbird-Profil oder eine Sicherung. Sie gehen also kein Risiko ein: Ihre Daten bleiben nie in Mail-Tool gefangen. Der Export nach Thunderbird funktioniert sogar ohne Lizenz.</p>
+<p><strong>Datei → Nach Thunderbird exportieren</strong> schreibt Konten, Ordner, Nachrichten, Kennwörter, Schlüssel, Adressbücher und seit Version 0.71 auch Filter und Kalender in ein Thunderbird-Profil oder eine Sicherung. Zur ZIP-Sicherung kommt eine Kalenderdatei (.ics), weil Thunderbird Termine nicht aus der ZIP-Datei liest. Die Ordner „Gesendet“ und „Entwürfe“ eines IMAP-Kontos schreibt Mail-Tool so, wie Thunderbird sie erwartet – auch mit Leerzeichen und Umlauten im Namen. Sie gehen also kein Risiko ein: Ihre Daten bleiben nie in Mail-Tool gefangen. Der Export nach Thunderbird funktioniert sogar ohne Lizenz.</p>
 <h2 id="von-mail-tool-zu-mail-tool">Von Mail-Tool zu Mail-Tool</h2>
 <p>Neuer PC, zweiter USB-Stick oder eine weitere Installation? <strong>Datei → Von Mail-Tool importieren…</strong> übernimmt aus einer anderen Mail-Tool-Installation genau das, was Sie in einer Liste mit Kästchen auswählen: Konten mit allen Einstellungen, Ordner mit Nachrichten (samt gelesen, Stern und Schlagwörtern), Zugangsdaten, Adressbücher, OpenPGP-Schlüssel, Filter, Textbausteine, Kalender, Wiedervorlagen, Ansage-Einstellungen und den Lernstand des Junk-Filters. Vorher prüft Mail-Tool die Daten und sagt, was es gefunden hat – auch bei älteren Versionen. Die andere Installation bleibt unverändert, und der nächste Abruf lädt nichts doppelt.</p>
-<p>Seit Version 0.65 zeigt „Von Mail-Tool importieren“ alles als <strong>Baum mit Kästchen</strong>: Jedes Konto mit seinen Ordnern und Unterordnern, darunter „Lokale Ordner“ und „Weitere Daten“. Die Leertaste wählt aus oder ab, der Screenreader sagt „aktiviert“ bzw. „nicht aktiviert“; ein Konto schaltet seine Ordner mit.</p>
+<p>Auch „Von Mail-Tool importieren“ zeigt alles als <strong>Baum mit Kästchen</strong>: Jedes Konto mit seinen Ordnern und Unterordnern, darunter „Lokale Ordner“ und „Weitere Daten“. Seit Version 0.71 lässt sich jeder <strong>Filter einzeln</strong> wählen, dazu gespeicherte Suchen, Wörterbücher, weitere Absender sowie Programmeinstellungen und Tastenbelegung (sie gelten nach dem nächsten Start); die Anzahl steht bei jedem Eintrag in Klammern.</p>
+<h2 id="adressbuch-auch-aus-google-und-icloud">Adressbuch: auch aus Google und iCloud</h2>
+<p>Der CSV-Import liest seit Version 0.71 auch Dateien aus <strong>Google Kontakte</strong>; aus vCard-Dateien von iCloud und Google kommen alle Angaben mit. Weitere Mailadressen, Telefonnummern, Anschriften und der Geburtstag landen in den Notizen. Zwei Personen mit derselben Mailadresse – etwa ein Ehepaar – legt der Import jetzt beide an.</p>
 <h2 id="mails-aus-dateien-ubernehmen">Mails aus Dateien übernehmen</h2>
 <p>Liegen Ihre Nachrichten als <strong>.eml-Dateien</strong> in einem Ordner – aus einem anderen Programm gespeichert, aus Thunderbird exportiert oder aus einer Sicherung –, hilft ab Version 0.65 <strong>Datei → Mails aus Dateisystem importieren…</strong>:</p>
 <ol>
@@ -98,7 +105,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

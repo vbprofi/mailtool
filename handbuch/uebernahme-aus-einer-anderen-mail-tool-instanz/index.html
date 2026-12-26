@@ -86,10 +86,17 @@ Installation bleibt unverändert; ihre Dateien werden nur gelesen.</p>
 <li>jedes <strong>Adressbuch</strong> mit Kontakten und Verteilerlisten,</li>
 <li><strong>OpenPGP-Schlüssel</strong> (öffentliche und geheime) mit Akzeptanz und
       Zuordnungen,</li>
-<li><strong>Nachrichtenfilter</strong>, <strong>Textbausteine</strong>, <strong>Kalender</strong>,
-      <strong>Wiedervorlagen</strong>, <strong>Einstellungen des Ansage-Managers</strong>,
-      <strong>Zertifikatsausnahmen</strong> und der <strong>Lernstand des Junk-Filters</strong>.</li>
+<li>jeden <strong>Nachrichtenfilter</strong> einzeln (ab 0.71) mit seinem Konto; steht
+      „leitet Nachrichten weiter an ...“ dabei, bitte die Adresse prüfen,</li>
+<li><strong>Textbausteine</strong>, <strong>Kalender</strong>, <strong>Wiedervorlagen</strong>, <strong>Einstellungen des
+      Ansage-Managers</strong>, <strong>Zertifikatsausnahmen</strong> und der <strong>Lernstand des
+      Junk-Filters</strong>,</li>
+<li>ab 0.71 <strong>Gespeicherte Suchen</strong>, <strong>Wörterbücher</strong> und
+      <strong>Programmeinstellungen und Tastenbelegung</strong>. Einstellungen sind nur
+      vorgewählt, wenn es hier noch kein Konto gibt.</li>
 </ul>
+<p>Ab 0.71 steht bei jedem Eintrag die <strong>Anzahl in Klammern</strong>, z. B.
+  „Posteingang (120 Nachrichten)“ oder „Kalender (4 Termine)“.</p>
 <p>Ein Ordner braucht sein Konto und seine übergeordneten Ordner: Wer einen
   Ordner auswählt, wählt diese mit aus; wer ein Konto oder einen Ordner
   abwählt, wählt die Ordner darunter mit ab. Ein Konto, das es hier schon
@@ -125,8 +132,12 @@ Installation bleibt unverändert; ihre Dateien werden nur gelesen.</p>
     übersprungen (der Bericht nennt die Zahl).</li>
 <li>Wiedervorlagen werden nur zu übernommenen Nachrichten übernommen.</li>
 <li>S/MIME-Zertifikate liegen im Zertifikatsspeicher von Windows und stehen
-    beiden Instanzen schon zur Verfügung. Programmeinstellungen
-    (<code>mailtool.ini</code>, z. B. Klänge und Tastenkürzel) werden nicht übernommen.</li>
+    beiden Instanzen schon zur Verfügung.</li>
+<li><strong>Programmeinstellungen und Tastenbelegung</strong> (ab 0.71) ersetzen die
+    hiesigen und gelten <strong>nach dem nächsten Start</strong>. Ordnerangaben,
+    Update-Adresse, eigene Klangdateien und Schutzeinstellungen bleiben, wie
+    sie hier sind.</li>
+<li>Weitere Absender (Identitäten) kommen ab 0.71 mit ihrem Konto mit.</li>
 </ul>
 
 <nav class="pager" aria-label="Weitere Einträge">
@@ -153,7 +164,7 @@ Installation bleibt unverändert; ihre Dateien werden nur gelesen.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Version 0.71 – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="version-0-71">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/" aria-current="page">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/changelogs/">Changelog</a></p>
+<h1>Version 0.71</h1>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Thunderbird-Import und -Export mit Baum und Kästchen – Konten, Ordner, Kennwörter, Adressbücher, Filter (einzeln), Kalender und Schlüssel samt Anzahl wählbar</li>
+<li>Neu: Nachrichtenfilter und Kalender aus Thunderbird übernehmen, auch Termine von iCloud und Google; alle Adressbücher mit Gruppen als Listen; Export nach Thunderbird mit Filtern und Kalender</li>
+<li>Neu: „Von Mail-Tool importieren“ mit einzelnen Filtern, gespeicherten Suchen, Wörterbüchern und Einstellungen; Datensicherung mit Auswahl, Prüfung der Datenbanken und <code>LIESMICH-Sicherung.txt</code></li>
+<li>Neu: CSV aus Google Kontakte, vCard von iCloud und Google vollständig; behoben: zwei Personen mit einer Adresse, verschobene Einzeltermine, Filter mit gelöschtem Zielordner; mehr Schutz vor präparierten Profilen und Sicherungen</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Aus Thunderbird importieren und Nach Thunderbird exportieren: Vor dem Start zeigt ein <strong>Baum mit Kästchen</strong> alles Gefundene mit der Anzahl in Klammern: Konten, Ordner, Kennwörter, Adressbücher, Filter (einzeln), Kalender und Schlüssel. Die Leertaste wählt aus oder ab.</li>
+<li><strong>Neu:</strong> Nach Thunderbird exportieren: <strong>Filter und Kalender</strong> werden mit übertragen. Zur ZIP-Sicherung kommt eine Kalenderdatei (.ics), weil Thunderbird Termine nicht aus der ZIP-Datei liest.</li>
+<li><strong>Neu:</strong> Von Mail-Tool importieren: jeder Filter einzeln wählbar, dazu gespeicherte Suchen, Wörterbücher, weitere Absender sowie Programmeinstellungen und Tastenbelegung; Anzahl in Klammern bei jedem Eintrag.</li>
+<li><strong>Neu:</strong> Datensicherung: Ein Baum wählt, was gesichert wird; die gesicherten Datenbanken werden geprüft, und <code>LIESMICH-Sicherung.txt</code> nennt den Inhalt.</li>
+<li><strong>Neu:</strong> Aus Thunderbird importieren: <strong>Nachrichtenfilter</strong> werden übernommen: Bedingungen, Aktionen, Zielordner, Reihenfolge und Zustand, je Konto. Filter, die das Mail-Tool nicht vollständig abbilden kann, die Nachrichten weiterleiten oder in Thunderbird nur für die Lokalen Ordner galten, sind danach ausgeschaltet; das Ergebnis nennt Filter und Grund.</li>
+<li><strong>Neu:</strong> Aus Thunderbird importieren: <strong>Kalender und Termine</strong> werden übernommen, auch die Termine von iCloud, Google und anderen Kalendern aus dem Netz, die Thunderbird auf dem Rechner gespeichert hat. Mit Serien, verschobenen und abgesagten Einzelterminen, Erinnerungen, Ort, Beschreibung, Teilnehmern und eigener Antwort.</li>
+<li><strong>Neu:</strong> Aus Thunderbird importieren: <strong>Alle Adressbücher</strong>, auch die aus dem Netz (iCloud, Google, CardDAV) mit ihren Gruppen als Listen. Weitere Mailadressen, Telefonnummern, Anschriften und der Geburtstag stehen in den Notizen.</li>
+<li><strong>Neu:</strong> Adressbuch: Der CSV-Import liest auch Dateien aus <strong>Google Kontakte</strong>; aus vCard-Dateien von iCloud und Google kommen alle Angaben mit.</li>
+<li><strong>Fehler:</strong> Zwei Personen mit derselben Mailadresse (z. B. ein Ehepaar) hatte der Import als eine gezählt, was den zweiten Kontakt verlor. <strong>Behoben:</strong> legt beide an.</li>
+<li><strong>Fehler:</strong> Beim Import einer .ics-Datei hatte Mail-Tool verschobene Einzeltermine einer Serie weggelassen und nach 500 Terminen ohne Hinweis aufgehört, was fehlende und falsche Termine verursacht hat. <strong>Behoben:</strong> übernimmt verschobene und abgesagte Einzeltermine und bis zu 20 000 Termine.</li>
+<li><strong>Fehler:</strong> Bei sehr vielen Terminen hatte die Ansicht „alle kommenden Termine“ vor dem Sortieren gekürzt, was Lücken mitten in der Liste verursacht hätte. <strong>Behoben:</strong> sortiert zuerst und liest für die Erinnerungen nur noch die Termine, die fällig sein können.</li>
+<li><strong>Fehler:</strong> Ein Filter, dessen Zielordner es nicht mehr gab, hatte Nachrichten in diesen gelöschten Ordner verschoben, was sie unsichtbar gemacht hat. <strong>Behoben:</strong> lässt die Nachricht, wo sie ist, und schreibt einen Hinweis ins Protokoll.</li>
+<li><strong>Fehler:</strong> Von Mail-Tool importieren hatte bei Filtern die Einstellung „auch in anderen Ordnern“ weggelassen, was Filter nur noch im Posteingang laufen ließ. <strong>Behoben:</strong> übernimmt die Einstellung.</li>
+<li><strong>Fehler:</strong> Nach Thunderbird exportieren hatte die Ordner „Gesendet“ und „Entwürfe“ eines IMAP-Kontos mit Leerzeichen oder Umlauten im Namen falsch oder gar nicht angegeben, was Thunderbird nach eigenen Ordnern suchen ließ. <strong>Behoben:</strong> schreibt die Namen so, wie Thunderbird sie erwartet.</li>
+<li><strong>Fehler:</strong> Sicherheit: Ein Zeilenumbruch im Kontonamen hatte beim Export eigene Zeilen in die Einstellungen von Thunderbird schreiben können. <strong>Behoben:</strong> schreibt den Namen immer in eine Zeile.</li>
+<li><strong>Fehler:</strong> Sicherheit: Fenster mit Baum hatten einen Zeiger aus einer Fensternachricht ungeprüft verwendet, was ein anderes Programm zum Absturz des Mail-Tools hätte nutzen können. <strong>Behoben:</strong> nimmt nur eigene Einträge an.</li>
+<li><strong>Fehler:</strong> Sicherheit: Ein präpariertes Thunderbird-Profil oder eine solche Sicherung hatte beim Import auf Netzwerkpfade zeigen können (Ordner eines Kontos, Signaturdatei), was die Windows-Anmeldung an einen fremden Server verursacht hätte. <strong>Behoben:</strong> liest feste Pfade nur auf Laufwerken dieses Rechners oder auf derselben Freigabe wie das Profil.</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine präparierte Sicherung (ZIP) hatte als Signaturdatei jede Textdatei dieses Rechners angeben können; ihr Inhalt wäre mit jeder Nachricht des neuen Kontos verschickt worden. <strong>Behoben:</strong> liest aus einer Sicherung nur deren eigenen Inhalt und nennt übergangene Signaturdateien.</li>
+<li><strong>Fehler:</strong> Sicherheit: Der Dateiname eines Adressbuchs hatte aus dem Profilordner hinausführen können. <strong>Behoben:</strong> Import und Export machen jetzt: verwenden nur Dateien im Profilordner selbst.</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine präparierte Kalenderdatei mit sehr langen Serien hatte die Oberfläche beim Import lange anhalten können. <strong>Behoben:</strong> schätzt das Ende sehr langer Serien nur ab, statt jeden Termin auszurechnen.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="next" href="/changelogs/version-0-70/">Ältere Version: Version 0.70</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

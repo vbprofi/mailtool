@@ -46,10 +46,10 @@
 <h1>Mail-Tool herunterladen</h1>
 
 <section class="download-box" aria-labelledby="dl-title">
-<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.70</h2>
+<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.71</h2>
 <p>Ein ZIP-Paket für alle Windows-Rechner – darin die Programme für 64-Bit-, 32-Bit- und ARM-Windows, die Anleitung und die Nutzungsbedingungen.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.70)</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.71)</a>
 </div>
 <p class="small">Der Link führt immer zur neuesten Version auf GitHub. Ältere Versionen und die SHA-256-Prüfsummen finden Sie auf der <a href="https://github.com/vbprofi/mailtool/releases">Release-Seite bei GitHub</a>.</p>
 </section>
@@ -79,7 +79,7 @@
 </ul>
 <p>Wie es nach dem Herunterladen weitergeht, steht Schritt für Schritt unter <a href="/installation/">Installation und erster Start</a>.</p>
 
-<h2>Alle Funktionen von Mail-Tool 0.70</h2>
+<h2>Alle Funktionen von Mail-Tool 0.71</h2>
 
 <h3>Bedienung und Barrierefreiheit</h3>
 <ul>
@@ -185,18 +185,20 @@
 <li><a href="/handbuch/instanzpruefung-und-mehrere-mail-tools/">Instanzprüfung</a>: zwei Mail-Tools mit demselben Datenordner sind ausgeschlossen; auf Wunsch laufen mehrere Mail-Tools aus verschiedenen Ordnern parallel</li>
 <li>drei Arten der Ablage: Einzeldateien, SQLite oder mbox wie Thunderbird – jederzeit umstellbar, auch für die lokalen Ordner</li>
 <li>„Datenbanken bereinigen“: prüft und verdichtet alle Datenbanken und mbox-Dateien und zeigt, wie viel Platz frei wurde</li>
+<li><a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Thunderbird-Import und -Export</a> mit Baum und Kästchen und Anzahl: Konten, Ordner, Kennwörter, Adressbücher (auch iCloud, Google, CardDAV), Nachrichtenfilter einzeln, Kalender und Schlüssel – in beide Richtungen, auch Filter und Kalender zurück</li>
+<li>Adressbuch-Import aus Google Kontakte (CSV) sowie vCard von iCloud und Google mit allen Angaben</li>
+<li>Datensicherung mit Auswahl, Prüfung der Datenbanken und <code>LIESMICH-Sicherung.txt</code></li>
 <li><a href="/handbuch/mails-aus-dem-dateisystem-importieren/">Mails aus dem Dateisystem importieren</a>: Ordner mit .eml-Dateien samt Unterordnern als Baum mit Kästchen wählen und in lokalen Ordnern oder einem Konto nachbauen</li>
-<li><a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Von Mail-Tool importieren</a> (als Baum mit Kästchen): Konten, Nachrichten, Zugangsdaten, Adressbücher, Schlüssel, Filter, Kalender und mehr aus einer anderen Mail-Tool-Installation übernehmen, z. B. vom USB-Stick oder alten PC</li>
-<li><a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Übernahme aus und nach Thunderbird</a>: Konten, Ordner, Nachrichten, Kennwörter, OpenPGP-Schlüssel und Adressbücher</li>
+<li><a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Von Mail-Tool importieren</a> (als Baum mit Kästchen): Konten, Nachrichten, Zugangsdaten, Adressbücher, Schlüssel, einzelne Filter, gespeicherte Suchen, Wörterbücher, Kalender, Einstellungen und mehr aus einer anderen Mail-Tool-Installation übernehmen, z. B. vom USB-Stick oder alten PC</li>
 <li>automatische <a href="/handbuch/programm-updates/">Programm-Updates</a> mit Prüfsumme, Sicherung der alten Version und – bei signierter Installation – Prüfung, dass das Update mit demselben Zertifikat signiert ist</li>
 </ul>
 
-<h2>Neu in Version 0.70</h2>
+<h2>Neu in Version 0.71</h2>
 <ul>
-<li>Neu: Dateien im Explorer markieren, „Senden an → Mail-Tool“ (oder „E-Mail-Empfänger“) – und sie liegen als Anhang in einem neuen Senden-Fenster; einzuschalten unter Extras → In Windows einbinden…</li>
-<li>Neu: Strg+V fügt im Explorer kopierte Dateien als Anhang ein, Entf entfernt den gewählten Anhang, die Anhangsliste hat ein Kontextmenü</li>
-<li>Neu: Die Leertaste springt auch im Baum zur nächsten ungelesenen Nachricht; „Im Papierkorb ohne Nachfrage löschen“ als Einstellung</li>
-<li>Sicherheit: Updates prüfen jede Programmdatei im Paket auf den Herausgeber, präparierte mailto:-Adressen können keine Dateien mehr anhängen, riskante Teile von SQLite sind abgeschaltet</li>
+<li>Neu: Thunderbird-Import und -Export mit Baum und Kästchen – Konten, Ordner, Kennwörter, Adressbücher, Filter (einzeln), Kalender und Schlüssel samt Anzahl wählbar</li>
+<li>Neu: Nachrichtenfilter und Kalender aus Thunderbird übernehmen, auch Termine von iCloud und Google; alle Adressbücher mit Gruppen als Listen; Export nach Thunderbird mit Filtern und Kalender</li>
+<li>Neu: „Von Mail-Tool importieren“ mit einzelnen Filtern, gespeicherten Suchen, Wörterbüchern und Einstellungen; Datensicherung mit Auswahl, Prüfung der Datenbanken und `LIESMICH-Sicherung.txt`</li>
+<li>Neu: CSV aus Google Kontakte, vCard von iCloud und Google vollständig; behoben: zwei Personen mit einer Adresse, verschobene Einzeltermine, Filter mit gelöschtem Zielordner; mehr Schutz vor präparierten Profilen und Sicherungen</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Versionen im Changelog</a></p>
@@ -219,7 +221,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.70 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
