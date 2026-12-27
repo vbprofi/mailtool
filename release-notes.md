@@ -1,3 +1,7 @@
-Mail-Tool 0.72.0
+Mail-Tool 0.73.0
 
-- Neu RSS-Tool als eigenständige Anwendung für RSS-Feeds und Podcasts
+- Neu: Extras → In Windows einbinden...: Mail-Tool lässt sich als Standard-E-Mail-Programm anmelden, für E-Mail-Links (mailto:) im Browser und für .eml-Dateien. Mail-Tool öffnet dazu die passende Seite der Windows-Einstellungen und zeigt, welches Programm zurzeit eingestellt ist.
+- Neu: Datensicherung: RSS-Tool steht als eigener Eintrag im Baum, mit der Zahl der Abos und Beiträge. Gesichert werden seine Datenbank und rsstool.ini, auch wenn die Datenbank in einem anderen Ordner liegt.
+- Bug: Datensicherung: Die Datenbank von RSS-Tool hatte Mail-Tool nur als Datei kopiert, was bei geöffnetem RSS-Tool eine unbrauchbare Kopie hätte verursachen können. Fix: Mail-Tool sichert sie jetzt als stimmige Momentaufnahme und prüft sie, auch während RSS-Tool läuft.
+- Bug: Datensicherung: War eine Datenbank dauerhaft von einem anderen Programm gesperrt oder lag nach einem Absturz noch ein Journal daneben, hatte die Sicherung sie roh kopiert, was eine unvollständige Kopie hätte verursachen können. Fix: Mail-Tool meldet die gesperrte Datei bzw. stellt die Kopie mit dem Journal wieder her; das Original bleibt unverändert.
+- Bug: Sicherheit: Eine präparierte mailto:-Adresse mit Anführungszeichen hatte eine Nachrichten-Datei von einem fremden Server öffnen lassen können, was die Windows-Anmeldung dorthin verursacht hätte. Fix: Mail-Tool übernimmt zusammen mit einem E-Mail-Link keine Dateien und keine weiteren Angaben.
