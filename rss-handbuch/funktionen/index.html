@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Funktionen – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="funktionen">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/rss-tool/" aria-current="page">RSS-Tool</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/rss-handbuch/">RSS-Tool-Handbuch</a></p>
+<h1>Funktionen</h1>
+<nav class="chapter-toc" aria-labelledby="kapitel-inhalt"><h2 id="kapitel-inhalt">Inhalt dieses Kapitels</h2><ul>
+<li><a href="#datei">Datei</a></li>
+<li><a href="#datenordner-neu-in-013">Datenordner (neu in 0.13)</a></li>
+<li><a href="#bearbeiten-neu-in-013">Bearbeiten (neu in 0.13)</a></li>
+<li><a href="#ansicht-sortieren-nach-neu-in-013">Ansicht → Sortieren nach (neu in 0.13)</a></li>
+<li><a href="#ansicht-spalten-und-sortierung-neu-in-014">Ansicht → Spalten und Sortierung (neu in 0.14)</a></li>
+<li><a href="#spaltenuberschriften-ab-014">Spaltenüberschriften (ab 0.14)</a></li>
+<li><a href="#abos-importieren-und-exportieren-neu-in-013">Abos importieren und exportieren (neu in 0.13)</a></li>
+<li><a href="#gemerkte-ansicht-neu-in-011">Gemerkte Ansicht (neu in 0.11)</a></li>
+<li><a href="#gemerkter-eintrag-je-knoten-neu-in-012">Gemerkter Eintrag je Knoten (neu in 0.12)</a></li>
+<li><a href="#fokus-nach-dem-loschen-ab-011-gehartet">Fokus nach dem Löschen (ab 0.11 gehärtet)</a></li>
+<li><a href="#abonnements">Abonnements</a></li>
+<li><a href="#suche">Suche</a></li>
+<li><a href="#extras">Extras</a></li>
+<li><a href="#hilfe-menu">Hilfe-Menü (?)</a></li>
+<li><a href="#homepage-ab-016-im-viewer">Homepage (ab 0.16 im Viewer)</a></li>
+<li><a href="#mailingliste-ab-016-uber-das-mail-tool">Mailingliste (ab 0.16 über das Mail-Tool)</a></li>
+<li><a href="#datenbankstatistik">Datenbankstatistik</a></li>
+<li><a href="#viewer-erweitert-in-013">Viewer (erweitert in 0.13)</a></li>
+<li><a href="#cookies-neu-in-013">Cookies (neu in 0.13)</a></li>
+<li><a href="#ansagen-neu-in-013">Ansagen (neu in 0.13)</a></li>
+<li><a href="#papierkorb">Papierkorb</a></li>
+<li><a href="#klange-erweitert-in-013">Klänge (erweitert in 0.13)</a></li>
+<li><a href="#infobereich-systray">Infobereich (Systray)</a></li>
+<li><a href="#offline">Offline</a></li>
+<li><a href="#stumm">Stumm</a></li>
+<li><a href="#aktualisierung-neu-in-013">Aktualisierung (neu in 0.13)</a></li>
+<li><a href="#einzelinstanz-neu-in-013">Einzelinstanz (neu in 0.13)</a></li>
+<li><a href="#mediaplayer">Mediaplayer</a></li>
+<li><a href="#podcasts">Podcasts</a></li>
+<li><a href="#inhalt-von-der-webseite-neu-in-09">Inhalt von der Webseite (neu in 0.9)</a></li>
+<li><a href="#ordner-neu-in-08">Ordner (neu in 0.8)</a></li>
+<li><a href="#einstellungen">Einstellungen</a></li>
+</ul></nav>
+<h2 id="datei">Datei</h2>
+<p>Datenbank neu anlegen, öffnen, schließen; Abos importieren und
+exportieren; Beenden. Die zuletzt verwendete Datenbank wird beim Start wieder
+geöffnet. Beim allerersten Start legt das Programm <code>data\rsstool\rsstool.rssdb</code> an.</p>
+<h2 id="datenordner-neu-in-013">Datenordner (neu in 0.13)</h2>
+<p>Alles liegt unter <code>data\rsstool</code> im Ordner des
+Programms: Datenbank, Protokoll (<code>logs</code>), Profil der HTML-Ansicht
+(<code>webview2</code>). Liegt die Datenbank aus einer älteren Version woanders, bietet
+das Programm beim ersten Start einmal an, sie dorthin zu verschieben. Bei
+„Nein“ bleibt sie, wo sie ist.</p>
+<h2 id="bearbeiten-neu-in-013">Bearbeiten (neu in 0.13)</h2>
+<ul>
+<li><em>Rückgängig / Wiederherstellen</em> für: Einträge löschen, wiederherstellen,
+    verschieben, kopieren, gelesen markieren (auch „Alle Einträge als gelesen“);
+    Ordner anlegen, umbenennen, verschieben, löschen, wiederherstellen. Das
+    Menü nennt den Schritt („Rückgängig: Eintrag löschen“). Es merkt sich bis
+    zu 30 Schritte, bis die Datenbank geschlossen wird. Eine rückgängig
+    gemachte Kopie und ein rückgängig gemachter neuer Ordner liegen im
+    Papierkorb. Endgültiges Löschen und das Löschen eines Abos lassen sich nicht
+    zurücknehmen; dort fragt das Programm vorher.</li>
+<li><em>Ausschneiden, Kopieren, Einfügen</em> von Einträgen: Ziel ist der gewählte
+    eigene Ordner. Titel und Link stehen zugleich als Text in der Zwischenablage.</li>
+</ul>
+<h2 id="ansicht-sortieren-nach-neu-in-013">Ansicht → Sortieren nach (neu in 0.13)</h2>
+<p>Datum, gelesen/ungelesen, Titel,
+Autor, Abonnement, Anhang, je auf- oder absteigend; auch per Klick auf die
+Spaltenüberschrift. Die Sortierung bleibt gespeichert.</p>
+<h2 id="ansicht-spalten-und-sortierung-neu-in-014">Ansicht → Spalten und Sortierung (neu in 0.14)</h2>
+<p>Fenster wie im Mail-Tool.
+Die Leertaste blendet die gewählte Spalte ein oder aus, „Nach oben“ und „Nach
+unten“ ändern ihre Stelle; darunter stehen Sortierung und Richtung.
+„Standard“ stellt Spalten und Sortierspalte zurück. Spalten, Reihenfolge,
+Breiten und Sortierung stehen in <code>rsstool.ini</code> und gelten nach dem Neustart.</p>
+<h2 id="spaltenuberschriften-ab-014">Spaltenüberschriften (ab 0.14)</h2>
+<p>Sie sind zu sehen und anklickbar, werden
+Screenreadern aber nicht mehr übergeben. NVDA und JAWS lasen sie sonst je
+nach Einstellung vor jedem Inhalt mit. Das gilt für die Einträge, die
+Suche, die Cookies und den Import.</p>
+<h2 id="abos-importieren-und-exportieren-neu-in-013">Abos importieren und exportieren (neu in 0.13)</h2>
+<ul>
+<li><em>Aus Thunderbird (erweitert in 0.14):</em> Datei → „Abos und Einträge aus
+    Thunderbird importieren“. Das Programm findet die Profile selbst: im
+    Windows-Konto, in der Fassung aus dem Microsoft Store und Thunderbird
+    Portable (Ordner <code>ThunderbirdPortable</code> oder <code>PortableApps</code> auf jedem Laufwerk
+    und neben RSS-Tool). Sonst lässt sich der Ordner wählen (Profil,
+    Portable oder eine Sicherung). Gibt es mehrere Profile, stehen sie im
+    Auswahlfeld oben, darunter die Abos mit Kontrollkästchen.<ul>
+<li>Einträge kommen mit Titel, Datum, Autor, Inhalt, Adresse, Anhang und
+    Lesestatus. In Thunderbird Gelöschtes und dessen Papierkorb bleiben weg.</li>
+<li>Ist ein Abo hier schon vorhanden, werden nur fehlende Einträge ergänzt;
+    ein zweiter Import legt nichts doppelt an. Was hier endgültig gelöscht
+    wurde, kommt nicht zurück.</li>
+<li>Einträge aus Ordnern ohne Abo kommen in einen eigenen Ordner gleichen
+    Namens, ebenso Einträge, die sich in einem gemeinsamen Ordner keinem Abo
+    zuordnen lassen.</li>
+<li>Gelesen werden die Formate aller Thunderbird-Fassungen: <code>feeds.json</code> und
+    das ältere <code>feeds.rdf</code>, Ordner als mbox oder maildir. Im Profil wird
+    nichts geändert, auch ein laufendes Thunderbird stört nicht.</li>
+</ul>
+</li>
+<li><em>Nach Thunderbird:</em> als OPML-Datei. In Thunderbird beim Feed-Konto
+    „Abonnements verwalten“ öffnen und die Datei importieren. Direkt in ein
+    Profil schreibt RSS-Tool nicht, weil ein laufendes Thunderbird die Änderung
+    überschreiben könnte.</li>
+<li><em>OPML</em> lesen und schreiben auch für andere Feed-Programme.</li>
+</ul>
+<h2 id="gemerkte-ansicht-neu-in-011">Gemerkte Ansicht (neu in 0.11)</h2>
+<p>Der zuletzt gewählte Knoten im Baum und
+der zuletzt gewählte Eintrag der Liste werden in der Datenbank gemerkt.
+Nach einem Neustart (oder dem erneuten Öffnen der Datenbank) ist derselbe
+Knoten gewählt, derselbe Eintrag ausgewählt und der Fokus steht auf ihm.
+Gibt es den Eintrag nicht mehr, ist der erste Eintrag des Knotens gewählt
+und der Fokus steht im Baum; gibt es den Knoten nicht mehr, wird „Alle
+Abonnements“ gewählt. Gespeichert wird beim Wechsel des Knotens, wenn das
+Fenster den Vordergrund verlässt, beim Schließen und beim Abmelden von
+Windows.</p>
+<h2 id="gemerkter-eintrag-je-knoten-neu-in-012">Gemerkter Eintrag je Knoten (neu in 0.12)</h2>
+<p>Jeder Knoten – jedes Abo,
+jeder Ordner, „Alle Abonnements“ und der Papierkorb – merkt sich seinen
+zuletzt gewählten Eintrag. Beim Wechsel zwischen den Knoten ist in der
+Liste wieder der Eintrag ausgewählt, bei dem der Knoten verlassen wurde;
+der Fokus bleibt dabei im Baum. Das gilt auch nach einem Neustart und nach
+dem Umbenennen, Verschieben oder Anlegen von Ordnern. Gibt es den Eintrag
+nicht mehr, ist der erste Eintrag ausgewählt.</p>
+<h2 id="fokus-nach-dem-loschen-ab-011-gehartet">Fokus nach dem Löschen (ab 0.11 gehärtet)</h2>
+<p>Wird ein Eintrag gelöscht,
+wiederhergestellt oder in einen Ordner verschoben, bleibt der Fokus an der
+Stelle und der nachrückende Eintrag ist ausgewählt. War es der letzte
+Eintrag der Liste, ist der Eintrag darüber ausgewählt. Bei mehreren
+markierten Einträgen gilt das für die Stelle des fokussierten Eintrags.
+Der nachrückende Eintrag wird vor dem Löschen bestimmt und danach an seiner
+Kennung wiedergefunden – auch wenn sich die Liste zugleich durch einen
+Abruf ändert. Der Fokus bleibt in der Liste, auch nach einer Rückfrage.</p>
+<h2 id="abonnements">Abonnements</h2>
+<p>Abo anlegen, bearbeiten, löschen, aktualisieren. Jede Änderung wird
+sofort in der Datenbank gespeichert.</p>
+<h2 id="suche">Suche</h2>
+<p>Suchfenster über Abos und Einträge einschließlich aller Kopfdaten
+und Inhalte (Groß-/Kleinschreibung egal, auch bei Umlauten).</p>
+<h2 id="extras">Extras</h2>
+<p>Einstellungen; Sprache der Oberfläche (Deutsch/English, wirkt sofort);
+Mediaplayer; Cookies; Tastatur-Manager; Ansagen; Klänge; Offline; Stumm.</p>
+<h2 id="hilfe-menu">Hilfe-Menü (?)</h2>
+<p>Datenbankstatistik; Auf Update prüfen; Homepage; Mailingliste (die drei
+gemeinsam mit dem Mail-Tool); Über-Dialog (alle Angaben werden aus der
+Versionsressource der eigenen EXE-Datei gelesen).</p>
+<h2 id="homepage-ab-016-im-viewer">Homepage (ab 0.16 im Viewer)</h2>
+<p>Die Seite erscheint in der HTML-Ansicht
+(WebView2) und lässt sich wie im Browser bedienen. Das Menü „Seite“ bietet
+Im Browser öffnen (Strg+Umschalt+Eingabe), Adresse kopieren, Zurück, Vorwärts,
+Neu laden (F5) und Cookies; Esc schließt. Downloads sind im Viewer gesperrt,
+dafür die Seite im Browser öffnen. Fehlt WebView2, öffnet sich gleich der
+Browser.</p>
+<h2 id="mailingliste-ab-016-uber-das-mail-tool">Mailingliste (ab 0.16 über das Mail-Tool)</h2>
+<p>Beitreten, Abmelden und Beitrag
+schreiben öffnen ein Senden-Fenster im Mail-Tool mit ausgefülltem Empfänger;
+läuft es noch nicht, startet es dabei. Gesendet wird erst, wenn Sie dort auf
+„Senden“ gehen. Im Mail-Tool muss ein Konto eingerichtet sein. Liegt kein
+Mail-Tool im Ordner, öffnet sich wie bisher das Standard-Mailprogramm.</p>
+<h2 id="datenbankstatistik">Datenbankstatistik</h2>
+<p>eigenes Fenster mit schreibgeschütztem Text (Esc
+schließt): Datei, Größe, Erstellungs- und Änderungsdatum, Datenbank-Version,
+SQLite-Version, Seiten; Zahl der Abonnements, Einträge (ungelesen, gelesen,
+mit Anhang, Anteil gelesen), Umfang der Texte, Einträge nach Alter, Cookies,
+Papierkorb, bisher endgültig gelöschte Einträge; Einträge je Abonnement; Mediaplayer mit Quellen, eigenen Sendern, Podcasts, Radio und TV
+sowie Sendern je Quelle; alle Tabellen mit Zeilenzahl.</p>
+<h2 id="viewer-erweitert-in-013">Viewer (erweitert in 0.13)</h2>
+<p>eigenes Fenster je Eintrag, beliebig viele
+gleichzeitig. Welche Ansicht die Eingabetaste öffnet, steht in den
+Einstellungen.</p>
+<ul>
+<li><em>Ansicht je Abo (neu in 0.14):</em> Wer im Viewer mit Strg+1, Strg+2 oder
+    Strg+3 (oder im Menü „Ansicht“) wechselt, legt sie für alle Einträge dieses
+    Abos fest, auch nach einem Neustart. Andere Abos behalten ihre. In einem
+    eigenen Ordner gilt sie für den Ordner. Strg+Eingabe in der Liste öffnet
+    die HTML-Ansicht nur für dieses eine Mal.</li>
+<li><em>Text-Ansicht:</em> schreibgeschütztes Textfeld mit Kopfdaten und Inhalt; Links
+    sind anspringbar. Zusammenfassung und Inhalt haben ab 0.15 immer eine
+    Überschrift. Fehlt ein Bereich, sagt das Programm das beim Sprung an.</li>
+<li><em>HTML-Ansicht:</em> die Webseite des Eintrags selbst, dargestellt von Microsoft
+    WebView2 (Edge). NVDA und JAWS bedienen sie wie eine Seite im Browser, mit
+    Schnellnavigation. WebView2 gehört zu Windows 11 und ist mit Edge meist
+    auch auf Windows 10 vorhanden. Fehlt es, erscheint ein Hinweis und danach der
+    bereinigte Inhalt aus dem Feed.</li>
+<li><em>Feed als HTML:</em> der bereinigte Inhalt mit Überschriften, Listen und Links,
+    ohne Skripte und Bilder.</li>
+</ul>
+<h2 id="cookies-neu-in-013">Cookies (neu in 0.13)</h2>
+<p>Manche Seiten zeigen ihren Text erst nach einer
+Nutzungsbestätigung. So geht es:</p>
+<ol>
+<li>Eintrag mit Strg+Eingabe in der HTML-Ansicht öffnen und die Abfrage der
+      Seite beantworten.</li>
+<li>RSS-Tool merkt sich die Cookies dieser Seite. Fehlte der Text, übernimmt
+      es ihn gleich aus der gezeigten Seite.</li>
+<li>Weitere Einträge derselben Seite lädt die Text-Ansicht mit diesen Cookies.
+      Ein zuvor gescheiterter Abruf wird beim Öffnen wiederholt.</li>
+</ol>
+<p>Extras → „Cookies verwalten“ zeigt alle gespeicherten Cookies nach Webseite und
+löscht einzelne, alle einer Seite oder alle. Gelöschte Cookies verschwinden
+auch aus der HTML-Ansicht. Das Merken lässt sich dort ganz abschalten.</p>
+<h2 id="ansagen-neu-in-013">Ansagen (neu in 0.13)</h2>
+<p>Der Ansage-Manager ist der des Mail-Tools. Er
+spricht über JAWS, NVDA oder UI Automation. Je Ereignis (neue Einträge, Abruf
+fehlgeschlagen, Seite geladen, Rückgängig …) lassen sich Ausführlichkeit,
+Vorrang, Klang, Braille und Text einstellen. Dazu kommen der Verlauf und die
+Zeilenansage mit eigener Vorlage. Für NVDA nutzt das Programm die DLL aus dem
+Ordner <code>nvda</code> des Mail-Tools; fehlt sie, läuft es über UI Automation.</p>
+<h2 id="papierkorb">Papierkorb</h2>
+<p>gelöschte Einträge lassen sich wiederherstellen oder
+endgültig löschen.</p>
+<h2 id="klange-erweitert-in-013">Klänge (erweitert in 0.13)</h2>
+<p>Extras → „Klänge“ stellt je Ereignis einen
+Klang ein: neue Einträge (einmal je Abrufrunde), Papierkorb geleert, Abruf
+fehlgeschlagen (ab Werk aus). Zur Wahl stehen zwei eigene Klänge, der Klang
+von Windows oder eine eigene WAV-Datei. „Anhören“ spielt die Auswahl.</p>
+<h2 id="infobereich-systray">Infobereich (Systray)</h2>
+<p>Auf Wunsch zeigt das Programm ein Symbol im
+Infobereich und läuft beim Minimieren dort im Hintergrund weiter. Das Menü
+des Symbols bietet Öffnen, Offline, Stumm, Info und Beenden. Schließen (Alt+F4)
+beendet das Programm weiterhin.</p>
+<h2 id="offline">Offline</h2>
+<p>Das automatische Abrufen ist angehalten, wartende Abrufe werden
+verworfen. Ein Abruf von Hand (F5) bleibt möglich.</p>
+<h2 id="stumm">Stumm</h2>
+<p>alle Klänge aus. Bis 0.12 schaltete „Stumm“ beides; wer es
+eingeschaltet hatte, findet nach der Umstellung beide Schalter an.</p>
+<h2 id="aktualisierung-neu-in-013">Aktualisierung (neu in 0.13)</h2>
+<p>? → „Auf Update prüfen“ fragt nach der
+neuesten Version des gemeinsamen Pakets. Die Installation übernimmt das
+Mail-Tool; RSS-Tool öffnet es und beendet sich, sobald Dateien ersetzt werden.</p>
+<h2 id="einzelinstanz-neu-in-013">Einzelinstanz (neu in 0.13)</h2>
+<p>Ein zweiter Start holt das vorhandene Fenster
+nach vorn.</p>
+<h2 id="mediaplayer">Mediaplayer</h2>
+<p>Über Extras → „Mediaplayer (Radio und TV) …“ öffnet sich
+als zweites Fenster ein eigener Player für Radio- und TV-Streams: Live-Suche,
+Senderliste mit Filter nach Quelle und Art, Wiedergabe/Pause, Stopp, Spulen,
+Qualität, Mono, Lautstärke, einstellbarer Zwischenpuffer gegen Aussetzer,
+eigenes Videofenster für TV. Der Fenstertitel lautet „Mediaplayer –
+Sendername“. Die Senderlisten
+(derzeit 674 Sender) werden von GitHub geladen und in der Datenbank
+gespeichert; eigene Streams und Quellen lassen sich anlegen. Die Wiedergabe
+übernimmt Windows selbst (Media Foundation). Der Player braucht eine
+geöffnete Datenbank.</p>
+<h2 id="podcasts">Podcasts</h2>
+<p>Anhänge (enclosure) werden in der Liste mit „Anhang“
+gekennzeichnet und im Viewer angezeigt. Über das Kontextmenü lassen sie sich
+im eigenen Mediaplayer abspielen (Strg+P) oder wie bisher im Browser bzw.
+Standardprogramm öffnen. Beim Abspielen im Mediaplayer wird der Anhang dort
+in der Kategorie „Podcasts“ abgelegt (falls noch nicht vorhanden), in der
+Senderliste ausgewählt und gestartet.</p>
+<h2 id="inhalt-von-der-webseite-neu-in-09">Inhalt von der Webseite (neu in 0.9)</h2>
+<p>Viele Feeds liefern nur einen
+Anreißer oder gar keinen Text. Damit dafür nicht der Browser nötig ist,
+lädt das Programm die Webseite des Eintrags und zeigt im Viewer nur, was
+zum Eintrag gehört: Zusammenfassung und Inhalt.</p>
+<ul>
+<li><em>Wann:</em> nach jedem Abruf für neue Einträge im Hintergrund, außerdem beim
+    Öffnen eines Eintrags im Viewer, falls noch nichts geladen wurde. Der
+    Viewer öffnet sich sofort; die Kopfzeile „Webseite“ nennt den Stand
+    („Inhalt wird geladen“, „Inhalt geladen am …“, „Inhalt nicht geladen
+    (Grund)“). Trifft der Text ein, wird er im offenen Viewer ergänzt; die
+    Schreibmarke bleibt an ihrer Stelle.</li>
+<li><em>Für welche Einträge:</em> nur wenn der Text aus dem Feed kürzer als 1000
+    Zeichen ist und der Eintrag einen Link mit <code>http(s)</code> hat. Einträge mit
+    vollständigem Text im Feed werden nicht nachgeladen.</li>
+<li><em>Von Hand:</em> „Inhalt von der Webseite laden“ im Kontextmenü der Liste
+    (Strg+L) lädt den Inhalt der markierten Einträge (erneut), auch bei
+    längerem Feed-Text oder nach einem Fehlschlag.</li>
+<li><em>Was übernommen wird:</em> die Zusammenfassung aus den Angaben der Seite
+    (nur wenn der Feed keine liefert) und der Artikeltext mit Absätzen,
+    Überschriften, Listen, Zitaten und Links. Navigation, Werbung,
+    Teilen-Leisten, Kommentare, Formulare, Bilder, Videos und Skripte werden
+    verworfen. Der Text aus dem Feed bleibt unverändert gespeichert.</li>
+<li>Der geladene Inhalt wird in der Datenbank abgelegt, von der Suche
+    gefunden und beim Kopieren in einen Ordner mitgenommen.</li>
+<li>Abschalten: Einstellungen → „Fehlenden Inhalt von der Webseite des
+    Eintrags nachladen“. Im Modus „Offline“ wird nicht im Hintergrund geladen,
+    nur beim Öffnen eines Eintrags und mit Strg+L.</li>
+</ul>
+<h2 id="ordner-neu-in-08">Ordner (neu in 0.8)</h2>
+<p>Menü „Ordner“ und die Kontextmenüs im Baum und in
+der Liste.</p>
+<ul>
+<li><em>Neuer Ordner</em> (oberste Ebene) und <em>Neuer Unterordner</em> (im gewählten
+    Ordner); beliebig tief verschachtelbar.</li>
+<li><em>Ordner umbenennen</em> (F2).</li>
+<li><em>Ordner verschieben</em>: Ein Dialog listet alle möglichen Ziele mit ihrem
+    Pfad („Archiv \ Politik“) sowie „(Oberste Ebene)“. Unterordner und
+    Einträge wandern mit. Der Ordner selbst und seine Unterordner werden als
+    Ziel nicht angeboten.</li>
+<li><em>Ordner löschen</em> (Entf): Der Ordner kommt mit allen Unterordnern und
+    Einträgen in den Papierkorb und bleibt dort, bis der Papierkorb geleert
+    wird. Im Papierkorb: <em>Ordner wiederherstellen</em> (kommt an seinen alten
+    Platz zurück; gibt es den übergeordneten Ordner nicht mehr, auf die
+    oberste Ebene) oder <em>Ordner endgültig löschen</em> (mit Rückfrage).
+    „Papierkorb leeren“ nennt vorab auch die Zahl der Ordner und ihrer
+    Einträge.</li>
+<li><em>Einträge in Ordner kopieren</em> (Strg+Umschalt+C): Im Ordner entsteht eine
+    eigenständige Kopie; der Eintrag bleibt im Abo. Die Kopie bleibt erhalten,
+    auch wenn das Abo später gelöscht wird.</li>
+<li><em>Einträge in Ordner verschieben</em> (Strg+Umschalt+M): Der Eintrag verlässt
+    das Abo (oder seinen bisherigen Ordner) und erscheint dort beim nächsten
+    Abruf nicht wieder.</li>
+<li>Beides geht mit mehreren markierten Einträgen, aus Abos, aus „Alle
+    Abonnements“ und aus Ordnern – nicht aus dem Papierkorb. Liegt derselbe
+    Eintrag schon im Zielordner, wird er nicht doppelt angelegt.</li>
+<li>Archivierte Einträge behalten ihr Herkunfts-Abo: Die Spalte „Abonnement“
+    und der Viewer nennen es, der Viewer zusätzlich den Ordner. Lesestatus,
+    Papierkorb, Viewer, Mediaplayer und Suche arbeiten in Ordnern wie in Abos.</li>
+<li>„Alle Abonnements“ zeigt nur die Einträge der Abos, nicht die der Ordner.
+    Ordner werden nicht abgerufen (F5 wirkt dort nicht).</li>
+</ul>
+<h2 id="einstellungen">Einstellungen</h2>
+<ul>
+<li>Intervall der Abrufe in Sekunden (0 = kein automatischer Abruf, sonst mindestens 60)</li>
+<li>Eingabe auf einem Eintrag öffnet: Text-Ansicht oder HTML-Ansicht</li>
+<li>chronologische Reihenfolge: neueste oder älteste zuerst</li>
+<li>Klänge: bei neuen Einträgen ein/aus, weitere über „Klänge einstellen“</li>
+<li>Infobereich, Anzeige im Lautstärkemixer von Windows, Protokoll</li>
+<li>Bildschirmschoner und automatisches Ausschalten verhindern (ab 0.16, ab Werk
+    aus): Solange RSS-Tool läuft, auch im Infobereich, startet kein
+    Bildschirmschoner, der Bildschirm bleibt an und der Computer geht nicht von
+    selbst in den Energiesparmodus. An den Einstellungen von Windows ändert sich
+    nichts; nach dem Beenden gilt wieder der Energiesparplan. Nicht verhindert
+    werden: Ausschalten von Hand, Zuklappen eines Notebooks, Sperren mit
+    Windows+L, ein Herunterfahren durch andere Programme oder Aufgaben und ein
+    Neustart durch Windows Update</li>
+<li>Inhalt von der Webseite: fehlenden Inhalt nachladen (ein/aus)</li>
+<li>Papierkorb leeren (mit Rückfrage und Angaben zu den betroffenen Einträgen)</li>
+<li>Datenbank aufräumen (mit Rückfrage und Angaben zur Datenbank)</li>
+</ul>
+<p>Die Einstellungen liegen in der Datei <code>rsstool.ini</code> im Ordner der EXE-Datei.
+Pfade zur Datenbank und zur Klangdatei werden relativ gespeichert, wenn sie
+unterhalb dieses Ordners liegen – das Programm lässt sich so samt Daten
+verschieben (z. B. auf einen USB-Stick). Der Ordner muss beschreibbar sein;
+unter <code>C:\Program Files</code> ist er das ohne Administratorrechte nicht, dann
+meldet der Einstellungsdialog, dass nicht gespeichert werden konnte. Eine
+<code>rsstool.ini</code> aus Version 0.1 unter <code>%APPDATA%\RSS-Tool</code> wird beim ersten
+Start einmalig übernommen.</p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/rss-handbuch/tastaturbedienung/">Vorheriges Kapitel: Tastaturbedienung</a>
+<a rel="next" href="/rss-handbuch/unterstuetzte-feed-formate/">Nächstes Kapitel: Unterstützte Feed-Formate</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.73 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

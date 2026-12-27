@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Version 0.73 – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="version-0-73">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/rss-tool/">RSS-Tool</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/" aria-current="page">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/changelogs/">Changelog</a></p>
+<h1>Version 0.73</h1>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Mail-Tool lässt sich als Standard-E-Mail-Programm für mailto:-Links und .eml-Dateien anmelden (Extras → In Windows einbinden…)</li>
+<li>Neu: Die Datensicherung führt RSS-Tool als eigenen Eintrag und sichert dessen Datenbank stimmig, auch während es läuft</li>
+<li>Behoben: gesperrte Datenbanken oder solche mit Journal werden nicht mehr roh kopiert</li>
+<li>Sicherheit: Präparierte mailto:-Adressen können keine Datei von fremden Servern mehr öffnen lassen</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Extras → In Windows einbinden...: Mail-Tool lässt sich als <strong>Standard-E-Mail-Programm</strong> anmelden, für E-Mail-Links (<code>mailto:</code>) im Browser und für <code>.eml</code>-Dateien. Mail-Tool öffnet dazu die passende Seite der Windows-Einstellungen und zeigt, welches Programm zurzeit eingestellt ist.</li>
+<li><strong>Neu:</strong> Datensicherung: <strong>RSS-Tool</strong> steht als eigener Eintrag im Baum, mit der Zahl der Abos und Beiträge. Gesichert werden seine Datenbank und <code>rsstool.ini</code>, auch wenn die Datenbank in einem anderen Ordner liegt.</li>
+<li><strong>Fehler:</strong> Datensicherung: Die Datenbank von RSS-Tool hatte Mail-Tool nur als Datei kopiert, was bei geöffnetem RSS-Tool eine unbrauchbare Kopie hätte verursachen können. <strong>Behoben:</strong> sichert sie als stimmige Momentaufnahme und prüft sie, auch während RSS-Tool läuft.</li>
+<li><strong>Fehler:</strong> Datensicherung: War eine Datenbank dauerhaft von einem anderen Programm gesperrt oder lag nach einem Absturz noch ein Journal daneben, hatte die Sicherung sie roh kopiert, was eine unvollständige Kopie hätte verursachen können. <strong>Behoben:</strong> meldet die gesperrte Datei bzw. stellt die Kopie mit dem Journal wieder her; das Original bleibt unverändert.</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine präparierte <code>mailto:</code>-Adresse mit Anführungszeichen hatte eine Nachrichten-Datei von einem fremden Server öffnen lassen können, was die Windows-Anmeldung dorthin verursacht hätte. <strong>Behoben:</strong> übernimmt zusammen mit einem E-Mail-Link keine Dateien und keine weiteren Angaben.</li>
+</ul>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="next" href="/changelogs/version-0-72/">Ältere Version: Version 0.72</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.73 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

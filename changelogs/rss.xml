@@ -6,6 +6,43 @@
 <description>Änderungen in jeder Version von Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Version 0.73</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-73/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-73/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu: Mail-Tool lässt sich als Standard-E-Mail-Programm für mailto:-Links und .eml-Dateien anmelden (Extras → In Windows einbinden…)</li>
+<li>Neu: Die Datensicherung führt RSS-Tool als eigenen Eintrag und sichert dessen Datenbank stimmig, auch während es läuft</li>
+<li>Behoben: gesperrte Datenbanken oder solche mit Journal werden nicht mehr roh kopiert</li>
+<li>Sicherheit: Präparierte mailto:-Adressen können keine Datei von fremden Servern mehr öffnen lassen</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> Extras → In Windows einbinden...: Mail-Tool lässt sich als <strong>Standard-E-Mail-Programm</strong> anmelden, für E-Mail-Links (<code>mailto:</code>) im Browser und für <code>.eml</code>-Dateien. Mail-Tool öffnet dazu die passende Seite der Windows-Einstellungen und zeigt, welches Programm zurzeit eingestellt ist.</li>
+<li><strong>Neu:</strong> Datensicherung: <strong>RSS-Tool</strong> steht als eigener Eintrag im Baum, mit der Zahl der Abos und Beiträge. Gesichert werden seine Datenbank und <code>rsstool.ini</code>, auch wenn die Datenbank in einem anderen Ordner liegt.</li>
+<li><strong>Fehler:</strong> Datensicherung: Die Datenbank von RSS-Tool hatte Mail-Tool nur als Datei kopiert, was bei geöffnetem RSS-Tool eine unbrauchbare Kopie hätte verursachen können. <strong>Behoben:</strong> sichert sie als stimmige Momentaufnahme und prüft sie, auch während RSS-Tool läuft.</li>
+<li><strong>Fehler:</strong> Datensicherung: War eine Datenbank dauerhaft von einem anderen Programm gesperrt oder lag nach einem Absturz noch ein Journal daneben, hatte die Sicherung sie roh kopiert, was eine unvollständige Kopie hätte verursachen können. <strong>Behoben:</strong> meldet die gesperrte Datei bzw. stellt die Kopie mit dem Journal wieder her; das Original bleibt unverändert.</li>
+<li><strong>Fehler:</strong> Sicherheit: Eine präparierte <code>mailto:</code>-Adresse mit Anführungszeichen hatte eine Nachrichten-Datei von einem fremden Server öffnen lassen können, was die Windows-Anmeldung dorthin verursacht hätte. <strong>Behoben:</strong> übernimmt zusammen mit einem E-Mail-Link keine Dateien und keine weiteren Angaben.</li>
+</ul>
+]]></description>
+
+</item>
+<item>
+<title>Version 0.72</title>
+<link>https://mailtool-7gg.pages.dev/changelogs/version-0-72/</link>
+<guid>https://mailtool-7gg.pages.dev/changelogs/version-0-72/</guid>
+<description><![CDATA[<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Neu im Paket: RSS-Tool, ein eigenständiges, mit Screenreader bedienbares Programm für RSS-Feeds und Podcasts</li>
+</ul>
+<h2 id="alle-anderungen-im-detail">Alle Änderungen im Detail</h2>
+<ul>
+<li><strong>Neu:</strong> RSS-Tool als eigenständige Anwendung für RSS-Feeds und Podcasts</li>
+</ul>
+]]></description>
+
+</item>
+<item>
 <title>Version 0.71</title>
 <link>https://mailtool-7gg.pages.dev/changelogs/version-0-71/</link>
 <guid>https://mailtool-7gg.pages.dev/changelogs/version-0-71/</guid>

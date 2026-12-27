@@ -27,6 +27,7 @@
             <ul class="nav">
 <li><a href="/">Start</a></li>
 <li><a href="/features/">Funktionen</a></li>
+<li><a href="/rss-tool/">RSS-Tool</a></li>
 <li><a href="/download/">Download</a></li>
 <li><a href="/installation/">Installation</a></li>
 <li><a href="/anleitungen/">Anleitungen</a></li>
@@ -46,8 +47,8 @@
 <article class="post">
 <p class="crumbs"><a href="/handbuch/">Handbuch</a></p>
 <h1>Senden an: Dateien aus dem Explorer (ab 0.70)</h1>
-<p>Unter <strong>Extras → In Windows einbinden...</strong> gibt es zwei Kontrollkästchen.
-Sie sind unabhängig voneinander und am Anfang beide aus:</p>
+<p>Unter <strong>Extras → In Windows einbinden...</strong> gibt es drei Kontrollkästchen.
+Sie sind unabhängig voneinander und am Anfang alle aus:</p>
 <ul>
 <li><strong>Eintrag „Mail-Tool“ im Menü „Senden an“ des Explorers:</strong> legt eine
     Verknüpfung in den Ordner „Senden an“ Ihres Benutzerkontos.</li>
@@ -61,8 +62,28 @@ Sie sind unabhängig voneinander und am Anfang beide aus:</p>
     ändern dürfen – sonst könnte ein anderer Benutzer dort fremde Programme
     ablegen, die dann bei allen laufen. Mail-Tool nennt sonst den Ordner, an
     dem es liegt; der Eintrag für Ihr Benutzerkonto bleibt.</li>
+<li><strong>Mail-Tool als Standard-E-Mail-Programm für E-Mail-Links und .eml-Dateien
+    anmelden</strong> (ab 0.73): siehe den nächsten Abschnitt.</li>
 </ul>
-<p>So geht es dann: Dateien im Explorer markieren, Umschalt+F10 drücken,
+<p><strong>Standard-E-Mail-Programm (ab 0.73).</strong> Ein Klick auf eine E-Mail-Adresse im
+Browser öffnet dann ein Senden-Fenster mit Empfänger, Betreff und Text, eine
+<code>.eml</code>-Datei den Viewer. So geht es:</p>
+<ol>
+<li>Kästchen einschalten und <strong>OK</strong>. Mail-Tool meldet sich bei Windows an.</li>
+<li>Die Frage „Windows-Einstellungen jetzt öffnen?“ mit <strong>Ja</strong> beantworten.
+      Auswählen müssen Sie das Programm selbst, Windows erlaubt das keinem
+      Programm.</li>
+<li><strong>Windows 11:</strong> Es erscheint die Seite von Mail-Tool. Dort die Einträge
+      <strong>MAILTO</strong> und <strong>.eml</strong> öffnen, „Mail-Tool“ wählen und mit „Standard
+      festlegen“ bestätigen. <strong>Windows 10:</strong> unter „E-Mail“ den Eintrag
+      „Mail-Tool“ wählen.</li>
+</ol>
+<p><strong>Standard-Apps von Windows öffnen...</strong> führt später wieder dorthin. Das Feld
+„Hinweise“ nennt, welche Programme zurzeit eingestellt sind. Aus einem
+E-Mail-Link übernimmt Mail-Tool nur Empfänger, Betreff und Text, nie Anhänge,
+und es sendet nichts von selbst. Der Eintrag gilt für Ihr Benutzerkonto und
+braucht keine Administratorrechte.</p>
+<p>So geht es mit Dateien: im Explorer markieren, Umschalt+F10 drücken,
 „Senden an“ wählen, dann „Mail-Tool“ oder „E-Mail-Empfänger“. Unter
 Windows 11 steht „Senden an“ hinter „Weitere Optionen anzeigen“;
 Umschalt+F10 öffnet dieses vollständige Menü direkt. Es öffnet sich ein
@@ -76,7 +97,7 @@ Läuft Mail-Tool noch nicht, startet es dabei.</p>
     Zwischenablage besser: Die Verknüpfung bekommt die Namen als Befehlszeile,
     und deren Länge begrenzt Windows.</li>
 <li>Beim Abschalten stellt Mail-Tool das vorher eingestellte Mailprogramm
-    wieder ein. Bitte <strong>beide Kästchen abschalten, bevor Sie Mail-Tool
+    wieder ein. Bitte <strong>alle Kästchen abschalten, bevor Sie Mail-Tool
     löschen</strong>. Wird der Programmordner verschoben, stellt Mail-Tool die
     Einträge beim nächsten Start um.</li>
 <li>64-Bit- und 32-Bit-Programme laden je eine eigene kleine Datei
@@ -108,7 +129,7 @@ Läuft Mail-Tool noch nicht, startet es dabei.</p>
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.73 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

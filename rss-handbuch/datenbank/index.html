@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Datenbank – Mail-Tool</title>
+    <meta name="description" content="Mail-Tool – barrierefreier E-Mail-Client für Windows">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Neuigkeiten" href="/news/rss.xml">
+    <link rel="alternate" type="application/rss+xml" title="Mail-Tool – Changelog" href="/changelogs/rss.xml">
+</head>
+
+<body id="datenbank">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">@</span>
+            <span class="brand-name">Mail-Tool</span>
+            <span class="brand-claim">E-Mail für Screenreader</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="nav">
+<li><a href="/">Start</a></li>
+<li><a href="/features/">Funktionen</a></li>
+<li><a href="/rss-tool/" aria-current="page">RSS-Tool</a></li>
+<li><a href="/download/">Download</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/anleitungen/">Anleitungen</a></li>
+<li><a href="/handbuch/">Handbuch</a></li>
+<li><a href="/news/">Neuigkeiten</a></li>
+<li><a href="/changelogs/">Changelog</a></li>
+<li><a href="/readme/">Readme</a></li>
+<li><a href="/spenden/">Spenden &amp; Lizenz</a></li>
+<li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="wrap">
+<article class="post">
+<p class="crumbs"><a href="/rss-handbuch/">RSS-Tool-Handbuch</a></p>
+<h1>Datenbank</h1>
+<p>Eine Datenbank ist eine einzelne SQLite-3-Datei (Endung <code>.rssdb</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Tabelle</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feeds</code></td>
+<td>Abonnements mit Kopfdaten, ETag/Last-Modified und Abrufstatus; ab 0.8 auch die Ordner (<code>kind</code> = 1, <code>parent_id</code> = übergeordneter Ordner, <code>deleted_at</code> = im Papierkorb seit)</td>
+</tr>
+<tr>
+<td><code>entries</code></td>
+<td>alle Einträge der Abonnements und Ordner (<code>origin</code> = Herkunfts-Abo eines archivierten Eintrags)</td>
+</tr>
+<tr>
+<td><code>trash</code></td>
+<td>Papierkorb: Verweise auf Einträge, die als gelöscht gelten</td>
+</tr>
+<tr>
+<td><code>tombstones</code></td>
+<td>kleine Merkliste endgültig gelöschter Einträge (Abo + Hash der Kennung; ab 0.10 zusätzlich Hashes aus Link/Titel/Datum und aus dem Link)</td>
+</tr>
+<tr>
+<td><code>webtext</code></td>
+<td>ab 0.9: von der Webseite eines Eintrags geladene Zusammenfassung und Inhalt samt Zeitpunkt bzw. Fehlergrund; wird beim ersten Öffnen mit 0.9 angelegt</td>
+</tr>
+<tr>
+<td><code>cookies</code></td>
+<td>ab 0.13: gespeicherte Cookies; die Werte sind mit DPAPI verschlüsselt und nur mit demselben Windows-Konto lesbar</td>
+</tr>
+<tr>
+<td><code>feed_view</code></td>
+<td>ab 0.14: gemerkte Ansicht des Viewers je Abo bzw. Ordner (1 Text, 2 Webseite, 3 Feed als HTML)</td>
+</tr>
+<tr>
+<td><code>announce_settings</code>, <code>announce_rules</code>, <code>announce_log</code></td>
+<td>ab 0.13: Einstellungen und (abschaltbarer) Verlauf des Ansage-Managers</td>
+</tr>
+<tr>
+<td><code>meta</code></td>
+<td>Angaben zur Datenbank; ab 0.11 auch die zuletzt gewählte Ansicht (<code>last_node</code>, <code>last_entry</code>) und ab 0.12 der gemerkte Eintrag je Knoten (<code>node_entries</code>)</td>
+</tr>
+<tr>
+<td><code>stream_sources</code>, <code>streams</code>, <code>stream_meta</code></td>
+<td>Mediaplayer: Quellen (Playlists und Podcasts), Sender und Folgen, Einstellungen des Players; werden beim ersten Öffnen des Players angelegt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Synchronisierung:</strong> Beim Start werden nicht alle Feeds neu geladen, sondern
+nur die, deren Intervall abgelaufen ist. Der Abruf nutzt bedingte Anfragen
+(ETag, If-Modified-Since). Neue Einträge werden eingefügt; vorhandene nur
+aktualisiert, wenn der Zeitstempel im Feed neuer ist als der gespeicherte.</p>
+<p><strong>Merkliste:</strong> Wird ein Eintrag endgültig gelöscht (Papierkorb leeren,
+„Endgültig löschen“) oder in einen Ordner verschoben, wandern Abo-Nummer und
+ein 64-Bit-Hash der Eintragskennung in <code>tombstones</code>. Einträge, die dort
+stehen, werden bei der Synchronisierung übersprungen und erscheinen nicht
+erneut. Die Statuszeile nennt nach einem Abruf, wie viele Einträge deshalb
+nicht wieder aufgenommen wurden.</p>
+<p><strong>Abgleich ab 0.10:</strong> Feeds liefern denselben Artikel nicht immer unter
+derselben Kennung. Deshalb wird ein gelöschter Eintrag unter bis zu drei
+Kennungen vermerkt und ein gelieferter Eintrag gegen alle geprüft:</p>
+<ol>
+<li>Kennung des Feeds (guid/id) – wie bisher.</li>
+<li>Link, Titel und Datum zusammen – greift, wenn der Feed die Kennung
+      ändert, der Artikel aber derselbe bleibt. Dieselbe Prüfung verhindert,
+      dass ein vorhandener Eintrag unter neuer Kennung ein zweites Mal in der
+      Liste erscheint.</li>
+<li>Der Link allein – nur für Einträge, denen der Feed keine eigene Kennung
+      gibt, und nur, wenn der Link im Feed einmalig ist und nicht bloß auf die
+      Startseite zeigt.</li>
+</ol>
+<p>Links werden dafür in eine Vergleichsform gebracht: ohne <code>http</code>/<code>https</code>,
+ohne Sprungmarke (<code>#…</code>), ohne Zähl-Parameter (<code>utm_…</code>, <code>fbclid</code>, <code>gclid</code>
+u. Ä.) und ohne abschließenden Schrägstrich. Ein neuer Artikel unter
+gleichem Link, aber mit neuer Kennung und neuem Datum (z. B. eine tägliche
+Kolumne), gilt weiterhin als neu.</p>
+<p>Teilen sich mehrere Einträge ohne eigene Kennung denselben Link (z. B. alle
+Folgen eines Podcasts verweisen auf die Seite der Sendung), bekommt jeder
+eine Kennung aus Link, Titel und Datum. Bis 0.9 hatten sie alle dieselbe
+Kennung, und nur einer von ihnen wurde gespeichert.</p>
+<p>„Datenbank aufräumen“ entfernt Merklisten-Einträge erst, wenn der Feed sie
+seit mindestens einem Jahr nicht mehr liefert (bis 0.9: 30 Tage).</p>
+<p>Wird ein Abo gelöscht, werden seine Einträge, Papierkorb-Verweise und
+Merklisten-Einträge mit entfernt. In Ordner kopierte oder verschobene Einträge
+bleiben erhalten.</p>
+<p><strong>Umstellung älterer Datenbanken (wichtig):</strong> Version 0.8 verwendet die
+Datenbank-Version 2. Eine Datenbank aus Version 0.1 bis 0.7 wird beim ersten
+Öffnen automatisch erweitert; es kommen nur Spalten hinzu, vorhandene Daten
+bleiben unverändert. Vorher legt das Programm einmalig eine Sicherungskopie
+neben der Datei an: <code>&lt;Dateiname&gt;.v1-sicherung</code>. Programmversionen bis 0.7
+können eine umgestellte Datenbank nicht mehr öffnen (Meldung zur
+Datenbank-Version) – wer zurück will, benennt die Sicherungskopie um.</p>
+<p>Version 0.9 ändert die Datenbank-Version nicht: Es kommt nur die Tabelle
+<code>webtext</code> hinzu. Eine mit 0.9 benutzte Datenbank lässt sich weiterhin mit 0.8
+öffnen; 0.8 zeigt dann nur den Text aus dem Feed. Dasselbe gilt für 0.13 und 0.14: Es
+kommen nur Tabellen und ein Index hinzu, ältere Versionen öffnen die Datenbank weiterhin.</p>
+
+<nav class="pager" aria-label="Weitere Einträge">
+<a rel="prev" href="/rss-handbuch/unterstuetzte-feed-formate/">Vorheriges Kapitel: Unterstützte Feed-Formate</a>
+<a rel="next" href="/rss-handbuch/barrierefreiheit/">Nächstes Kapitel: Barrierefreiheit</a>
+</nav>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <section aria-labelledby="footer-spenden">
+            <h2 id="footer-spenden">Mail-Tool unterstützen</h2>
+            <p>Mail-Tool wird in der Freizeit entwickelt. Eine persönliche Jahreslizenz gibt es gegen eine Spende von 20 € (außerhalb Deutschlands 30 US-Dollar).</p>
+            <form class="paypal" action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="DB9N3QDZLR822">
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal – Spenden für Mail-Tool" alt="Mit PayPal für Mail-Tool spenden">
+                <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1">
+            </form>
+            <p>Oder direkt: <a href="https://www.paypal.me/4blind/20EUR">paypal.me/4blind</a> · <a href="/spenden/">So bekommen Sie Ihre Lizenz</a></p>
+        </section>
+        <section aria-labelledby="footer-links">
+            <h2 id="footer-links">Weiteres</h2>
+            <ul class="plain">
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.73 herunterladen</a></li>
+                <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+                <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
+                <li><a href="/terms/" lang="en">Terms of use (English)</a></li>
+                <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+        </section>
+    </div>
+    <div class="wrap small">
+        <p>&copy; 2026 Imam Kahraman · Erstellt mit <a href="https://github.com/sunainapai/makesite">makesite</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

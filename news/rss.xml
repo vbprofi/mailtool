@@ -6,6 +6,45 @@
 <description>Neuigkeiten rund um Mail-Tool</description>
 <language>de-de</language>
 <item>
+<title>Mail-Tool 0.73 und RSS-Tool 0.16: Standard-Mailprogramm, gemeinsame Sicherung, Quellen per Adresse</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-73/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-73/</guid>
+<description><![CDATA[<p>Beide Programme im Paket haben Neues bekommen.</p>
+<h2 id="mail-tool-073">Mail-Tool 0.73</h2>
+<ul>
+<li><strong>Standard-E-Mail-Programm:</strong> Unter Extras → In Windows einbinden… meldet sich Mail-Tool für E-Mail-Links (<code>mailto:</code>) und <code>.eml</code>-Dateien an. Die Auswahl treffen Sie in den Windows-Einstellungen, die Mail-Tool dafür öffnet.</li>
+<li><strong>Datensicherung mit RSS-Tool:</strong> Es steht als eigener Eintrag mit Zahl der Abos und Beiträge im Baum. Seine Datenbank wird auch während des Betriebs stimmig gesichert und geprüft.</li>
+<li><strong>Behoben:</strong> Gesperrte Datenbanken oder solche mit Journal wurden roh kopiert, die Kopie konnte unbrauchbar sein.</li>
+<li><strong>Sicherer:</strong> Eine präparierte <code>mailto:</code>-Adresse konnte eine Datei von einem fremden Server öffnen lassen, wodurch die Windows-Anmeldung dorthin gegangen wäre. Das ist geschlossen.</li>
+</ul>
+<h2 id="rss-tool-016">RSS-Tool 0.16</h2>
+<ul>
+<li>Playlists aus dem Web und Podcasts von Apple Podcasts, Spotify, podcast.de und SoundCloud lassen sich über ihre Adresse als Quelle anlegen.</li>
+<li>Neue Spalte „Info“ im Mediaplayer mit Datum und Dauer der Folge bzw. Sprache des Senders.</li>
+<li>Die Mailingliste öffnet das Senden-Fenster von Mail-Tool, die Homepage erscheint im eigenen Viewer.</li>
+<li>Auf Wunsch verhindert RSS-Tool Bildschirmschoner und automatisches Ausschalten.</li>
+</ul>
+<p>Alles auf einen Blick: <a href="/updates/">Updates von Mail-Tool und RSS-Tool</a>.</p>
+]]></description>
+<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Mail-Tool 0.72: RSS-Tool ist jetzt mit im Paket</title>
+<link>https://mailtool-7gg.pages.dev/news/version-0-72/</link>
+<guid>https://mailtool-7gg.pages.dev/news/version-0-72/</guid>
+<description><![CDATA[<p>Mit Version 0.72 bekommt Mail-Tool Gesellschaft: <strong>RSS-Tool</strong>, ein eigenständiges Programm für Nachrichten-Feeds und Podcasts, liegt ab sofort im selben Paket.</p>
+<h2 id="was-sie-davon-haben">Was Sie davon haben</h2>
+<ul>
+<li>Feeds und Podcasts mit dem Screenreader lesen und hören, mit „ungelesen“ als erster Ansage.</li>
+<li>Die gewohnte Bedienung: Baum links, Liste rechts, Leertaste zum nächsten ungelesenen Eintrag.</li>
+<li>Ein Mediaplayer für Podcast-Folgen, Radio und TV.</li>
+<li>Abos aus Thunderbird oder einer OPML-Datei übernehmen.</li>
+</ul>
+<p>Starten Sie dazu <code>rsstool.exe</code> aus dem Programmordner. Mehr auf der Seite <a href="/rss-tool/">RSS-Tool</a>.</p>
+]]></description>
+<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Mail-Tool 0.71: Umzug von Thunderbird komplett – mit Filtern, Kalendern und allen Adressbüchern</title>
 <link>https://mailtool-7gg.pages.dev/news/version-0-71/</link>
 <guid>https://mailtool-7gg.pages.dev/news/version-0-71/</guid>

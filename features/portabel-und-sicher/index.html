@@ -27,6 +27,7 @@
             <ul class="nav">
 <li><a href="/">Start</a></li>
 <li><a href="/features/" aria-current="page">Funktionen</a></li>
+<li><a href="/rss-tool/">RSS-Tool</a></li>
 <li><a href="/download/">Download</a></li>
 <li><a href="/installation/">Installation</a></li>
 <li><a href="/anleitungen/">Anleitungen</a></li>
@@ -91,6 +92,7 @@
 <p><strong>Flüssig bei jedem Tastendruck:</strong> Ab Version 0.64 bauen „Als Junk markieren“, Löschen, Filtern und Rückgängig den Ordnerbaum nicht mehr neu auf, sondern aktualisieren nur die Zahlen. Wer wissen will, wie schnell Mail-Tool auf dem eigenen PC arbeitet, findet unter <strong>? → Statistik</strong> die Messwerte seit dem Programmstart – seit Version 0.65 nach Bereichen geordnet (Oberfläche, Server und Netzwerk, Datenbank und Filter) und mit verständlichen Namen; Teilschritte stehen eingerückt als „davon …“.</p>
 <p><strong>Papierkorb ohne Nachfrage (ab Version 0.70):</strong> Wer es eilig mag, schaltet unter Extras → Einstellungen → Wartung „Im Papierkorb ohne Nachfrage löschen und leeren“ ein (Vorgabe: aus). Dann löscht <kbd>Entf</kbd> im Papierkorb sofort endgültig, und „Papierkorb leeren“ fragt nicht mehr – bei IMAP-Konten auch auf dem Server, ohne Rückgängig.</p>
 <p><strong>Datensicherung mit Auswahl (ab Version 0.71):</strong> Unter Extras → Datensicherung wählt ein Baum mit Kästchen, was gesichert wird. Mail-Tool prüft die gesicherten Datenbanken, und die Datei <code>LIESMICH-Sicherung.txt</code> nennt den Inhalt.</p>
+<p><strong>RSS-Tool in der Sicherung (ab Version 0.73):</strong> Liegt <a href="/rss-tool/">RSS-Tool</a> im selben Ordner, steht es als eigener Eintrag im Baum, mit der Zahl der Abos und Beiträge. Gesichert werden <code>data\rsstool</code> und <code>rsstool.ini</code>, auch während RSS-Tool läuft. Zurückholen: RSS-Tool beenden und beides wieder in den Programmordner kopieren.</p>
 <p><strong>Aufräumen auf Knopfdruck:</strong> „Datenbanken bereinigen“ (Extras → Einstellungen → Wartung) prüft und verdichtet alle Datenbanken und mbox-Dateien und nennt danach, wie viel Platz frei geworden ist. Nachrichten bleiben dabei unverändert. Ab Version 0.62 fragt Mail-Tool erst ab 200 MB gelöschter Nachrichten nach dem Komprimieren der mbox-Ordner – die Schwelle lässt sich ändern und die Frage ganz abschalten (Extras → Einstellungen → Wartung).</p>
 <p><strong>Schutz vor Doppelstart:</strong> Zwei Mail-Tools mit demselben Datenordner könnten sich gegenseitig die Daten beschädigen. Die Instanzprüfung verhindert das – auch wenn das zweite über einen anderen Laufwerksbuchstaben, eine Verknüpfung oder als 32-Bit-Fassung gestartet wird.</p>
 <h2 id="sicherheit-ohne-fachchinesisch">Sicherheit ohne Fachchinesisch</h2>
@@ -116,6 +118,7 @@
 
 <nav class="pager" aria-label="Weitere Einträge">
 <a rel="prev" href="/features/kalender/">Vorherige Funktion: Kalender, Einladungen und Wiedervorlage</a>
+<a rel="next" href="/features/rss-tool/">Nächste Funktion: RSS-Tool: Feeds und Podcasts im selben Paket</a>
 </nav>
 </article>
 
@@ -137,7 +140,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.73 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>

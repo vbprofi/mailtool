@@ -27,6 +27,7 @@
             <ul class="nav">
 <li><a href="/">Start</a></li>
 <li><a href="/features/">Funktionen</a></li>
+<li><a href="/rss-tool/">RSS-Tool</a></li>
 <li><a href="/download/" aria-current="page">Download</a></li>
 <li><a href="/installation/">Installation</a></li>
 <li><a href="/anleitungen/">Anleitungen</a></li>
@@ -46,10 +47,10 @@
 <h1>Mail-Tool herunterladen</h1>
 
 <section class="download-box" aria-labelledby="dl-title">
-<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.71</h2>
+<h2 id="dl-title">Aktuelle Version: Mail-Tool 0.73</h2>
 <p>Ein ZIP-Paket für alle Windows-Rechner – darin die Programme für 64-Bit-, 32-Bit- und ARM-Windows, die Anleitung und die Nutzungsbedingungen.</p>
 <div class="actions">
-<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.71)</a>
+<a class="button" href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">mail-tool.zip herunterladen (Version 0.73)</a>
 </div>
 <p class="small">Der Link führt immer zur neuesten Version auf GitHub. Ältere Versionen und die SHA-256-Prüfsummen finden Sie auf der <a href="https://github.com/vbprofi/mailtool/releases">Release-Seite bei GitHub</a>.</p>
 </section>
@@ -71,6 +72,7 @@
 <li><code>mailtool.exe</code>, <code>mailtool_x86.exe</code>, <code>mailtool_arm64.exe</code> – das Programm für die jeweilige Windows-Art; alle drei nutzen dieselben Daten</li>
 <li><code>updater.exe</code> – installiert spätere Updates</li>
 <li>Ordner <code>nvda</code> – der NVDA Controller Client, damit NVDA die Ansagen von Mail-Tool direkt spricht (auch auf der Braillezeile)</li>
+<li><code>rsstool.exe</code> bzw. <code>rsstool_x86.exe</code> – <a href="/rss-tool/">RSS-Tool</a> für Feeds und Podcasts (seit 0.72)</li>
 <li>Ordner <code>sqlite</code>, <code>hunspell</code> und <code>7zip</code> – die Bibliotheken für Datenbank, Rechtschreibprüfung und Entpacken, je mit Unterordnern für 64-Bit, 32-Bit und ARM (ab 0.65)</li>
 <li><code>version.txt</code> – die Versionsnummer des Pakets</li>
 <li><code>README.md</code> – die vollständige Anleitung (auch hier als <a href="/handbuch/">Handbuch</a>)</li>
@@ -79,7 +81,7 @@
 </ul>
 <p>Wie es nach dem Herunterladen weitergeht, steht Schritt für Schritt unter <a href="/installation/">Installation und erster Start</a>.</p>
 
-<h2>Alle Funktionen von Mail-Tool 0.71</h2>
+<h2>Alle Funktionen von Mail-Tool 0.73</h2>
 
 <h3>Bedienung und Barrierefreiheit</h3>
 <ul>
@@ -187,18 +189,19 @@
 <li>„Datenbanken bereinigen“: prüft und verdichtet alle Datenbanken und mbox-Dateien und zeigt, wie viel Platz frei wurde</li>
 <li><a href="/handbuch/uebernahme-aus-und-nach-thunderbird/">Thunderbird-Import und -Export</a> mit Baum und Kästchen und Anzahl: Konten, Ordner, Kennwörter, Adressbücher (auch iCloud, Google, CardDAV), Nachrichtenfilter einzeln, Kalender und Schlüssel – in beide Richtungen, auch Filter und Kalender zurück</li>
 <li>Adressbuch-Import aus Google Kontakte (CSV) sowie vCard von iCloud und Google mit allen Angaben</li>
-<li>Datensicherung mit Auswahl, Prüfung der Datenbanken und <code>LIESMICH-Sicherung.txt</code></li>
+<li>Standard-E-Mail-Programm für <code>mailto:</code>-Links und <code>.eml</code>-Dateien (Extras → In Windows einbinden…)</li>
+<li>Datensicherung mit Auswahl (auch RSS-Tool), Prüfung der Datenbanken und <code>LIESMICH-Sicherung.txt</code></li>
 <li><a href="/handbuch/mails-aus-dem-dateisystem-importieren/">Mails aus dem Dateisystem importieren</a>: Ordner mit .eml-Dateien samt Unterordnern als Baum mit Kästchen wählen und in lokalen Ordnern oder einem Konto nachbauen</li>
 <li><a href="/handbuch/uebernahme-aus-einer-anderen-mail-tool-instanz/">Von Mail-Tool importieren</a> (als Baum mit Kästchen): Konten, Nachrichten, Zugangsdaten, Adressbücher, Schlüssel, einzelne Filter, gespeicherte Suchen, Wörterbücher, Kalender, Einstellungen und mehr aus einer anderen Mail-Tool-Installation übernehmen, z. B. vom USB-Stick oder alten PC</li>
 <li>automatische <a href="/handbuch/programm-updates/">Programm-Updates</a> mit Prüfsumme, Sicherung der alten Version und – bei signierter Installation – Prüfung, dass das Update mit demselben Zertifikat signiert ist</li>
 </ul>
 
-<h2>Neu in Version 0.71</h2>
+<h2>Neu in Version 0.73</h2>
 <ul>
-<li>Neu: Thunderbird-Import und -Export mit Baum und Kästchen – Konten, Ordner, Kennwörter, Adressbücher, Filter (einzeln), Kalender und Schlüssel samt Anzahl wählbar</li>
-<li>Neu: Nachrichtenfilter und Kalender aus Thunderbird übernehmen, auch Termine von iCloud und Google; alle Adressbücher mit Gruppen als Listen; Export nach Thunderbird mit Filtern und Kalender</li>
-<li>Neu: „Von Mail-Tool importieren“ mit einzelnen Filtern, gespeicherten Suchen, Wörterbüchern und Einstellungen; Datensicherung mit Auswahl, Prüfung der Datenbanken und `LIESMICH-Sicherung.txt`</li>
-<li>Neu: CSV aus Google Kontakte, vCard von iCloud und Google vollständig; behoben: zwei Personen mit einer Adresse, verschobene Einzeltermine, Filter mit gelöschtem Zielordner; mehr Schutz vor präparierten Profilen und Sicherungen</li>
+<li>Neu: Mail-Tool lässt sich als Standard-E-Mail-Programm für mailto:-Links und .eml-Dateien anmelden (Extras → In Windows einbinden…)</li>
+<li>Neu: Die Datensicherung führt RSS-Tool als eigenen Eintrag und sichert dessen Datenbank stimmig, auch während es läuft</li>
+<li>Behoben: gesperrte Datenbanken oder solche mit Journal werden nicht mehr roh kopiert</li>
+<li>Sicherheit: Präparierte mailto:-Adressen können keine Datei von fremden Servern mehr öffnen lassen</li>
 </ul>
 
 <p><a href="/changelogs/">Alle Versionen im Changelog</a></p>
@@ -221,7 +224,7 @@
         <section aria-labelledby="footer-links">
             <h2 id="footer-links">Weiteres</h2>
             <ul class="plain">
-                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.71 herunterladen</a></li>
+                <li><a href="https://github.com/vbprofi/mailtool/releases/latest/download/mail-tool.zip">Mail-Tool 0.73 herunterladen</a></li>
                 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
                 <li><a href="/news/rss.xml">RSS-Feed der Neuigkeiten</a></li>
                 <li><a href="https://github.com/vbprofi/mailtool/releases">Alle Versionen zum Herunterladen</a></li>
